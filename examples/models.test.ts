@@ -35,3 +35,10 @@ test('query encodes literal delimiters',()=>assert.equal(new URLSearchParams(pro
 test('dependency token is a runtime value',()=>{const injector=Injector.create({providers:API_DEPENDENCIES});assert.equal(injector.get(API_ORIGIN),'https://api.example.invalid');assert.equal(injector.get(EndpointBuilder).product('a/b'),'https://api.example.invalid/api/products/a%2Fb');});
 test('pure initials transform handles spaces',()=>assert.equal(new InitialsPipe().transform('  Mohit  Decodes  '),'MD'));
 test('empty initials',()=>assert.equal(new InitialsPipe().transform('  '),''));
+
+test('endpoint rejects identifiers normalized as navigation segments',()=>{
+  const injector=Injector.create({providers:API_DEPENDENCIES});
+  const endpoints=injector.get(EndpointBuilder);
+  for(const id of ['', '  ', '.', '..']) assert.throws(()=>endpoints.product(id),/Invalid product identifier/);
+  assert.equal(endpoints.product('https://other.example.invalid/x'),'https://api.example.invalid/api/products/https%3A%2F%2Fother.example.invalid%2Fx');
+});

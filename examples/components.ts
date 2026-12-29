@@ -12,9 +12,9 @@ export class BusyDirective {
 }
 @Component({
   selector:'app-rating-stepper',standalone:true,
-  template:`<button type="button" [disabled]="rating()<=0" (click)="dec()">−</button>
+  template:`<button type="button" aria-label="Decrease rating" [disabled]="rating()<=0" (click)="dec()">−</button>
     <output aria-label="Current rating">{{ rating() }}</output>
-    <button type="button" [disabled]="rating()>=5" (click)="inc()">+</button>`,
+    <button type="button" aria-label="Increase rating" [disabled]="rating()>=5" (click)="inc()">+</button>`,
 })
 export class RatingStepper {
   rating=model(0);

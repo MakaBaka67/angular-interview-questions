@@ -43,3 +43,16 @@ test('normalized duplicate queries suppressed',()=>{
   });
   assert.equal(calls,1);
 });
+
+test('synchronous API factory failure does not terminate future searches',()=>{
+  const scheduler=new TestScheduler((actual,expected)=>assert.deepEqual(actual,expected));
+  scheduler.run(({hot,cold,expectObservable})=>{
+    const results=searchResults(hot('a---b----|',{a:'bad',b:'good'}),query=>{
+      if(query==='bad') throw new Error('Synchronous factory failure');
+      return cold('-x|',{x:itemB});
+    },1,scheduler);
+    expectObservable(results).toBe('-f----s--|',{
+      f:{kind:'failure',reason:'Search unavailable; try again'},s:{kind:'success',items:itemB}
+    });
+  });
+});

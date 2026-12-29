@@ -82,7 +82,7 @@ It tracks signal reads performed in its synchronous reactive execution and rerun
 
 **Advanced**
 
-Their scheduling depends on injection context: component effects participate in component synchronization, while root effects are scheduled independently as microtasks. Do not assume a universal synchronous execution order; test observable behavior.
+In Angular 22 both run within change detection: root effects execute before component checks begin; view effects run before the owning view is checked. Older Angular documentation described root effects as independent microtasks. An effect is not a guarantee that the DOM has already been updated; use render callbacks when necessary.
 
 <a name="q136"></a>
 

@@ -17,7 +17,7 @@ A free, structured collection for junior, mid-level and senior Angular developer
 - **525 questions** with individual answers, difficulty labels and chapter source references.
 - **21 chapters** with stable per-question anchors and a searchable full index.
 - **Original executable TypeScript samples** compiled by the Angular compiler (**strictTemplates**).
-- **29 deterministic tests** covering actual Angular signal/form behavior, RxJS timing, DI, parsing and a pure pipe.
+- **31 deterministic tests** covering actual Angular signal/form behavior, RxJS timing, DI, parsing and a pure pipe.
 - Contribution and issue templates for reproducible corrections, new questions and code exercises.
 
 ## Version baseline (checked 29 December 2026)
@@ -30,7 +30,7 @@ A free, structured collection for junior, mid-level and senior Angular developer
 | RxJS | Compatible ^6.5.3 or ^7.4.0 (examples use 7.8.2) |
 | Test runner | Angular CLI's primary runner is Vitest; these dependency-light exercises use Node's test runner after AOT source compilation |
 
-TypeScript 7 is available independently, but is **not within Angular 22's supported TypeScript range**. OnPush is the default in v22; Signal Forms and the resource family are stable. Older releases are covered for learning and migration; select a maintained release for production. Pre-release APIs may change; check the source docs for the exact installed version.
+TypeScript 7.1.2 is available independently, but is **not within Angular 22's supported TypeScript range**. OnPush is the default in v22; Signal Forms and the resource family are stable. Older releases are covered for learning and migration; select a maintained release for production. Pre-release APIs may change; check the source docs for the exact installed version.
 
 Sources: [Angular release schedule](https://angular.dev/reference/releases), [compatibility table](https://angular.dev/reference/versions), [Angular v22.3.4 release](https://github.com/angular/angular/releases/tag/v22.3.4), [Angular roadmap](https://angular.dev/roadmap).
 
@@ -1364,7 +1364,7 @@ It runs as Angular destroys the instance. Release non-Angular resources, timers 
 
 **Level:** Advanced · [Topic chapter](questions/03-components.md#q066)
 
-They register callbacks after DOM rendering, useful for layout and browser integrations. Render callbacks are not executed during SSR/prerender; schedule reads and writes thoughtfully to avoid forced layout.
+They schedule browser-side callbacks after Angular's rendering work. They do not execute during server rendering or prerendering, and rendering completion alone does not prove a particular deferred component has hydrated. Use the read/write phases for layout, and consider afterRenderEffect for reactive DOM integrations.
 
 [↑ Back to question index](#question-index)
 
@@ -2060,7 +2060,7 @@ It tracks signal reads performed in its synchronous reactive execution and rerun
 
 **Level:** Advanced · [Topic chapter](questions/06-signals.md#q135)
 
-Their scheduling depends on injection context: component effects participate in component synchronization, while root effects are scheduled independently as microtasks. Do not assume a universal synchronous execution order; test observable behavior.
+In Angular 22 both run within change detection: root effects execute before component checks begin; view effects run before the owning view is checked. Older Angular documentation described root effects as independent microtasks. An effect is not a guarantee that the DOM has already been updated; use render callbacks when necessary.
 
 [↑ Back to question index](#question-index)
 
@@ -2292,7 +2292,7 @@ Detachment excludes a view from ordinary checks so specialized high-volume rende
 
 **Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q158)
 
-Angular can schedule updates through explicit notifications such as signals, input changes, recognized events and marking, without relying on ZoneJS patched asynchronous APIs. It became stable in v20.2 and later Angular releases default to zoneless for modern new apps.
+Zoneless Angular schedules rendering from recognized notifications, including tracked template signals, input updates, bound listeners and markForCheck, instead of relying on ZoneJS to patch asynchronous APIs. It became stable in v20.2 and is the default since v21; v20 apps must enable it explicitly.
 
 [↑ Back to question index](#question-index)
 
@@ -2322,7 +2322,7 @@ It prevents a high-frequency third-party activity from triggering Angular work f
 
 **Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q161)
 
-In zoneless operation an arbitrary callback alone does not necessarily schedule a view check. Update a template-tracked signal or use the appropriate public notification.
+In zoneless apps an arbitrary async callback may not notify Angular. Updating a template-read signal or marking the view can schedule work. Programmatic reactive-form changes (such as setValue or FormArray.push) also do not themselves schedule rendering; bridge relevant form events into signals or mark the view when needed.
 
 [↑ Back to question index](#question-index)
 
@@ -2786,7 +2786,7 @@ It stores an initial/current value and immediately emits it to new subscribers w
 
 **Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q207)
 
-It buffers a configured number or duration of prior notifications for late subscribers without requiring an initial value. Choose buffer bounds to avoid unbounded memory use.
+It retains previously emitted values within a configured buffer size and time window and replays them to late subscribers, without requiring an initial value. Configure bounded retention rather than accepting an indefinitely growing buffer.
 
 [↑ Back to question index](#question-index)
 
@@ -3028,7 +3028,7 @@ It emits tuples when any source changes after each source has emitted at least o
 
 **Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q231)
 
-It waits for all inputs to complete and emits their final values if they emitted any. Use it for bounded HTTP calls, not infinite event streams that never complete.
+It waits for every source to complete and emits one result with each source's latest value, provided each emitted at least once. In RxJS 7 an empty-completing input prevents a combined emission; a non-completing stream prevents the result, and an error normally terminates the combined operation.
 
 [↑ Back to question index](#question-index)
 
@@ -3360,7 +3360,7 @@ The control can update according to change, blur or submit behavior. Choose base
 
 **Level:** Intermediate · [Topic chapter](questions/11-forms.md#q264)
 
-valueChanges reports changes in form values, whereas statusChanges reports validation status transitions. Subscribe to the event matching your intent and manage the subscription's lifecycle.
+valueChanges publishes control values after user or programmatic updates; enabling/disabling may also emit unless emitEvent is false. statusChanges reports status recalculation, not necessarily distinct statuses. Subscribe to the parent when reading aggregate values; manage the subscription lifetime.
 
 [↑ Back to question index](#question-index)
 
@@ -3986,7 +3986,7 @@ Use client guards for convenient UI behavior, then authenticate and authorize ev
 
 **Level:** Beginner · [Topic chapter](questions/14-http.md#q326)
 
-Angular 22 makes HttpClient available automatically; use provideHttpClient to configure features such as interceptors or XSRF options. Earlier versions commonly require explicit provider registration. Inject HttpClient into the service owning requests and expose typed success/error contracts.
+HttpClient is available for injection by default from Angular 21 onward. Call provideHttpClient in application providers when configuring features such as interceptors or XSRF; Angular 22 defaults to fetch. Older Angular setups often require explicit provider registration. Use a service to own request contracts.
 
 [↑ Back to question index](#question-index)
 
@@ -4136,7 +4136,7 @@ Create FormData with files and required metadata, then POST it to an authorized 
 
 **Level:** Intermediate · [Topic chapter](questions/14-http.md#q341)
 
-No. Support depends on the configured transport; fetch does not provide upload progress events in the same way as XHR. Use a compatible backend and test actual events before showing a percentage.
+No: Angular 22's default fetch transport cannot report upload progress. For browser-only upload progress, configure provideHttpClient(withXhr()) and use observe: 'events' plus reportProgress. Avoid withXhr in SSR because of its server-side security and deprecation concerns; test real events before displaying a percentage.
 
 [↑ Back to question index](#question-index)
 
@@ -4700,7 +4700,7 @@ Check stale entry HTML, service worker versioning, deleted chunks and CDN availa
 
 **Level:** Scenario · [Topic chapter](questions/16-performance.md#q397)
 
-Debounce meaningful query updates, derive sorted data separately when input data changes, and measure filtering cost. If dataset size dominates, move search/paging to a backend or worker.
+Separate sorted data from the query so sorting happens only when its source changes. Debounce input with RxJS's debounceTime or, if evaluating an experimental API, Angular 22's debounced signal resource; its pending value may be the last resolved one. Measure CPU/latency and consider paging or workers.
 
 [↑ Back to question index](#question-index)
 
@@ -4852,7 +4852,7 @@ Avoid importing/evaluating browser-only code in server paths when unsafe. Dynami
 
 **Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q412)
 
-It serializes selected server-acquired state to the client to avoid unnecessary repeat work. Transfer only data safe for the current HTML response; treat serialized content as visible to the browser.
+TransferState makes selected server-side data available from the initial HTML to the browser. Angular's HTTP transfer cache normally caches eligible GET, HEAD and QUERY reads; credentials and private/no-store/no-cache policies exclude requests in documented cases. Explicitly exclude personalized endpoints (for example transferCache: false), and never embed secrets or rely on this mechanism as a CDN privacy control.
 
 [↑ Back to question index](#question-index)
 
@@ -4932,7 +4932,7 @@ The client may recreate or materially alter initial DOM/CSS or lack matching tra
 
 **Level:** Scenario · [Topic chapter](questions/17-ssr.md#q420)
 
-Protect private content: disable inappropriate shared caching, invalidate affected cached responses and verify account isolation on server/client. Treat it as a security/privacy incident, not a rendering polish issue.
+Stop shared caching of personalized HTML, invalidate affected caches and investigate the data exposure. Use request-scoped state and strict host/proxy/header trust for SSR; do not reconstruct trusted API destinations from arbitrary request headers. Verify two-account isolation before reenabling affected paths.
 
 [↑ Back to question index](#question-index)
 
@@ -5326,7 +5326,7 @@ It abuses a browser's automatically sent credentials to make unintended requests
 
 **Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q459)
 
-Its configured interceptor can read an expected token cookie and send a matching header on eligible requests. The server must issue and validate tokens; frontend configuration alone does not secure an endpoint.
+Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF-TOKEN header to eligible mutating relative or same-origin requests; GET, HEAD and QUERY do not receive it. The token cookie must be readable to the client, unlike an HttpOnly session cookie. The server must issue and validate the token, and cross-origin clients require an explicit security design.
 
 [↑ Back to question index](#question-index)
 
@@ -5770,7 +5770,7 @@ Review notification paths and migration changes, verify whether an explicit Eage
 
 **Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q503)
 
-It offers a concise injectable-service declaration, auto-provided at the root by default. Choose local provider configuration or explicit Injectable metadata for specialized needs; verify constructor-injection and decorator options against current docs.
+The Service decorator introduced in Angular 22 is a concise way to declare a service that is automatically provided at the root unless configured otherwise. It is designed for dependencies resolved with inject(); use Injectable for constructor injection or specialized metadata.
 
 [↑ Back to question index](#question-index)
 

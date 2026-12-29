@@ -66,7 +66,7 @@ Detachment excludes a view from ordinary checks so specialized high-volume rende
 
 **Intermediate**
 
-Angular can schedule updates through explicit notifications such as signals, input changes, recognized events and marking, without relying on ZoneJS patched asynchronous APIs. It became stable in v20.2 and later Angular releases default to zoneless for modern new apps.
+Zoneless Angular schedules rendering from recognized notifications, including tracked template signals, input updates, bound listeners and markForCheck, instead of relying on ZoneJS to patch asynchronous APIs. It became stable in v20.2 and is the default since v21; v20 apps must enable it explicitly.
 
 <a name="q159"></a>
 
@@ -90,7 +90,7 @@ It prevents a high-frequency third-party activity from triggering Angular work f
 
 **Intermediate**
 
-In zoneless operation an arbitrary callback alone does not necessarily schedule a view check. Update a template-tracked signal or use the appropriate public notification.
+In zoneless apps an arbitrary async callback may not notify Angular. Updating a template-read signal or marking the view can schedule work. Programmatic reactive-form changes (such as setValue or FormArray.push) also do not themselves schedule rendering; bridge relevant form events into signals or mark the view when needed.
 
 <a name="q162"></a>
 

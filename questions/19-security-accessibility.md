@@ -74,7 +74,7 @@ It abuses a browser's automatically sent credentials to make unintended requests
 
 **Intermediate**
 
-Its configured interceptor can read an expected token cookie and send a matching header on eligible requests. The server must issue and validate tokens; frontend configuration alone does not secure an endpoint.
+Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF-TOKEN header to eligible mutating relative or same-origin requests; GET, HEAD and QUERY do not receive it. The token cookie must be readable to the client, unlike an HttpOnly session cookie. The server must issue and validate the token, and cross-origin clients require an explicit security design.
 
 <a name="q460"></a>
 

@@ -26,7 +26,7 @@ Review notification paths and migration changes, verify whether an explicit Eage
 
 **Intermediate**
 
-It offers a concise injectable-service declaration, auto-provided at the root by default. Choose local provider configuration or explicit Injectable metadata for specialized needs; verify constructor-injection and decorator options against current docs.
+The Service decorator introduced in Angular 22 is a concise way to declare a service that is automatically provided at the root unless configured otherwise. It is designed for dependencies resolved with inject(); use Injectable for constructor injection or specialized metadata.
 
 <a name="q504"></a>
 

@@ -2,6 +2,8 @@
 
 [Return to index](../README.md) · 25 questions
 
+Additional reading: [Angular security](https://angular.dev/best-practices/security) · [HTTP transfer cache options](https://angular.dev/api/common/http/HttpTransferCacheOptions)
+
 Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://angular.dev/guide/hydration) · [incremental-hydration](https://angular.dev/guide/incremental-hydration) · [prerendering](https://angular.dev/guide/prerendering)
 
 <a name="q401"></a>
@@ -98,7 +100,7 @@ Avoid importing/evaluating browser-only code in server paths when unsafe. Dynami
 
 **Intermediate**
 
-It serializes selected server-acquired state to the client to avoid unnecessary repeat work. Transfer only data safe for the current HTML response; treat serialized content as visible to the browser.
+TransferState makes selected server-side data available from the initial HTML to the browser. Angular's HTTP transfer cache normally caches eligible GET, HEAD and QUERY reads; credentials and private/no-store/no-cache policies exclude requests in documented cases. Explicitly exclude personalized endpoints (for example transferCache: false), and never embed secrets or rely on this mechanism as a CDN privacy control.
 
 <a name="q413"></a>
 
@@ -162,7 +164,7 @@ The client may recreate or materially alter initial DOM/CSS or lack matching tra
 
 **Scenario**
 
-Protect private content: disable inappropriate shared caching, invalidate affected cached responses and verify account isolation on server/client. Treat it as a security/privacy incident, not a rendering polish issue.
+Stop shared caching of personalized HTML, invalidate affected caches and investigate the data exposure. Use request-scoped state and strict host/proxy/header trust for SSR; do not reconstruct trusted API destinations from arbitrary request headers. Verify two-account isolation before reenabling affected paths.
 
 <a name="q421"></a>
 

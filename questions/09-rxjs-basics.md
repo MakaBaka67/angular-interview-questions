@@ -58,7 +58,7 @@ It stores an initial/current value and immediately emits it to new subscribers w
 
 **Intermediate**
 
-It buffers a configured number or duration of prior notifications for late subscribers without requiring an initial value. Choose buffer bounds to avoid unbounded memory use.
+It retains previously emitted values within a configured buffer size and time window and replays them to late subscribers, without requiring an initial value. Configure bounded retention rather than accepting an indefinitely growing buffer.
 
 <a name="q208"></a>
 

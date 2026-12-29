@@ -24,7 +24,7 @@ npm test
 | 9 | Recover after one request error while preserving future searches. | [search.ts](search.ts), [virtual-time tests](search.test.ts) |
 | 10 | Suppress normalized duplicates and avoid making requests for an empty search. | [search.ts](search.ts), [virtual-time tests](search.test.ts) |
 | 11 | Validate an unknown API payload instead of casting it. | [domain.ts](domain.ts), [tests](models.test.ts) |
-| 12 | Safely encode a query and a domain path identifier. | [domain.ts](domain.ts), [providers.ts](providers.ts), [tests](models.test.ts) |
+| 12 | Safely encode a query and a domain path identifier, including dot-segment rejection. | [domain.ts](domain.ts), [providers.ts](providers.ts), [tests](models.test.ts) |
 | 13 | Define a typed injection token with an injectable service. | [providers.ts](providers.ts), [tests](models.test.ts) |
 | 14 | Write a pure initials pipe; build a host directive with accessible busy state. | [components.ts](components.ts), [tests](models.test.ts); directive compile-only |
 | 15 | Compose standalone templates using required signal inputs, outputs, model binding, @if and @for. | [components.ts](components.ts); AOT compile with strictTemplates |
@@ -33,7 +33,7 @@ npm test
 
 These examples use fictitious data and do not perform real purchases or requests.
 The browser-facing files compile against Angular 22.3.4 but have not been run as a hosted UI.
-The automated tests exercise 29 cases in the non-DOM Node test harness.
+The automated tests exercise 31 cases in the non-DOM Node test harness.
 
 ### Try this next
 

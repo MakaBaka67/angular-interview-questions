@@ -50,7 +50,7 @@ It emits tuples when any source changes after each source has emitted at least o
 
 **Intermediate**
 
-It waits for all inputs to complete and emits their final values if they emitted any. Use it for bounded HTTP calls, not infinite event streams that never complete.
+It waits for every source to complete and emits one result with each source's latest value, provided each emitted at least once. In RxJS 7 an empty-completing input prevents a combined emission; a non-completing stream prevents the result, and an error normally terminates the combined operation.
 
 <a name="q232"></a>
 

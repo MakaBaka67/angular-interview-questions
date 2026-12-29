@@ -130,7 +130,7 @@ It runs as Angular destroys the instance. Release non-Angular resources, timers 
 
 **Advanced**
 
-They register callbacks after DOM rendering, useful for layout and browser integrations. Render callbacks are not executed during SSR/prerender; schedule reads and writes thoughtfully to avoid forced layout.
+They schedule browser-side callbacks after Angular's rendering work. They do not execute during server rendering or prerendering, and rendering completion alone does not prove a particular deferred component has hydrated. Use the read/write phases for layout, and consider afterRenderEffect for reactive DOM integrations.
 
 <a name="q067"></a>
 

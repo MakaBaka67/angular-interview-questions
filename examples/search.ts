@@ -1,4 +1,4 @@
-import { catchError, debounceTime, distinctUntilChanged, map, Observable, of, SchedulerLike, switchMap } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, defer, map, Observable, of, SchedulerLike, switchMap } from 'rxjs';
 
 export interface Item {readonly id: string; readonly title:string}
 export type SearchState =
@@ -18,7 +18,7 @@ export function searchResults(
     distinctUntilChanged(),
     switchMap(query => query.length===0
       ? of<SearchState>({kind:'empty'})
-      : search(query).pipe(
+      : defer(()=>search(query)).pipe(
         map((items):SearchState=>({kind:'success',items})),
         catchError(()=>of<SearchState>({kind:'failure',reason:'Search unavailable; try again'}))
       ))

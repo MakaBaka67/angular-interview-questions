@@ -114,7 +114,7 @@ The control can update according to change, blur or submit behavior. Choose base
 
 **Intermediate**
 
-valueChanges reports changes in form values, whereas statusChanges reports validation status transitions. Subscribe to the event matching your intent and manage the subscription's lifecycle.
+valueChanges publishes control values after user or programmatic updates; enabling/disabling may also emit unless emitEvent is false. statusChanges reports status recalculation, not necessarily distinct statuses. Subscribe to the parent when reading aggregate values; manage the subscription lifetime.
 
 <a name="q265"></a>
 

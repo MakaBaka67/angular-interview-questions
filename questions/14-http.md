@@ -10,7 +10,7 @@ Official reading: [http](https://angular.dev/guide/http) · [making-requests](ht
 
 **Beginner**
 
-Angular 22 makes HttpClient available automatically; use provideHttpClient to configure features such as interceptors or XSRF options. Earlier versions commonly require explicit provider registration. Inject HttpClient into the service owning requests and expose typed success/error contracts.
+HttpClient is available for injection by default from Angular 21 onward. Call provideHttpClient in application providers when configuring features such as interceptors or XSRF; Angular 22 defaults to fetch. Older Angular setups often require explicit provider registration. Use a service to own request contracts.
 
 <a name="q327"></a>
 
@@ -130,7 +130,7 @@ Create FormData with files and required metadata, then POST it to an authorized 
 
 **Intermediate**
 
-No. Support depends on the configured transport; fetch does not provide upload progress events in the same way as XHR. Use a compatible backend and test actual events before showing a percentage.
+No: Angular 22's default fetch transport cannot report upload progress. For browser-only upload progress, configure provideHttpClient(withXhr()) and use observe: 'events' plus reportProgress. Avoid withXhr in SSR because of its server-side security and deprecation concerns; test real events before displaying a percentage.
 
 <a name="q342"></a>
 

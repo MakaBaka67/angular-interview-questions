@@ -2,6 +2,8 @@
 
 [Return to index](../README.md) · 25 questions
 
+Additional reading: [debounced signals (experimental)](https://angular.dev/guide/signals/debounced)
+
 Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-optimization](https://angular.dev/guide/image-optimization) · [build](https://angular.dev/tools/cli/build) · [service-workers](https://angular.dev/ecosystem/service-workers)
 
 <a name="q376"></a>
@@ -178,7 +180,7 @@ Check stale entry HTML, service worker versioning, deleted chunks and CDN availa
 
 **Scenario**
 
-Debounce meaningful query updates, derive sorted data separately when input data changes, and measure filtering cost. If dataset size dominates, move search/paging to a backend or worker.
+Separate sorted data from the query so sorting happens only when its source changes. Debounce input with RxJS's debounceTime or, if evaluating an experimental API, Angular 22's debounced signal resource; its pending value may be the last resolved one. Measure CPU/latency and consider paging or workers.
 
 <a name="q398"></a>
 
