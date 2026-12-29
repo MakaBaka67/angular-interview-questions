@@ -35,7 +35,7 @@ Component → inject(CourseService) → nearest matching provider → service in
 **Practical example (illustrative excerpt)**
 
 ```typescript
-@Injectable({providedIn:'root'})
+@Injectable({ providedIn: 'root' })
 export class CourseService {}
 ```
 
@@ -77,7 +77,7 @@ export class CourseService {}
 
 ```typescript
 const API_URL = new InjectionToken<string>('API_URL');
-const providers = [{provide:API_URL,useValue:'/api'}];
+const providers = [{ provide: API_URL, useValue: '/api' }];
 ```
 
 **Expected behavior:** Injecting API_URL resolves the configured string.
@@ -100,7 +100,7 @@ const providers = [{provide:API_URL,useValue:'/api'}];
 import { InjectionToken } from '@angular/core';
 const API_ORIGIN = new InjectionToken<string>('API_ORIGIN');
 const providers = [
-  {provide: API_ORIGIN, useValue: 'https://api.example.invalid'}
+  { provide: API_ORIGIN, useValue: 'https://api.example.invalid' },
 ];
 ```
 
@@ -121,7 +121,7 @@ const providers = [
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const providers = [{provide:Logger,useClass:ConsoleLogger}];
+const providers = [{ provide: Logger, useClass: ConsoleLogger }];
 ```
 
 **Expected behavior:** Requests for Logger use the configured implementation class.
@@ -144,10 +144,12 @@ const providers = [{provide:Logger,useClass:ConsoleLogger}];
 import { InjectionToken, Injector } from '@angular/core';
 const ORIGINAL = new InjectionToken<object>('original');
 const ALIAS = new InjectionToken<object>('alias');
-const injector = Injector.create({providers: [
-  {provide: ORIGINAL, useValue: {theme:'dark'}},
-  {provide: ALIAS, useExisting: ORIGINAL}
-]});
+const injector = Injector.create({
+  providers: [
+    { provide: ORIGINAL, useValue: { theme: 'dark' } },
+    { provide: ALIAS, useExisting: ORIGINAL },
+  ],
+});
 console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 ```
 
@@ -168,7 +170,7 @@ console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const providers = [{provide:API_URL,useFactory:()=>inject(Config).apiUrl}];
+const providers = [{ provide: API_URL, useFactory: () => inject(Config).apiUrl }];
 ```
 
 **Expected behavior:** The factory resolves the URL from another injected service.
@@ -189,8 +191,8 @@ const providers = [{provide:API_URL,useFactory:()=>inject(Config).apiUrl}];
 
 ```typescript
 const providers = [
-  {provide:HOOKS,useValue:'audit',multi:true},
-  {provide:HOOKS,useValue:'metrics',multi:true}
+  { provide: HOOKS, useValue: 'audit', multi: true },
+  { provide: HOOKS, useValue: 'metrics', multi: true },
 ];
 ```
 
@@ -263,7 +265,7 @@ Root EnvironmentInjector
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const logger = inject(LOGGER,{optional:true});
+const logger = inject(LOGGER, { optional: true });
 logger?.log('Ready');
 ```
 
@@ -284,7 +286,7 @@ logger?.log('Ready');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const local = inject(Settings,{self:true,optional:true});
+const local = inject(Settings, { self: true, optional: true });
 ```
 
 **Expected behavior:** Only the current injector participates in this lookup.
@@ -304,7 +306,7 @@ const local = inject(Settings,{self:true,optional:true});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const parent = inject(Settings,{skipSelf:true});
+const parent = inject(Settings, { skipSelf: true });
 ```
 
 **Expected behavior:** The lookup starts above the current injector.
@@ -334,8 +336,8 @@ const parent = inject(Settings,{skipSelf:true});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-runInInjectionContext(injector,()=> {
-  const api=inject(Api);
+runInInjectionContext(injector, () => {
+  const api = inject(Api);
   api.load();
 });
 ```
@@ -358,7 +360,7 @@ runInInjectionContext(injector,()=> {
 
 ```typescript
 const ref = inject(DestroyRef);
-ref.onDestroy(()=>connection.close());
+ref.onDestroy(() => connection.close());
 ```
 
 **Expected behavior:** Cleanup follows the injection context's destruction.

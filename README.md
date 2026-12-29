@@ -782,7 +782,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-greeting',
   standalone: true,
-  template: '<h2>Hello, Angular!</h2>'
+  template: '<h2>Hello, Angular!</h2>',
 })
 export class Greeting {}
 ```
@@ -811,7 +811,7 @@ import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 
-bootstrapApplication(App, {providers: [provideRouter(routes)]});
+bootstrapApplication(App, { providers: [provideRouter(routes)] });
 ```
 
 **Expected behavior:** The root starts with route providers available. App and routes are application files.
@@ -869,7 +869,13 @@ npm start
 **Practical example (illustrative excerpt)**
 
 ```json
-{"projects":{"shop":{"architect":{"build":{"options":{"outputPath":"dist/shop"}}}}}}
+{
+  "projects": {
+    "shop": {
+      "architect": { "build": { "options": { "outputPath": "dist/shop" } } }
+    }
+  }
+}
 ```
 
 **Expected behavior:** The build target configures the output location (excerpt).
@@ -1128,7 +1134,9 @@ npm ci
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function label(name: string | null) { return name ?? 'Guest'; }
+function label(name: string | null) {
+  return name ?? 'Guest';
+}
 ```
 
 **Expected behavior:** label(null) returns Guest rather than accessing null.
@@ -1150,7 +1158,9 @@ function label(name: string | null) { return name ?? 'Guest'; }
 **Practical example (illustrative excerpt)**
 
 ```typescript
-interface Course { title: string }
+interface Course {
+  title: string;
+}
 type Status = 'draft' | 'published';
 ```
 
@@ -1174,10 +1184,12 @@ type Status = 'draft' | 'published';
 
 ```typescript
 import { inject, InjectionToken } from '@angular/core';
-export interface Config { apiOrigin: string }
+export interface Config {
+  apiOrigin: string;
+}
 export const CONFIG = new InjectionToken<Config>('CONFIG');
 export const providers = [
-  { provide: CONFIG, useValue: {apiOrigin: 'https://api.example.invalid'} }
+  { provide: CONFIG, useValue: { apiOrigin: 'https://api.example.invalid' } },
 ];
 // Within an injection context:
 const origin = inject(CONFIG).apiOrigin;
@@ -1203,7 +1215,7 @@ const origin = inject(CONFIG).apiOrigin;
 
 ```typescript
 type Page<T> = { items: T[]; total: number };
-const page: Page<string> = {items:['Angular'],total:1};
+const page: Page<string> = { items: ['Angular'], total: 1 };
 ```
 
 **Expected behavior:** Page retains the item's concrete type rather than any.
@@ -1256,7 +1268,9 @@ function label(s: RequestState) {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function isName(x: unknown): x is string { return typeof x === 'string'; }
+function isName(x: unknown): x is string {
+  return typeof x === 'string';
+}
 ```
 
 **Expected behavior:** A response field can be narrowed after a runtime check.
@@ -1278,7 +1292,9 @@ function isName(x: unknown): x is string { return typeof x === 'string'; }
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function format(x: unknown) { return typeof x === 'number' ? x.toFixed(2) : 'Invalid'; }
+function format(x: unknown) {
+  return typeof x === 'number' ? x.toFixed(2) : 'Invalid';
+}
 ```
 
 **Expected behavior:** format(4) returns 4.00; unsupported values are handled.
@@ -1327,7 +1343,7 @@ function format(x: unknown) { return typeof x === 'number' ? x.toFixed(2) : 'Inv
 type Status = 'pending' | 'done';
 const labels = {
   pending: 'Waiting',
-  done: 'Ready'
+  done: 'Ready',
 } satisfies Record<Status, string>;
 ```
 
@@ -1375,7 +1391,7 @@ type Complete = Required<Profile>;
 
 ```typescript
 type Account = { name: string; id: number; secret: string };
-type PublicCard = Pick<Account,'name'|'id'>;
+type PublicCard = Pick<Account, 'name' | 'id'>;
 ```
 
 **Expected behavior:** The public view contract only contains the chosen fields; type alone does not redact runtime data.
@@ -1397,7 +1413,7 @@ type PublicCard = Pick<Account,'name'|'id'>;
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const scores: Record<'math'|'english', number> = {math:90,english:88};
+const scores: Record<'math' | 'english', number> = { math: 90, english: 88 };
 ```
 
 **Expected behavior:** Both keys must be present with numeric values.
@@ -1536,7 +1552,9 @@ if (typeof raw !== 'string') throw new TypeError('Expected text');
 **Practical example (illustrative excerpt)**
 
 ```html
-@if (course; as c) { <h2>{{ c.title }}</h2> }
+@if (course; as c) {
+  <h2>{{ c.title }}</h2>
+}
 ```
 
 **Expected behavior:** The guarded branch only renders when course is truthy.
@@ -1631,7 +1649,9 @@ if (Number.isNaN(date.valueOf())) throw new Error('Invalid date');
 ```typescript
 // Child class member
 selected = output<number>();
-pick(id: number) { this.selected.emit(id); }
+pick(id: number) {
+  this.selected.emit(id);
+}
 ```
 
 **Expected behavior:** The parent can handle (selected) with the emitted ID.
@@ -1655,7 +1675,7 @@ pick(id: number) { this.selected.emit(id); }
 ```typescript
 import { Component, computed, input } from '@angular/core';
 
-@Component({selector:'app-label', template:'{{ upper() }}'})
+@Component({ selector: 'app-label', template: '{{ upper() }}' })
 export class Label {
   title = input.required<string>();
   upper = computed(() => this.title().toUpperCase());
@@ -1706,7 +1726,7 @@ city = input('Delhi');
 
 ```typescript
 // Component member; import booleanAttribute from @angular/core
-active = input(false, {transform: booleanAttribute});
+active = input(false, { transform: booleanAttribute });
 ```
 
 **Expected behavior:** An empty active attribute becomes true; the string false becomes false.
@@ -1742,9 +1762,13 @@ active = input(false, {transform: booleanAttribute});
 ```typescript
 import { Component, model } from '@angular/core';
 
-@Component({selector:'app-stepper',
-  template:'<button (click)="count.update(n => n + 1)">+</button> {{count()}}'})
-export class Stepper { count = model(0); }
+@Component({
+  selector: 'app-stepper',
+  template: '<button (click)="count.update(n => n + 1)">+</button> {{count()}}',
+})
+export class Stepper {
+  count = model(0);
+}
 // Parent template: <app-stepper [(count)]="quantity" />
 ```
 
@@ -1959,8 +1983,10 @@ destroyRef.onDestroy(() => controller.abort());
 **Practical example (illustrative excerpt)**
 
 ```html
-<ng-container [ngTemplateOutlet]="rowTemplate"
-  [ngTemplateOutletContext]="{$implicit: item}" />
+<ng-container
+  [ngTemplateOutlet]="rowTemplate"
+  [ngTemplateOutletContext]="{ $implicit: item }"
+/>
 ```
 
 **Expected behavior:** The consumer's TemplateRef renders with item as its implicit context.
@@ -2228,9 +2254,11 @@ ref.setInput('message', 'Saved');
 } @else if (items().length === 0) {
   <p>No items</p>
 } @else {
-  <ul>@for (item of items(); track item.id) {
-    <li>{{ item.title }}</li>
-  }</ul>
+  <ul>
+    @for (item of items(); track item.id) {
+      <li>{{ item.title }}</li>
+    }
+  </ul>
 }
 ```
 
@@ -2253,7 +2281,13 @@ ref.setInput('message', 'Saved');
 **Practical example (illustrative excerpt)**
 
 ```html
-@if (busy()) { Loading } @else if (failed()) { Error } @else { Ready }
+@if (busy()) {
+  Loading
+} @else if (failed()) {
+  Error
+} @else {
+  Ready
+}
 ```
 
 **Expected behavior:** Exactly the first matching branch renders.
@@ -2299,7 +2333,11 @@ ref.setInput('message', 'Saved');
 **Practical example (illustrative excerpt)**
 
 ```html
-@for (item of items(); track item.id) { {{ item.name }} } @empty { No items }
+@for (item of items(); track item.id) {
+  {{ item.name }}
+} @empty {
+  No items
+}
 ```
 
 **Expected behavior:** An empty iterable renders the empty branch.
@@ -2333,7 +2371,17 @@ ref.setInput('message', 'Saved');
 **Practical example (illustrative excerpt)**
 
 ```html
-@switch (state()) { @case ('loading') { Loading } @case ('ready') { Ready } @default { Failed } }
+@switch (state()) {
+  @case ('loading') {
+    Loading
+  }
+  @case ('ready') {
+    Ready
+  }
+  @default {
+    Failed
+  }
+}
 ```
 
 **Expected behavior:** One matching case or the default is rendered.
@@ -2356,7 +2404,7 @@ ref.setInput('message', 'Saved');
 
 ```html
 @let fullName = firstName() + ' ' + lastName();
-<p>Hello, {{fullName}}</p>
+<p>Hello, {{ fullName }}</p>
 ```
 
 **Expected behavior:** The local value stays derived from its inputs.
@@ -2459,11 +2507,12 @@ ref.setInput('message', 'Saved');
 
 ```html
 <ng-template #empty let-name>
-  <p>No results for {{name}}</p>
+  <p>No results for {{ name }}</p>
 </ng-template>
 <ng-container
   [ngTemplateOutlet]="empty"
-  [ngTemplateOutletContext]="{ $implicit: query() }" />
+  [ngTemplateOutletContext]="{ $implicit: query() }"
+/>
 ```
 
 **Expected behavior:** Import NgTemplateOutlet in the host. The displayed name comes from the outlet context. [Strict-template compiled companion](examples/bilingual-snippets.ts).
@@ -2487,7 +2536,9 @@ ref.setInput('message', 'Saved');
 ```html
 @if (courses$ | async; as courses) {
   <p>{{ courses.length }}</p>
-  @for (c of courses; track c.id) { {{ c.title }} }
+  @for (c of courses; track c.id) {
+    {{ c.title }}
+  }
 }
 ```
 
@@ -2654,7 +2705,10 @@ ref.setInput('message', 'Saved');
 **Practical example (illustrative excerpt)**
 
 ```html
-<ng-container><p>First</p><p>Second</p></ng-container>
+<ng-container
+  ><p>First</p>
+  <p>Second</p></ng-container
+>
 ```
 
 **Expected behavior:** Both paragraphs render without an extra wrapper element.
@@ -2679,11 +2733,11 @@ ref.setInput('message', 'Saved');
 import { Directive, input } from '@angular/core';
 
 @Directive({
-  selector:'[appBusy]',
-  host:{'[attr.aria-busy]':'busy()'}
+  selector: '[appBusy]',
+  host: { '[attr.aria-busy]': 'busy()' },
 })
 export class Busy {
-  busy = input(false, {alias:'appBusy'});
+  busy = input(false, { alias: 'appBusy' });
 }
 ```
 
@@ -2706,8 +2760,12 @@ export class Busy {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-@Directive({selector:'[appEscape]', host:{'(keydown.escape)':'close()'}})
-export class EscapeDirective { close() { console.log('escape'); } }
+@Directive({ selector: '[appEscape]', host: { '(keydown.escape)': 'close()' } })
+export class EscapeDirective {
+  close() {
+    console.log('escape');
+  }
+}
 ```
 
 **Expected behavior:** The directive responds to Escape on its host.
@@ -2754,7 +2812,9 @@ export class EscapeDirective { close() { console.log('escape'); } }
 
 ```typescript
 // In a directive with injected Renderer2 and host ElementRef
-const stop = this.renderer.listen(this.host.nativeElement,'click',()=> this.select());
+const stop = this.renderer.listen(this.host.nativeElement, 'click', () =>
+  this.select(),
+);
 this.destroyRef.onDestroy(stop);
 ```
 
@@ -2791,11 +2851,15 @@ this.destroyRef.onDestroy(stop);
 ```typescript
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({name: 'initials'})
+@Pipe({ name: 'initials' })
 export class Initials implements PipeTransform {
   transform(value: string) {
-    return value.trim().split(/\s+/).slice(0,2)
-      .map(word => word[0]?.toUpperCase() ?? '').join('');
+    return value
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word[0]?.toUpperCase() ?? '')
+      .join('');
   }
 }
 ```
@@ -2831,7 +2895,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```html
-{{ timestamp | date:'yyyy-MM-dd':'UTC' }}
+{{ timestamp | date: 'yyyy-MM-dd' : 'UTC' }}
 ```
 
 **Expected behavior:** The date is formatted with an explicit UTC timezone.
@@ -2853,7 +2917,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```html
-{{ 499 | currency:'INR':'symbol':'1.0-0' }}
+{{ 499 | currency: 'INR' : 'symbol' : '1.0-0' }}
 ```
 
 **Expected behavior:** With an appropriate locale, the formatted currency includes ₹ and no decimal places.
@@ -2876,7 +2940,7 @@ export class Initials implements PipeTransform {
 
 ```html
 @if (products$ | async; as products) {
-  <p>Products: {{products.length}}</p>
+  <p>Products: {{ products.length }}</p>
 }
 ```
 
@@ -2899,7 +2963,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```html
-{{ name | lowercase | slice:0:5 }}
+{{ name | lowercase | slice: 0 : 5 }}
 ```
 
 **Expected behavior:** ANGULAR becomes angul.
@@ -2921,7 +2985,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const sorted = [...courses].sort((a,b)=>a.title.localeCompare(b.title));
+const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 ```
 
 **Expected behavior:** Sorting changes the copy, not the caller's array.
@@ -3032,7 +3096,7 @@ import { signal, computed } from '@angular/core';
 const count = signal(2);
 const doubled = computed(() => count() * 2);
 console.log(doubled());
-count.update(n => n + 1);
+count.update((n) => n + 1);
 console.log(doubled());
 ```
 
@@ -3057,7 +3121,7 @@ console.log(doubled());
 ```typescript
 const price = signal(99);
 const quantity = signal(2);
-const total = computed(()=>price()*quantity());
+const total = computed(() => price() * quantity());
 quantity.set(3); // total() === 297
 ```
 
@@ -3080,8 +3144,9 @@ quantity.set(3); // total() === 297
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const show = signal(false), name = signal('Mohit');
-const label = computed(()=>show() ? name() : 'Hidden');
+const show = signal(false),
+  name = signal('Mohit');
+const label = computed(() => (show() ? name() : 'Hidden'));
 label(); // name is not tracked yet
 ```
 
@@ -3116,7 +3181,7 @@ label(); // name is not tracked yet
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const state = signal({count:0});
+const state = signal({ count: 0 });
 const original = state();
 state.set(original);
 ```
@@ -3201,9 +3266,9 @@ writable.set(2); // publicCount() === 2
 
 ```typescript
 // Inside an injection context
-effect(onCleanup => {
-  const id = setInterval(()=>console.log('tick'),1000);
-  onCleanup(()=>clearInterval(id));
+effect((onCleanup) => {
+  const id = setInterval(() => console.log('tick'), 1000);
+  onCleanup(() => clearInterval(id));
 });
 ```
 
@@ -3226,7 +3291,9 @@ effect(onCleanup => {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-effect(()=>{ console.log(userId(), untracked(theme)); });
+effect(() => {
+  console.log(userId(), untracked(theme));
+});
 ```
 
 **Expected behavior:** Theme is read without making the effect depend on it.
@@ -3311,8 +3378,8 @@ console.log(selected());
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const value = signal({done:false});
-value.update(v=>({...v,done:true}));
+const value = signal({ done: false });
+value.update((v) => ({ ...v, done: true }));
 ```
 
 **Expected behavior:** Replacing the object notifies consumers of the new reference.
@@ -3359,7 +3426,7 @@ value.update(v=>({...v,done:true}));
 
 ```typescript
 // Component member; import toSignal from @angular/core/rxjs-interop
-count = toSignal(this.count$, {initialValue:0});
+count = toSignal(this.count$, { initialValue: 0 });
 ```
 
 **Expected behavior:** The signal starts at zero and follows Observable emissions.
@@ -3408,7 +3475,7 @@ import { signal, computed } from '@angular/core';
 const items = signal(['book']);
 const size = computed(() => items().length);
 console.log(size()); // 1
-items.update(xs => [...xs, 'course']);
+items.update((xs) => [...xs, 'course']);
 console.log(size()); // 2
 ```
 
@@ -3443,9 +3510,10 @@ console.log(size()); // 2
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const n = signal(2), doubled = computed(()=>n()*2);
+const n = signal(2),
+  doubled = computed(() => n() * 2);
 n.set(5);
-console.assert(doubled()===10);
+console.assert(doubled() === 10);
 ```
 
 **Expected behavior:** The computed value updates without a mounted component.
@@ -3731,7 +3799,7 @@ this.status.set('ready');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.user = {...this.user, name:'Asha'};
+this.user = { ...this.user, name: 'Asha' };
 ```
 
 **Expected behavior:** A new object reference can be detected at the input boundary.
@@ -3850,7 +3918,7 @@ this.user = {...this.user, name:'Asha'};
 
 ```html
 @if (profile$ | async; as profile) {
-  <p>{{profile.name}}</p>
+  <p>{{ profile.name }}</p>
 }
 ```
 
@@ -3909,7 +3977,7 @@ Component → inject(CourseService) → nearest matching provider → service in
 **Practical example (illustrative excerpt)**
 
 ```typescript
-@Injectable({providedIn:'root'})
+@Injectable({ providedIn: 'root' })
 export class CourseService {}
 ```
 
@@ -3957,7 +4025,7 @@ export class CourseService {}
 
 ```typescript
 const API_URL = new InjectionToken<string>('API_URL');
-const providers = [{provide:API_URL,useValue:'/api'}];
+const providers = [{ provide: API_URL, useValue: '/api' }];
 ```
 
 **Expected behavior:** Injecting API_URL resolves the configured string.
@@ -3982,7 +4050,7 @@ const providers = [{provide:API_URL,useValue:'/api'}];
 import { InjectionToken } from '@angular/core';
 const API_ORIGIN = new InjectionToken<string>('API_ORIGIN');
 const providers = [
-  {provide: API_ORIGIN, useValue: 'https://api.example.invalid'}
+  { provide: API_ORIGIN, useValue: 'https://api.example.invalid' },
 ];
 ```
 
@@ -4005,7 +4073,7 @@ const providers = [
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const providers = [{provide:Logger,useClass:ConsoleLogger}];
+const providers = [{ provide: Logger, useClass: ConsoleLogger }];
 ```
 
 **Expected behavior:** Requests for Logger use the configured implementation class.
@@ -4030,10 +4098,12 @@ const providers = [{provide:Logger,useClass:ConsoleLogger}];
 import { InjectionToken, Injector } from '@angular/core';
 const ORIGINAL = new InjectionToken<object>('original');
 const ALIAS = new InjectionToken<object>('alias');
-const injector = Injector.create({providers: [
-  {provide: ORIGINAL, useValue: {theme:'dark'}},
-  {provide: ALIAS, useExisting: ORIGINAL}
-]});
+const injector = Injector.create({
+  providers: [
+    { provide: ORIGINAL, useValue: { theme: 'dark' } },
+    { provide: ALIAS, useExisting: ORIGINAL },
+  ],
+});
 console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 ```
 
@@ -4056,7 +4126,7 @@ console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const providers = [{provide:API_URL,useFactory:()=>inject(Config).apiUrl}];
+const providers = [{ provide: API_URL, useFactory: () => inject(Config).apiUrl }];
 ```
 
 **Expected behavior:** The factory resolves the URL from another injected service.
@@ -4079,8 +4149,8 @@ const providers = [{provide:API_URL,useFactory:()=>inject(Config).apiUrl}];
 
 ```typescript
 const providers = [
-  {provide:HOOKS,useValue:'audit',multi:true},
-  {provide:HOOKS,useValue:'metrics',multi:true}
+  { provide: HOOKS, useValue: 'audit', multi: true },
+  { provide: HOOKS, useValue: 'metrics', multi: true },
 ];
 ```
 
@@ -4163,7 +4233,7 @@ Root EnvironmentInjector
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const logger = inject(LOGGER,{optional:true});
+const logger = inject(LOGGER, { optional: true });
 logger?.log('Ready');
 ```
 
@@ -4186,7 +4256,7 @@ logger?.log('Ready');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const local = inject(Settings,{self:true,optional:true});
+const local = inject(Settings, { self: true, optional: true });
 ```
 
 **Expected behavior:** Only the current injector participates in this lookup.
@@ -4208,7 +4278,7 @@ const local = inject(Settings,{self:true,optional:true});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const parent = inject(Settings,{skipSelf:true});
+const parent = inject(Settings, { skipSelf: true });
 ```
 
 **Expected behavior:** The lookup starts above the current injector.
@@ -4242,8 +4312,8 @@ const parent = inject(Settings,{skipSelf:true});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-runInInjectionContext(injector,()=> {
-  const api=inject(Api);
+runInInjectionContext(injector, () => {
+  const api = inject(Api);
   api.load();
 });
 ```
@@ -4268,7 +4338,7 @@ runInInjectionContext(injector,()=> {
 
 ```typescript
 const ref = inject(DestroyRef);
-ref.onDestroy(()=>connection.close());
+ref.onDestroy(() => connection.close());
 ```
 
 **Expected behavior:** Cleanup follows the injection context's destruction.
@@ -4389,7 +4459,10 @@ Observable → subscribe → next(value)* → complete OR error
 ```typescript
 import { defer, of } from 'rxjs';
 let executions = 0;
-const cold$ = defer(() => { executions++; return of('value'); });
+const cold$ = defer(() => {
+  executions++;
+  return of('value');
+});
 cold$.subscribe();
 cold$.subscribe();
 console.log(executions);
@@ -4453,7 +4526,7 @@ event$.next('saved');
 import { BehaviorSubject } from 'rxjs';
 const status = new BehaviorSubject('idle');
 status.next('ready');
-status.subscribe(value => console.log(value));
+status.subscribe((value) => console.log(value));
 ```
 
 **Expected behavior:** Output: ready, because a new subscriber receives current state. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
@@ -4476,7 +4549,9 @@ status.subscribe(value => console.log(value));
 
 ```typescript
 const history = new ReplaySubject<number>(2);
-history.next(1); history.next(2); history.next(3);
+history.next(1);
+history.next(2);
+history.next(3);
 history.subscribe(console.log);
 ```
 
@@ -4501,7 +4576,9 @@ history.subscribe(console.log);
 ```typescript
 const result = new AsyncSubject<number>();
 result.subscribe(console.log);
-result.next(1); result.next(2); result.complete();
+result.next(1);
+result.next(2);
+result.complete();
 ```
 
 **Expected behavior:** Only 2 is emitted, on completion.
@@ -4523,7 +4600,9 @@ result.next(1); result.next(2); result.complete();
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2,3).pipe(map(n=>n*10)).subscribe(console.log);
+of(1, 2, 3)
+  .pipe(map((n) => n * 10))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** The output is 10, 20, 30.
@@ -4545,7 +4624,12 @@ of(1,2,3).pipe(map(n=>n*10)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(2).pipe(tap(n=>console.log('before',n)),map(n=>n*3)).subscribe(console.log);
+of(2)
+  .pipe(
+    tap((n) => console.log('before', n)),
+    map((n) => n * 3),
+  )
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Logs before 2 and then 6; tap does not transform the value.
@@ -4567,7 +4651,9 @@ of(2).pipe(tap(n=>console.log('before',n)),map(n=>n*3)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2,3,4).pipe(filter(n=>n%2===0)).subscribe(console.log);
+of(1, 2, 3, 4)
+  .pipe(filter((n) => n % 2 === 0))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Only 2 and 4 are emitted.
@@ -4589,8 +4675,8 @@ of(1,2,3,4).pipe(filter(n=>n%2===0)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-EMPTY.pipe(take(1)).subscribe({complete:()=>console.log('done')});
-EMPTY.pipe(first()).subscribe({error:e=>console.log(e.name)});
+EMPTY.pipe(take(1)).subscribe({ complete: () => console.log('done') });
+EMPTY.pipe(first()).subscribe({ error: (e) => console.log(e.name) });
 ```
 
 **Expected behavior:** take completes without value; first reports EmptyError.
@@ -4612,7 +4698,7 @@ EMPTY.pipe(first()).subscribe({error:e=>console.log(e.name)});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,1,2,2,1).pipe(distinctUntilChanged()).subscribe(console.log);
+of(1, 1, 2, 2, 1).pipe(distinctUntilChanged()).subscribe(console.log);
 ```
 
 **Expected behavior:** Output is 1, 2, 1; only adjacent duplicates are suppressed.
@@ -4635,9 +4721,11 @@ of(1,1,2,2,1).pipe(distinctUntilChanged()).subscribe(console.log);
 
 ```typescript
 import { of, scan, reduce } from 'rxjs';
-of(2,3,4).pipe(scan((sum,n) => sum+n,0))
+of(2, 3, 4)
+  .pipe(scan((sum, n) => sum + n, 0))
   .subscribe(console.log);
-of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
+of(2, 3, 4)
+  .pipe(reduce((sum, n) => sum + n, 0))
   .subscribe(console.log);
 ```
 
@@ -4742,7 +4830,9 @@ debounce:           c        d  (after quiet periods)
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1).pipe(finalize(()=>console.log('cleanup'))).subscribe(console.log);
+of(1)
+  .pipe(finalize(() => console.log('cleanup')))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Logs 1 and then cleanup on termination.
@@ -4764,7 +4854,9 @@ of(1).pipe(finalize(()=>console.log('cleanup'))).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-throwError(()=>new Error('offline')).pipe(catchError(()=>of('fallback'))).subscribe(console.log);
+throwError(() => new Error('offline'))
+  .pipe(catchError(() => of('fallback')))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** The error is replaced with fallback.
@@ -4788,13 +4880,16 @@ throwError(()=>new Error('offline')).pipe(catchError(()=>of('fallback'))).subscr
 ```typescript
 import { Subject, defer, of, switchMap, catchError } from 'rxjs';
 const input$ = new Subject<string>();
-input$.pipe(switchMap(q =>
-  defer(() => {
-    if (q === 'bad') throw Error('failure');
-    return of(q);
-  })
-    .pipe(catchError(() => of('try again')))
-)).subscribe(console.log);
+input$
+  .pipe(
+    switchMap((q) =>
+      defer(() => {
+        if (q === 'bad') throw Error('failure');
+        return of(q);
+      }).pipe(catchError(() => of('try again'))),
+    ),
+  )
+  .subscribe(console.log);
 input$.next('bad');
 input$.next('Angular');
 ```
@@ -4831,7 +4926,7 @@ input$.next('Angular');
 
 ```typescript
 // Inside a component injection context
-this.events$.pipe(takeUntilDestroyed()).subscribe(event=>this.handle(event));
+this.events$.pipe(takeUntilDestroyed()).subscribe((event) => this.handle(event));
 ```
 
 **Expected behavior:** The subscription completes when its context is destroyed.
@@ -4881,8 +4976,7 @@ this.events$.pipe(takeUntilDestroyed()).subscribe(event=>this.handle(event));
 ```typescript
 import { Subject, delay, of, switchMap } from 'rxjs';
 const query$ = new Subject<string>();
-query$.pipe(switchMap(q => of(q).pipe(delay(100))))
-  .subscribe(console.log);
+query$.pipe(switchMap((q) => of(q).pipe(delay(100)))).subscribe(console.log);
 query$.next('old');
 query$.next('new');
 ```
@@ -4906,7 +5000,9 @@ query$.next('new');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2).pipe(concatMap(n=>of(n*10).pipe(delay(10)))).subscribe(console.log);
+of(1, 2)
+  .pipe(concatMap((n) => of(n * 10).pipe(delay(10))))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Outputs 10 then 20; inner streams are queued in order.
@@ -4928,7 +5024,9 @@ of(1,2).pipe(concatMap(n=>of(n*10).pipe(delay(10)))).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2).pipe(mergeMap(n=>of(n).pipe(delay(n===1?30:5)))).subscribe(console.log);
+of(1, 2)
+  .pipe(mergeMap((n) => of(n).pipe(delay(n === 1 ? 30 : 5))))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Likely emits 2 before 1 because both run concurrently.
@@ -5001,7 +5099,7 @@ page$.next(2);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-forkJoin({user:of('Asha'), count:of(1,2)}).subscribe(console.log);
+forkJoin({ user: of('Asha'), count: of(1, 2) }).subscribe(console.log);
 ```
 
 **Expected behavior:** Emits once with user Asha and count 2, after completion.
@@ -5023,7 +5121,7 @@ forkJoin({user:of('Asha'), count:of(1,2)}).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-zip(of(1,2),of('a','b','c')).subscribe(console.log);
+zip(of(1, 2), of('a', 'b', 'c')).subscribe(console.log);
 ```
 
 **Expected behavior:** Emits [1,'a'] and [2,'b']; the unpaired c is unused.
@@ -5045,7 +5143,7 @@ zip(of(1,2),of('a','b','c')).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const settings$=new BehaviorSubject('dark');
+const settings$ = new BehaviorSubject('dark');
 of('save').pipe(withLatestFrom(settings$)).subscribe(console.log);
 ```
 
@@ -5068,7 +5166,7 @@ of('save').pipe(withLatestFrom(settings$)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-concat(of('a','b'),of('c')).subscribe(console.log);
+concat(of('a', 'b'), of('c')).subscribe(console.log);
 ```
 
 **Expected behavior:** The next source starts only after the first completes; output a,b,c.
@@ -5102,7 +5200,9 @@ concat(of('a','b'),of('c')).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const cached$ = this.http.get('/api/catalog').pipe(shareReplay({bufferSize:1,refCount:true}));
+const cached$ = this.http
+  .get('/api/catalog')
+  .pipe(shareReplay({ bufferSize: 1, refCount: true }));
 ```
 
 **Expected behavior:** Subscribers to the same instance share a request and replay the latest result; expiration needs explicit policy.
@@ -5136,7 +5236,7 @@ const cached$ = this.http.get('/api/catalog').pipe(shareReplay({bufferSize:1,ref
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.http.get('/api/catalog').pipe(retry({count:2,delay:1000}));
+this.http.get('/api/catalog').pipe(retry({ count: 2, delay: 1000 }));
 ```
 
 **Expected behavior:** At most two retries occur after failure; retry only appropriate transient failures.
@@ -5158,7 +5258,7 @@ this.http.get('/api/catalog').pipe(retry({count:2,delay:1000}));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-NEVER.pipe(timeout(3000)).subscribe({error:e=>console.log(e.name)});
+NEVER.pipe(timeout(3000)).subscribe({ error: (e) => console.log(e.name) });
 ```
 
 **Expected behavior:** A non-emitting stream reports TimeoutError after the limit.
@@ -5230,7 +5330,8 @@ NEVER.pipe(timeout(3000)).subscribe({error:e=>console.log(e.name)});
 ```typescript
 import { Subject, delay, exhaustMap, of } from 'rxjs';
 const clicks$ = new Subject<void>();
-clicks$.pipe(exhaustMap(() => of('demo request').pipe(delay(100))))
+clicks$
+  .pipe(exhaustMap(() => of('demo request').pipe(delay(100))))
   .subscribe(console.log);
 clicks$.next();
 clicks$.next();
@@ -5282,7 +5383,7 @@ clicks$.next();
 // TestScheduler.run callback helpers
 const source = hot('a-b----|');
 const inner = cold('---x|');
-expectObservable(source.pipe(switchMap(()=>inner))).toBe('-----x-|');
+expectObservable(source.pipe(switchMap(() => inner))).toBe('-----x-|');
 ```
 
 **Expected behavior:** The first inner emission is canceled by b; only the second x appears.
@@ -5342,7 +5443,7 @@ expectObservable(source.pipe(switchMap(()=>inner))).toBe('-----x-|');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const form = new FormGroup({name:new FormControl('',{nonNullable:true})});
+const form = new FormGroup({ name: new FormControl('', { nonNullable: true }) });
 form.controls.name.setValue('Asha');
 ```
 
@@ -5389,7 +5490,10 @@ form.controls.name.setValue('Asha');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const name = new FormControl('', {nonNullable:true,validators:Validators.required});
+const name = new FormControl('', {
+  nonNullable: true,
+  validators: Validators.required,
+});
 name.setValue('Asha'); // name.valid === true
 ```
 
@@ -5412,7 +5516,10 @@ name.setValue('Asha'); // name.valid === true
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const address=new FormGroup({city:new FormControl('Delhi'),pin:new FormControl('110001')});
+const address = new FormGroup({
+  city: new FormControl('Delhi'),
+  pin: new FormControl('110001'),
+});
 console.log(address.value.city);
 ```
 
@@ -5459,7 +5566,7 @@ phones.push(new FormControl('456'));
 
 ```typescript
 const flags = new FormRecord<FormControl<boolean>>({});
-flags.addControl('email',new FormControl(true,{nonNullable:true}));
+flags.addControl('email', new FormControl(true, { nonNullable: true }));
 ```
 
 **Expected behavior:** A runtime key maps to a consistently typed boolean control.
@@ -5482,7 +5589,7 @@ flags.addControl('email',new FormControl(true,{nonNullable:true}));
 
 ```typescript
 // Injected FormBuilder as fb
-const form = this.fb.nonNullable.group({name:'',age:18});
+const form = this.fb.nonNullable.group({ name: '', age: 18 });
 ```
 
 **Expected behavior:** The builder creates non-nullable typed controls.
@@ -5506,7 +5613,7 @@ const form = this.fb.nonNullable.group({name:'',age:18});
 ```typescript
 import { FormControl } from '@angular/forms';
 const nullable = new FormControl('Angular');
-const nonNullable = new FormControl('Angular', {nonNullable:true});
+const nonNullable = new FormControl('Angular', { nonNullable: true });
 nullable.reset();
 nonNullable.reset();
 console.log(nullable.value, nonNullable.value);
@@ -5533,11 +5640,11 @@ console.log(nullable.value, nonNullable.value);
 ```typescript
 import { FormGroup, FormControl } from '@angular/forms';
 const form = new FormGroup({
-  name: new FormControl('', {nonNullable:true}),
-  city: new FormControl('', {nonNullable:true})
+  name: new FormControl('', { nonNullable: true }),
+  city: new FormControl('', { nonNullable: true }),
 });
-form.setValue({name:'Mohit',city:'Delhi'});
-form.patchValue({city:'Ghaziabad'});
+form.setValue({ name: 'Mohit', city: 'Delhi' });
+form.patchValue({ city: 'Ghaziabad' });
 console.log(form.value);
 ```
 
@@ -5596,7 +5703,10 @@ console.log(form.value);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const email = new FormControl('',{updateOn:'blur',validators:Validators.email});
+const email = new FormControl('', {
+  updateOn: 'blur',
+  validators: Validators.email,
+});
 ```
 
 **Expected behavior:** View-originated updates and validation wait for blur.
@@ -5618,8 +5728,8 @@ const email = new FormControl('',{updateOn:'blur',validators:Validators.email});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-name.valueChanges.subscribe(v=>console.log(v));
-name.statusChanges.subscribe(s=>console.log(s));
+name.valueChanges.subscribe((v) => console.log(v));
+name.statusChanges.subscribe((s) => console.log(s));
 ```
 
 **Expected behavior:** Listeners observe value and validity status updates separately.
@@ -5644,7 +5754,7 @@ name.statusChanges.subscribe(s=>console.log(s));
 import { FormGroup, FormControl } from '@angular/forms';
 const form = new FormGroup({
   name: new FormControl('Demo'),
-  role: new FormControl('student')
+  role: new FormControl('student'),
 });
 form.controls.role.disable();
 console.log(form.value);
@@ -5694,7 +5804,8 @@ console.log(form.getRawValue());
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const positive: ValidatorFn = control => control.value>0 ? null : {positive:true};
+const positive: ValidatorFn = (control) =>
+  control.value > 0 ? null : { positive: true };
 ```
 
 **Expected behavior:** A valid number returns null; invalid input returns an error map.
@@ -5728,7 +5839,7 @@ const positive: ValidatorFn = control => control.value>0 ? null : {positive:true
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const accepted = new FormControl(false,Validators.requiredTrue);
+const accepted = new FormControl(false, Validators.requiredTrue);
 console.assert(accepted.invalid);
 ```
 
@@ -5751,7 +5862,10 @@ console.assert(accepted.invalid);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const password = new FormControl('',[Validators.required,Validators.minLength(8)]);
+const password = new FormControl('', [
+  Validators.required,
+  Validators.minLength(8),
+]);
 ```
 
 **Expected behavior:** Both required and minimum length constraints apply.
@@ -5836,10 +5950,12 @@ items.removeAt(0);
 
 ```typescript
 import { AbstractControl, ValidationErrors } from '@angular/forms';
-export function matchPasswords(control: AbstractControl): ValidationErrors|null {
+export function matchPasswords(
+  control: AbstractControl,
+): ValidationErrors | null {
   const a = control.get('password')?.value;
   const b = control.get('confirmation')?.value;
-  return typeof a === 'string' && a === b ? null : {mismatch:true};
+  return typeof a === 'string' && a === b ? null : { mismatch: true };
 }
 ```
 
@@ -5923,7 +6039,7 @@ control.updateValueAndValidity();
 **Practical example (illustrative excerpt)**
 
 ```typescript
-control.setValue('Draft',{emitEvent:false});
+control.setValue('Draft', { emitEvent: false });
 ```
 
 **Expected behavior:** The control value changes without emitting valueChanges/statusChanges for that update.
@@ -5972,9 +6088,16 @@ control.setValue('Draft',{emitEvent:false});
 class ValueAccessorSketch {
   private changed: (value: number) => void = () => {};
   value = 0;
-  writeValue(value: number) { this.value = value; }
-  registerOnChange(fn: (value: number) => void) { this.changed = fn; }
-  userSelect(value: number) { this.value = value; this.changed(value); }
+  writeValue(value: number) {
+    this.value = value;
+  }
+  registerOnChange(fn: (value: number) => void) {
+    this.changed = fn;
+  }
+  userSelect(value: number) {
+    this.value = value;
+    this.changed(value);
+  }
 }
 ```
 
@@ -6034,7 +6157,13 @@ class ValueAccessorSketch {
 
 ```typescript
 // In custom CVA component metadata
-providers:[{provide:NG_VALUE_ACCESSOR,useExisting:forwardRef(()=>RatingComponent),multi:true}]
+providers: [
+  {
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => RatingComponent),
+    multi: true,
+  },
+];
 ```
 
 **Expected behavior:** The form discovers the existing component's value accessor.
@@ -6093,7 +6222,10 @@ providers:[{provide:NG_VALUE_ACCESSOR,useExisting:forwardRef(()=>RatingComponent
 
 ```typescript
 // Async validator excerpt
-return api.checkName(control.value).pipe(take(1),map(taken=>taken?{taken:true}:null));
+return api.checkName(control.value).pipe(
+  take(1),
+  map((taken) => (taken ? { taken: true } : null)),
+);
 ```
 
 **Expected behavior:** A response yields one validation result and completes; also handle network errors.
@@ -6211,7 +6343,8 @@ return api.checkName(control.value).pipe(take(1),map(taken=>taken?{taken:true}:n
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const canLeave: CanDeactivateFn<Editor> = editor => !editor.form.dirty || editor.confirmDiscard();
+const canLeave: CanDeactivateFn<Editor> = (editor) =>
+  !editor.form.dirty || editor.confirmDiscard();
 ```
 
 **Expected behavior:** Navigation is allowed when the form is clean or the user confirms discarding.
@@ -6237,10 +6370,13 @@ const canLeave: CanDeactivateFn<Editor> = editor => !editor.form.dirty || editor
 ```typescript
 import { provideRouter, Routes } from '@angular/router';
 const routes: Routes = [
-  {path:'courses',loadComponent:() => import('./courses').then(m=>m.Courses)},
-  {path:'',redirectTo:'courses',pathMatch:'full'}
+  {
+    path: 'courses',
+    loadComponent: () => import('./courses').then((m) => m.Courses),
+  },
+  { path: '', redirectTo: 'courses', pathMatch: 'full' },
 ];
-export const appConfig = {providers:[provideRouter(routes)]};
+export const appConfig = { providers: [provideRouter(routes)] };
 ```
 
 **Expected behavior:** With RouterOutlet in the shell, /courses loads the lazy component. The Courses file belongs to your app.
@@ -6284,7 +6420,7 @@ const id = this.route.snapshot.paramMap.get('id');
 **Practical example (illustrative excerpt)**
 
 ```html
-<a [routerLink]="['/orders',42]" [queryParams]="{tab:'history'}">Order</a>
+<a [routerLink]="['/orders', 42]" [queryParams]="{ tab: 'history' }">Order</a>
 ```
 
 **Expected behavior:** The URL is /orders/42?tab=history.
@@ -6306,7 +6442,7 @@ const id = this.route.snapshot.paramMap.get('id');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const id$ = this.route.paramMap.pipe(map(params=>params.get('id')));
+const id$ = this.route.paramMap.pipe(map((params) => params.get('id')));
 ```
 
 **Expected behavior:** A reused component can observe parameter changes.
@@ -6328,7 +6464,11 @@ const id$ = this.route.paramMap.pipe(map(params=>params.get('id')));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const routes: Routes = [{path:'new',component:NewOrder},{path:':id',component:Order},{path:'**',component:NotFound}];
+const routes: Routes = [
+  { path: 'new', component: NewOrder },
+  { path: ':id', component: Order },
+  { path: '**', component: NotFound },
+];
 ```
 
 **Expected behavior:** Specific new route wins before the parameterized and wildcard routes.
@@ -6398,7 +6538,12 @@ const routes: Routes = [{path:'new',component:NewOrder},{path:':id',component:Or
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const routes: Routes = [{path:'reports',loadComponent:()=>import('./reports').then(m=>m.Reports)}];
+const routes: Routes = [
+  {
+    path: 'reports',
+    loadComponent: () => import('./reports').then((m) => m.Reports),
+  },
+];
 ```
 
 **Expected behavior:** The standalone component chunk loads when the route is visited.
@@ -6420,7 +6565,12 @@ const routes: Routes = [{path:'reports',loadComponent:()=>import('./reports').th
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const routes: Routes = [{path:'admin',loadChildren:()=>import('./admin.routes').then(m=>m.ADMIN_ROUTES)}];
+const routes: Routes = [
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin.routes').then((m) => m.ADMIN_ROUTES),
+  },
+];
 ```
 
 **Expected behavior:** The admin route configuration is lazy-loaded.
@@ -6454,7 +6604,8 @@ const routes: Routes = [{path:'admin',loadChildren:()=>import('./admin.routes').
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const guard: CanActivateFn = () => inject(Auth).signedIn() || inject(Router).createUrlTree(['/login']);
+const guard: CanActivateFn = () =>
+  inject(Auth).signedIn() || inject(Router).createUrlTree(['/login']);
 ```
 
 **Expected behavior:** Signed-out users are redirected; the API must enforce authorization independently.
@@ -6551,7 +6702,7 @@ export const guard: CanActivateFn = () =>
 **Practical example (illustrative excerpt)**
 
 ```typescript
-provideRouter(routes,withComponentInputBinding());
+provideRouter(routes, withComponentInputBinding());
 // Routed component field: id = input.required<string>();
 ```
 
@@ -6574,7 +6725,7 @@ provideRouter(routes,withComponentInputBinding());
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.router.navigate(['../',nextId],{relativeTo:this.route});
+this.router.navigate(['../', nextId], { relativeTo: this.route });
 ```
 
 **Expected behavior:** Navigation resolves relative to the active route segment.
@@ -6647,8 +6798,8 @@ this.router.navigate(['../',nextId],{relativeTo:this.route});
 // Angular component with router and current ActivatedRoute injected:
 this.router.navigate([], {
   relativeTo: this.route,
-  queryParams: {page:2},
-  queryParamsHandling: 'merge'
+  queryParams: { page: 2 },
+  queryParamsHandling: 'merge',
 });
 ```
 
@@ -6685,7 +6836,7 @@ this.router.navigate([], {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-bootstrapApplication(App,{providers:[provideHttpClient()]});
+bootstrapApplication(App, { providers: [provideHttpClient()] });
 ```
 
 **Expected behavior:** HttpClient becomes available from application DI.
@@ -6707,8 +6858,8 @@ bootstrapApplication(App,{providers:[provideHttpClient()]});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const courses$=this.http.get<Course[]>('/api/courses');
-courses$.subscribe(courses=>console.log(courses.length));
+const courses$ = this.http.get<Course[]>('/api/courses');
+courses$.subscribe((courses) => console.log(courses.length));
 ```
 
 **Expected behavior:** The subscribed request emits the typed response, without runtime schema validation.
@@ -6730,7 +6881,9 @@ courses$.subscribe(courses=>console.log(courses.length));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.http.get('/health',{responseType:'text',observe:'response'}).subscribe(r=>console.log(r.status,r.body));
+this.http
+  .get('/health', { responseType: 'text', observe: 'response' })
+  .subscribe((r) => console.log(r.status, r.body));
 ```
 
 **Expected behavior:** The full HTTP response includes status and a string body.
@@ -6754,9 +6907,9 @@ this.http.get('/health',{responseType:'text',observe:'response'}).subscribe(r=>c
 ```typescript
 import { HttpParams } from '@angular/common/http';
 let params = new HttpParams();
-params.set('page','2'); // discarded returned value
+params.set('page', '2'); // discarded returned value
 console.log(params.has('page')); // false
-params = params.set('page','2');
+params = params.set('page', '2');
 console.log(params.get('page')); // '2'
 ```
 
@@ -6779,7 +6932,7 @@ console.log(params.get('page')); // '2'
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const params=new HttpParams().append('tag','angular').append('tag','rxjs');
+const params = new HttpParams().append('tag', 'angular').append('tag', 'rxjs');
 ```
 
 **Expected behavior:** Serializes as tag=angular&tag=rxjs.
@@ -6813,9 +6966,13 @@ const params=new HttpParams().append('tag','angular').append('tag','rxjs');
 **Practical example (exercise excerpt)**
 
 ```typescript
-import { provideHttpClient, withInterceptors, HttpInterceptorFn } from '@angular/common/http';
+import {
+  provideHttpClient,
+  withInterceptors,
+  HttpInterceptorFn,
+} from '@angular/common/http';
 const demoHeader: HttpInterceptorFn = (req, next) =>
-  next(req.clone({setHeaders:{'X-Client':'interview-lab'}}));
+  next(req.clone({ setHeaders: { 'X-Client': 'interview-lab' } }));
 export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 ```
 
@@ -6838,7 +6995,8 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 **Practical example (illustrative excerpt)**
 
 ```typescript
-export const trace: HttpInterceptorFn = (req,next)=>next(req.clone({setHeaders:{'X-Client':'web'}}));
+export const trace: HttpInterceptorFn = (req, next) =>
+  next(req.clone({ setHeaders: { 'X-Client': 'web' } }));
 ```
 
 **Expected behavior:** The cloned request contains the header without mutating the original.
@@ -6860,9 +7018,9 @@ export const trace: HttpInterceptorFn = (req,next)=>next(req.clone({setHeaders:{
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const SKIP_CACHE = new HttpContextToken(()=>false);
-const context=new HttpContext().set(SKIP_CACHE,true);
-this.http.get('/api/items',{context});
+const SKIP_CACHE = new HttpContextToken(() => false);
+const context = new HttpContext().set(SKIP_CACHE, true);
+this.http.get('/api/items', { context });
 ```
 
 **Expected behavior:** Interceptors can read the request-local option without adding an HTTP header.
@@ -6920,7 +7078,9 @@ this.http.get('/api/items',{context});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-query$.pipe(switchMap(q=>this.http.get('/api/search',{params:{q}}))).subscribe();
+query$
+  .pipe(switchMap((q) => this.http.get('/api/search', { params: { q } })))
+  .subscribe();
 ```
 
 **Expected behavior:** A newer query unsubscribes the previous request.
@@ -6954,9 +7114,9 @@ query$.pipe(switchMap(q=>this.http.get('/api/search',{params:{q}}))).subscribe()
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const body=new FormData();
-body.append('resume',file);
-this.http.post('/api/upload',body).subscribe();
+const body = new FormData();
+body.append('resume', file);
+this.http.post('/api/upload', body).subscribe();
 ```
 
 **Expected behavior:** The browser supplies the multipart boundary; the server validates the file.
@@ -7099,11 +7259,11 @@ GET /profile + If-None-Match: "v1" → 304 Not Modified
 ```typescript
 // Angular TestBed setup (service and endpoint are application files):
 TestBed.configureTestingModule({
-  providers:[provideHttpClient(),provideHttpClientTesting()]
+  providers: [provideHttpClient(), provideHttpClientTesting()],
 });
 const http = TestBed.inject(HttpClient);
 const mock = TestBed.inject(HttpTestingController);
-http.get('/api/items').subscribe(items => console.log(items));
+http.get('/api/items').subscribe((items) => console.log(items));
 mock.expectOne('/api/items').flush(['Angular']);
 mock.verify();
 ```
@@ -7159,7 +7319,7 @@ export class FavoritesStore {
   private readonly ids = signal<readonly string[]>([]);
   readonly favorites = this.ids.asReadonly();
   add(id: string) {
-    this.ids.update(ids => ids.includes(id)?ids:[...ids,id]);
+    this.ids.update((ids) => (ids.includes(id) ? ids : [...ids, id]));
   }
 }
 ```
@@ -7183,9 +7343,9 @@ export class FavoritesStore {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const entities={42:{id:42,title:'Angular'}};
-const ids=[42];
-const rows=ids.map(id=>entities[id as keyof typeof entities]);
+const entities = { 42: { id: 42, title: 'Angular' } };
+const ids = [42];
+const rows = ids.map((id) => entities[id as keyof typeof entities]);
 ```
 
 **Expected behavior:** The data is stored by ID and selected in an ordered list.
@@ -7207,8 +7367,10 @@ const rows=ids.map(id=>entities[id as keyof typeof entities]);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const cart=signal([{price:99,qty:2}]);
-const total=computed(()=>cart().reduce((sum,item)=>sum+item.price*item.qty,0));
+const cart = signal([{ price: 99, qty: 2 }]);
+const total = computed(() =>
+  cart().reduce((sum, item) => sum + item.price * item.qty, 0),
+);
 ```
 
 **Expected behavior:** Total is derived as 198 and follows cart changes.
@@ -7253,7 +7415,9 @@ idle → loading → success
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function reducer(count:number, action:'increment'|'reset') { return action==='reset'?0:count+1; }
+function reducer(count: number, action: 'increment' | 'reset') {
+  return action === 'reset' ? 0 : count + 1;
+}
 ```
 
 **Expected behavior:** reducer(2,'increment') returns 3 without mutating input.
@@ -7569,7 +7733,11 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```html
-@defer (on viewport) { <app-chart /> } @placeholder { <p>Chart preview</p> }
+@defer (on viewport) {
+  <app-chart />
+} @placeholder {
+  <p>Chart preview</p>
+}
 ```
 
 **Expected behavior:** Placeholder participates in layout before the chart is loaded.
@@ -7591,7 +7759,13 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```html
-@defer { <app-report /> } @loading { Loading report } @error { Could not load report }
+@defer {
+  <app-report />
+} @loading {
+  Loading report
+} @error {
+  Could not load report
+}
 ```
 
 **Expected behavior:** Loading and dependency-load failure have distinct fallback UI.
@@ -7637,7 +7811,7 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```html
-<img ngSrc="hero.webp" width="1200" height="600" priority alt="Course">
+<img ngSrc="hero.webp" width="1200" height="600" priority alt="Course" />
 ```
 
 **Expected behavior:** With NgOptimizedImage imported, the primary image has explicit dimensions and loading priority.
@@ -7695,7 +7869,11 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```json
-{"budgets":[{"type":"initial","maximumWarning":"500kb","maximumError":"1mb"}]}
+{
+  "budgets": [
+    { "type": "initial", "maximumWarning": "500kb", "maximumError": "1mb" }
+  ]
+}
 ```
 
 **Expected behavior:** The configured build target warns or fails above specified initial bundle thresholds.
@@ -8025,7 +8203,7 @@ Client Angular attaches bindings and event listeners
 
 ```typescript
 // Browser-only DOM work in a component constructor
-afterNextRender(()=> this.widget.initialize());
+afterNextRender(() => this.widget.initialize());
 ```
 
 **Expected behavior:** The render callback does not run during SSR.
@@ -8072,7 +8250,7 @@ afterNextRender(()=> this.widget.initialize());
 
 ```typescript
 // Inside an injected HttpClient service:
-return this.http.get('/api/profile', {transferCache: false});
+return this.http.get('/api/profile', { transferCache: false });
 ```
 
 **Expected behavior:** The personalized request is explicitly excluded from HTTP transfer caching.
@@ -8151,7 +8329,10 @@ const itemId = 'course-' + course.id;
 
 ```typescript
 this.title.setTitle('Angular Interview Questions');
-this.meta.updateTag({name:'description',content:'Practice Angular interview topics.'});
+this.meta.updateTag({
+  name: 'description',
+  content: 'Practice Angular interview topics.',
+});
 ```
 
 **Expected behavior:** The current page title and description are updated through Angular services.
@@ -8319,7 +8500,9 @@ this.meta.updateTag({name:'description',content:'Practice Angular interview topi
 **Practical example (illustrative excerpt)**
 
 ```typescript
-TestBed.configureTestingModule({providers:[{provide:Api,useValue:fakeApi}]});
+TestBed.configureTestingModule({
+  providers: [{ provide: Api, useValue: fakeApi }],
+});
 const service = TestBed.inject(Api);
 ```
 
@@ -8366,8 +8549,10 @@ const service = TestBed.inject(Api);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-await TestBed.configureTestingModule({imports:[CourseCard]}).compileComponents();
-const fixture=TestBed.createComponent(CourseCard);
+await TestBed.configureTestingModule({
+  imports: [CourseCard],
+}).compileComponents();
+const fixture = TestBed.createComponent(CourseCard);
 ```
 
 **Expected behavior:** The standalone component is imported and instantiated for testing.
@@ -8449,7 +8634,7 @@ const fixture=TestBed.createComponent(CourseCard);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const field=new FormControl('',Validators.required);
+const field = new FormControl('', Validators.required);
 console.assert(field.invalid);
 field.setValue('Angular');
 console.assert(field.valid);
@@ -8489,10 +8674,10 @@ console.assert(field.valid);
 import { signal, computed } from '@angular/core';
 import assert from 'node:assert/strict';
 const n = signal(3);
-const square = computed(() => n()*n);
-assert.equal(square(),9);
+const square = computed(() => n() * n);
+assert.equal(square(), 9);
 n.set(4);
-assert.equal(square(),16);
+assert.equal(square(), 16);
 ```
 
 **Expected behavior:** Both assertions pass without mounting a component.
@@ -8563,7 +8748,7 @@ assert.equal(square(),16);
 
 ```typescript
 // Playwright-style test:
-await page.getByRole('button',{name:'Save'}).click();
+await page.getByRole('button', { name: 'Save' }).click();
 await page.getByRole('status').getByText('Saved').waitFor();
 ```
 
@@ -8765,9 +8950,14 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 ```typescript
 import { provideHttpClient, withXsrfConfiguration } from '@angular/common/http';
-export const providers = [provideHttpClient(withXsrfConfiguration({
-  cookieName: 'APP-XSRF', headerName: 'X-APP-XSRF'
-}))];
+export const providers = [
+  provideHttpClient(
+    withXsrfConfiguration({
+      cookieName: 'APP-XSRF',
+      headerName: 'X-APP-XSRF',
+    }),
+  ),
+];
 ```
 
 **Expected behavior:** The configured interceptor uses these names on eligible requests; the server must set and validate the corresponding token.
@@ -8873,7 +9063,7 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 ```html
 <label for="email">Email address</label>
-<input id="email" type="email" aria-describedby="email-help">
+<input id="email" type="email" aria-describedby="email-help" />
 <p id="email-help">Use the address for your account.</p>
 ```
 
@@ -8918,7 +9108,10 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 **Practical example (illustrative excerpt)**
 
 ```css
-button:focus-visible { outline: 3px solid #245bd0; outline-offset: 3px; }
+button:focus-visible {
+  outline: 3px solid #245bd0;
+  outline-offset: 3px;
+}
 ```
 
 **Expected behavior:** Keyboard focus remains visible.
@@ -9058,7 +9251,7 @@ button:focus-visible { outline: 3px solid #245bd0; outline-offset: 3px; }
 **Practical example (illustrative excerpt)**
 
 ```typescript
-@NgModule({declarations:[LegacyCard],exports:[LegacyCard]})
+@NgModule({ declarations: [LegacyCard], exports: [LegacyCard] })
 export class LegacyUiModule {}
 ```
 
@@ -9117,7 +9310,7 @@ export class LegacyUiModule {}
 **Practical example (illustrative excerpt)**
 
 ```typescript
-bootstrapApplication(App,{providers:[importProvidersFrom(LegacyCoreModule)]});
+bootstrapApplication(App, { providers: [importProvidersFrom(LegacyCoreModule)] });
 ```
 
 **Expected behavior:** Existing NgModule providers can be collected during standalone migration.
@@ -9152,7 +9345,9 @@ bootstrapApplication(App,{providers:[importProvidersFrom(LegacyCoreModule)]});
 
 ```html
 <!-- Modern replacement for legacy *ngIf -->
-@if (ready) { <p>Ready</p> }
+@if (ready) {
+  <p>Ready</p>
+}
 ```
 
 **Expected behavior:** The block renders Ready only when the condition is truthy.
@@ -9279,7 +9474,9 @@ export { CourseCard } from './lib/course-card';
 **Practical example (illustrative excerpt)**
 
 ```json
-{"peerDependencies":{"@angular/core":"^22.0.0","@angular/common":"^22.0.0"}}
+{
+  "peerDependencies": { "@angular/core": "^22.0.0", "@angular/common": "^22.0.0" }
+}
 ```
 
 **Expected behavior:** The application supplies compatible Angular packages rather than the library bundling its own copy.
@@ -9338,7 +9535,9 @@ shared/   (reusable UI and utilities)
 **Practical example (illustrative excerpt)**
 
 ```typescript
-interface CourseRepository { list(): Observable<Course[]>; }
+interface CourseRepository {
+  list(): Observable<Course[]>;
+}
 ```
 
 **Expected behavior:** Components can depend on a narrow contract; Angular injection needs a runtime token.
@@ -9448,9 +9647,9 @@ interface CourseRepository { list(): Observable<Course[]>; }
 ```typescript
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 @Component({
-  selector:'app-example',
-  template:'Example',
-  changeDetection: ChangeDetectionStrategy.Eager
+  selector: 'app-example',
+  template: 'Example',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Example {}
 ```
@@ -9490,7 +9689,9 @@ import { Service, inject } from '@angular/core';
 
 @Service()
 export class MessageService {
-  getMessage() { return 'Hello'; }
+  getMessage() {
+    return 'Hello';
+  }
 }
 // In an injection context:
 const messages = inject(MessageService);
@@ -9529,7 +9730,7 @@ const messages = inject(MessageService);
 ```typescript
 // In an Angular-created component:
 private readonly exporter = injectAsync(() =>
-  import('./report-exporter').then(m => m.ReportExporter)
+  import('./report-exporter').then((m) => m.ReportExporter),
 );
 async exportReport() {
   const service = await this.exporter();
@@ -9582,8 +9783,12 @@ async exportReport() {
 ```html
 @switch (status()) {
   @case ('ready')
-  @case ('cached') { <p>Available</p> }
-  @default { <p>Waiting</p> }
+  @case ('cached') {
+    <p>Available</p>
+  }
+  @default {
+    <p>Waiting</p>
+  }
 }
 ```
 
@@ -9608,8 +9813,12 @@ async exportReport() {
 ```html
 @let currentState = state();
 @switch (currentState) {
-  @case ('loading') { <p>Loading</p> }
-  @case ('ready') { <p>Ready</p> }
+  @case ('loading') {
+    <p>Loading</p>
+  }
+  @case ('ready') {
+    <p>Ready</p>
+  }
   @default never;
 }
 ```
@@ -9633,7 +9842,7 @@ async exportReport() {
 **Practical example (illustrative excerpt)**
 
 ```html
-<app-card [options]="{...defaults, compact: true}" />
+<app-card [options]="{ ...defaults, compact: true }" />
 ```
 
 **Expected behavior:** The merged object overrides compact without changing defaults.
@@ -9680,7 +9889,7 @@ async exportReport() {
 
 ```typescript
 // Component members; import form from @angular/forms/signals
-model = signal({name:''});
+model = signal({ name: '' });
 profileForm = form(this.model);
 // Template (import FormField): <input [formField]="profileForm.name">
 ```
@@ -9705,7 +9914,7 @@ profileForm = form(this.model);
 
 ```typescript
 // Signal form model
-profile = signal({name:'Asha'});
+profile = signal({ name: 'Asha' });
 profileForm = form(this.profile);
 // profile() owns the current value
 ```
@@ -9754,7 +9963,9 @@ profileForm = form(this.profile);
 
 ```typescript
 // Component member; import httpResource from @angular/common/http
-results = httpResource<Course[]>(()=>'/api/courses?q='+encodeURIComponent(this.query()));
+results = httpResource<Course[]>(
+  () => '/api/courses?q=' + encodeURIComponent(this.query()),
+);
 ```
 
 **Expected behavior:** Changing query reacts by requesting the new data; handle loading and error states.
@@ -9811,9 +10022,13 @@ User click → explicit mutation command → invalidate/refetch
 **Practical example (illustrative excerpt)**
 
 ```html
-@if (courses.error()) { <p>Could not load</p> }
-@else if (courses.hasValue()) { <p>{{ courses.value().length }}</p> }
-@else { <p>Loading...</p> }
+@if (courses.error()) {
+  <p>Could not load</p>
+} @else if (courses.hasValue()) {
+  <p>{{ courses.value().length }}</p>
+} @else {
+  <p>Loading...</p>
+}
 ```
 
 **Expected behavior:** The template reads value only when the resource has one.

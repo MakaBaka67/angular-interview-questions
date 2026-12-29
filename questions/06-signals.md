@@ -40,7 +40,7 @@ import { signal, computed } from '@angular/core';
 const count = signal(2);
 const doubled = computed(() => count() * 2);
 console.log(doubled());
-count.update(n => n + 1);
+count.update((n) => n + 1);
 console.log(doubled());
 ```
 
@@ -63,7 +63,7 @@ console.log(doubled());
 ```typescript
 const price = signal(99);
 const quantity = signal(2);
-const total = computed(()=>price()*quantity());
+const total = computed(() => price() * quantity());
 quantity.set(3); // total() === 297
 ```
 
@@ -84,8 +84,9 @@ quantity.set(3); // total() === 297
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const show = signal(false), name = signal('Mohit');
-const label = computed(()=>show() ? name() : 'Hidden');
+const show = signal(false),
+  name = signal('Mohit');
+const label = computed(() => (show() ? name() : 'Hidden'));
 label(); // name is not tracked yet
 ```
 
@@ -116,7 +117,7 @@ label(); // name is not tracked yet
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const state = signal({count:0});
+const state = signal({ count: 0 });
 const original = state();
 state.set(original);
 ```
@@ -191,9 +192,9 @@ writable.set(2); // publicCount() === 2
 
 ```typescript
 // Inside an injection context
-effect(onCleanup => {
-  const id = setInterval(()=>console.log('tick'),1000);
-  onCleanup(()=>clearInterval(id));
+effect((onCleanup) => {
+  const id = setInterval(() => console.log('tick'), 1000);
+  onCleanup(() => clearInterval(id));
 });
 ```
 
@@ -214,7 +215,9 @@ effect(onCleanup => {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-effect(()=>{ console.log(userId(), untracked(theme)); });
+effect(() => {
+  console.log(userId(), untracked(theme));
+});
 ```
 
 **Expected behavior:** Theme is read without making the effect depend on it.
@@ -289,8 +292,8 @@ console.log(selected());
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const value = signal({done:false});
-value.update(v=>({...v,done:true}));
+const value = signal({ done: false });
+value.update((v) => ({ ...v, done: true }));
 ```
 
 **Expected behavior:** Replacing the object notifies consumers of the new reference.
@@ -331,7 +334,7 @@ value.update(v=>({...v,done:true}));
 
 ```typescript
 // Component member; import toSignal from @angular/core/rxjs-interop
-count = toSignal(this.count$, {initialValue:0});
+count = toSignal(this.count$, { initialValue: 0 });
 ```
 
 **Expected behavior:** The signal starts at zero and follows Observable emissions.
@@ -376,7 +379,7 @@ import { signal, computed } from '@angular/core';
 const items = signal(['book']);
 const size = computed(() => items().length);
 console.log(size()); // 1
-items.update(xs => [...xs, 'course']);
+items.update((xs) => [...xs, 'course']);
 console.log(size()); // 2
 ```
 
@@ -407,9 +410,10 @@ console.log(size()); // 2
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const n = signal(2), doubled = computed(()=>n()*2);
+const n = signal(2),
+  doubled = computed(() => n() * 2);
 n.set(5);
-console.assert(doubled()===10);
+console.assert(doubled() === 10);
 ```
 
 **Expected behavior:** The computed value updates without a mounted component.

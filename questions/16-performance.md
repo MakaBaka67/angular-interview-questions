@@ -76,7 +76,11 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```html
-@defer (on viewport) { <app-chart /> } @placeholder { <p>Chart preview</p> }
+@defer (on viewport) {
+  <app-chart />
+} @placeholder {
+  <p>Chart preview</p>
+}
 ```
 
 **Expected behavior:** Placeholder participates in layout before the chart is loaded.
@@ -96,7 +100,13 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```html
-@defer { <app-report /> } @loading { Loading report } @error { Could not load report }
+@defer {
+  <app-report />
+} @loading {
+  Loading report
+} @error {
+  Could not load report
+}
 ```
 
 **Expected behavior:** Loading and dependency-load failure have distinct fallback UI.
@@ -136,7 +146,7 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```html
-<img ngSrc="hero.webp" width="1200" height="600" priority alt="Course">
+<img ngSrc="hero.webp" width="1200" height="600" priority alt="Course" />
 ```
 
 **Expected behavior:** With NgOptimizedImage imported, the primary image has explicit dimensions and loading priority.
@@ -186,7 +196,11 @@ await module.exportReport();
 **Practical example (illustrative excerpt)**
 
 ```json
-{"budgets":[{"type":"initial","maximumWarning":"500kb","maximumError":"1mb"}]}
+{
+  "budgets": [
+    { "type": "initial", "maximumWarning": "500kb", "maximumError": "1mb" }
+  ]
+}
 ```
 
 **Expected behavior:** The configured build target warns or fails above specified initial bundle thresholds.

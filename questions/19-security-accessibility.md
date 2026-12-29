@@ -116,9 +116,14 @@ Official reading: [security](https://angular.dev/best-practices/security) · [a1
 
 ```typescript
 import { provideHttpClient, withXsrfConfiguration } from '@angular/common/http';
-export const providers = [provideHttpClient(withXsrfConfiguration({
-  cookieName: 'APP-XSRF', headerName: 'X-APP-XSRF'
-}))];
+export const providers = [
+  provideHttpClient(
+    withXsrfConfiguration({
+      cookieName: 'APP-XSRF',
+      headerName: 'X-APP-XSRF',
+    }),
+  ),
+];
 ```
 
 **Expected behavior:** The configured interceptor uses these names on eligible requests; the server must set and validate the corresponding token.
@@ -210,7 +215,7 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 ```html
 <label for="email">Email address</label>
-<input id="email" type="email" aria-describedby="email-help">
+<input id="email" type="email" aria-describedby="email-help" />
 <p id="email-help">Use the address for your account.</p>
 ```
 
@@ -251,7 +256,10 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 **Practical example (illustrative excerpt)**
 
 ```css
-button:focus-visible { outline: 3px solid #245bd0; outline-offset: 3px; }
+button:focus-visible {
+  outline: 3px solid #245bd0;
+  outline-offset: 3px;
+}
 ```
 
 **Expected behavior:** Keyboard focus remains visible.

@@ -45,7 +45,9 @@ Official reading: [testing](https://angular.dev/guide/testing) · [components-ba
 **Practical example (illustrative excerpt)**
 
 ```typescript
-TestBed.configureTestingModule({providers:[{provide:Api,useValue:fakeApi}]});
+TestBed.configureTestingModule({
+  providers: [{ provide: Api, useValue: fakeApi }],
+});
 const service = TestBed.inject(Api);
 ```
 
@@ -86,8 +88,10 @@ const service = TestBed.inject(Api);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-await TestBed.configureTestingModule({imports:[CourseCard]}).compileComponents();
-const fixture=TestBed.createComponent(CourseCard);
+await TestBed.configureTestingModule({
+  imports: [CourseCard],
+}).compileComponents();
+const fixture = TestBed.createComponent(CourseCard);
 ```
 
 **Expected behavior:** The standalone component is imported and instantiated for testing.
@@ -157,7 +161,7 @@ const fixture=TestBed.createComponent(CourseCard);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const field=new FormControl('',Validators.required);
+const field = new FormControl('', Validators.required);
 console.assert(field.invalid);
 field.setValue('Angular');
 console.assert(field.valid);
@@ -193,10 +197,10 @@ console.assert(field.valid);
 import { signal, computed } from '@angular/core';
 import assert from 'node:assert/strict';
 const n = signal(3);
-const square = computed(() => n()*n);
-assert.equal(square(),9);
+const square = computed(() => n() * n);
+assert.equal(square(), 9);
 n.set(4);
-assert.equal(square(),16);
+assert.equal(square(), 16);
 ```
 
 **Expected behavior:** Both assertions pass without mounting a component.
@@ -257,7 +261,7 @@ assert.equal(square(),16);
 
 ```typescript
 // Playwright-style test:
-await page.getByRole('button',{name:'Save'}).click();
+await page.getByRole('button', { name: 'Save' }).click();
 await page.getByRole('status').getByText('Saved').waitFor();
 ```
 

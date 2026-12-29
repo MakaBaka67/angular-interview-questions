@@ -37,7 +37,9 @@ Official reading: [components](https://angular.dev/guide/components) · [lifecyc
 ```typescript
 // Child class member
 selected = output<number>();
-pick(id: number) { this.selected.emit(id); }
+pick(id: number) {
+  this.selected.emit(id);
+}
 ```
 
 **Expected behavior:** The parent can handle (selected) with the emitted ID.
@@ -59,7 +61,7 @@ pick(id: number) { this.selected.emit(id); }
 ```typescript
 import { Component, computed, input } from '@angular/core';
 
-@Component({selector:'app-label', template:'{{ upper() }}'})
+@Component({ selector: 'app-label', template: '{{ upper() }}' })
 export class Label {
   title = input.required<string>();
   upper = computed(() => this.title().toUpperCase());
@@ -106,7 +108,7 @@ city = input('Delhi');
 
 ```typescript
 // Component member; import booleanAttribute from @angular/core
-active = input(false, {transform: booleanAttribute});
+active = input(false, { transform: booleanAttribute });
 ```
 
 **Expected behavior:** An empty active attribute becomes true; the string false becomes false.
@@ -138,9 +140,13 @@ active = input(false, {transform: booleanAttribute});
 ```typescript
 import { Component, model } from '@angular/core';
 
-@Component({selector:'app-stepper',
-  template:'<button (click)="count.update(n => n + 1)">+</button> {{count()}}'})
-export class Stepper { count = model(0); }
+@Component({
+  selector: 'app-stepper',
+  template: '<button (click)="count.update(n => n + 1)">+</button> {{count()}}',
+})
+export class Stepper {
+  count = model(0);
+}
 // Parent template: <app-stepper [(count)]="quantity" />
 ```
 
@@ -331,8 +337,10 @@ destroyRef.onDestroy(() => controller.abort());
 **Practical example (illustrative excerpt)**
 
 ```html
-<ng-container [ngTemplateOutlet]="rowTemplate"
-  [ngTemplateOutletContext]="{$implicit: item}" />
+<ng-container
+  [ngTemplateOutlet]="rowTemplate"
+  [ngTemplateOutletContext]="{ $implicit: item }"
+/>
 ```
 
 **Expected behavior:** The consumer's TemplateRef renders with item as its implicit context.

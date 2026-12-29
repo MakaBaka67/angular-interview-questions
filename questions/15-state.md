@@ -41,7 +41,7 @@ export class FavoritesStore {
   private readonly ids = signal<readonly string[]>([]);
   readonly favorites = this.ids.asReadonly();
   add(id: string) {
-    this.ids.update(ids => ids.includes(id)?ids:[...ids,id]);
+    this.ids.update((ids) => (ids.includes(id) ? ids : [...ids, id]));
   }
 }
 ```
@@ -63,9 +63,9 @@ export class FavoritesStore {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const entities={42:{id:42,title:'Angular'}};
-const ids=[42];
-const rows=ids.map(id=>entities[id as keyof typeof entities]);
+const entities = { 42: { id: 42, title: 'Angular' } };
+const ids = [42];
+const rows = ids.map((id) => entities[id as keyof typeof entities]);
 ```
 
 **Expected behavior:** The data is stored by ID and selected in an ordered list.
@@ -85,8 +85,10 @@ const rows=ids.map(id=>entities[id as keyof typeof entities]);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const cart=signal([{price:99,qty:2}]);
-const total=computed(()=>cart().reduce((sum,item)=>sum+item.price*item.qty,0));
+const cart = signal([{ price: 99, qty: 2 }]);
+const total = computed(() =>
+  cart().reduce((sum, item) => sum + item.price * item.qty, 0),
+);
 ```
 
 **Expected behavior:** Total is derived as 198 and follows cart changes.
@@ -127,7 +129,9 @@ idle → loading → success
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function reducer(count:number, action:'increment'|'reset') { return action==='reset'?0:count+1; }
+function reducer(count: number, action: 'increment' | 'reset') {
+  return action === 'reset' ? 0 : count + 1;
+}
 ```
 
 **Expected behavior:** reducer(2,'increment') returns 3 without mutating input.

@@ -86,7 +86,10 @@ Official reading: [directives](https://angular.dev/guide/directives) · [pipes](
 **Practical example (illustrative excerpt)**
 
 ```html
-<ng-container><p>First</p><p>Second</p></ng-container>
+<ng-container
+  ><p>First</p>
+  <p>Second</p></ng-container
+>
 ```
 
 **Expected behavior:** Both paragraphs render without an extra wrapper element.
@@ -109,11 +112,11 @@ Official reading: [directives](https://angular.dev/guide/directives) · [pipes](
 import { Directive, input } from '@angular/core';
 
 @Directive({
-  selector:'[appBusy]',
-  host:{'[attr.aria-busy]':'busy()'}
+  selector: '[appBusy]',
+  host: { '[attr.aria-busy]': 'busy()' },
 })
 export class Busy {
-  busy = input(false, {alias:'appBusy'});
+  busy = input(false, { alias: 'appBusy' });
 }
 ```
 
@@ -134,8 +137,12 @@ export class Busy {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-@Directive({selector:'[appEscape]', host:{'(keydown.escape)':'close()'}})
-export class EscapeDirective { close() { console.log('escape'); } }
+@Directive({ selector: '[appEscape]', host: { '(keydown.escape)': 'close()' } })
+export class EscapeDirective {
+  close() {
+    console.log('escape');
+  }
+}
 ```
 
 **Expected behavior:** The directive responds to Escape on its host.
@@ -176,7 +183,9 @@ export class EscapeDirective { close() { console.log('escape'); } }
 
 ```typescript
 // In a directive with injected Renderer2 and host ElementRef
-const stop = this.renderer.listen(this.host.nativeElement,'click',()=> this.select());
+const stop = this.renderer.listen(this.host.nativeElement, 'click', () =>
+  this.select(),
+);
 this.destroyRef.onDestroy(stop);
 ```
 
@@ -209,11 +218,15 @@ this.destroyRef.onDestroy(stop);
 ```typescript
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({name: 'initials'})
+@Pipe({ name: 'initials' })
 export class Initials implements PipeTransform {
   transform(value: string) {
-    return value.trim().split(/\s+/).slice(0,2)
-      .map(word => word[0]?.toUpperCase() ?? '').join('');
+    return value
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word[0]?.toUpperCase() ?? '')
+      .join('');
   }
 }
 ```
@@ -245,7 +258,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```html
-{{ timestamp | date:'yyyy-MM-dd':'UTC' }}
+{{ timestamp | date: 'yyyy-MM-dd' : 'UTC' }}
 ```
 
 **Expected behavior:** The date is formatted with an explicit UTC timezone.
@@ -265,7 +278,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```html
-{{ 499 | currency:'INR':'symbol':'1.0-0' }}
+{{ 499 | currency: 'INR' : 'symbol' : '1.0-0' }}
 ```
 
 **Expected behavior:** With an appropriate locale, the formatted currency includes ₹ and no decimal places.
@@ -286,7 +299,7 @@ export class Initials implements PipeTransform {
 
 ```html
 @if (products$ | async; as products) {
-  <p>Products: {{products.length}}</p>
+  <p>Products: {{ products.length }}</p>
 }
 ```
 
@@ -307,7 +320,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```html
-{{ name | lowercase | slice:0:5 }}
+{{ name | lowercase | slice: 0 : 5 }}
 ```
 
 **Expected behavior:** ANGULAR becomes angul.
@@ -327,7 +340,7 @@ export class Initials implements PipeTransform {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const sorted = [...courses].sort((a,b)=>a.title.localeCompare(b.title));
+const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 ```
 
 **Expected behavior:** Sorting changes the copy, not the caller's array.

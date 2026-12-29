@@ -17,10 +17,13 @@ Official reading: [routing](https://angular.dev/guide/routing) · [route-guards]
 ```typescript
 import { provideRouter, Routes } from '@angular/router';
 const routes: Routes = [
-  {path:'courses',loadComponent:() => import('./courses').then(m=>m.Courses)},
-  {path:'',redirectTo:'courses',pathMatch:'full'}
+  {
+    path: 'courses',
+    loadComponent: () => import('./courses').then((m) => m.Courses),
+  },
+  { path: '', redirectTo: 'courses', pathMatch: 'full' },
 ];
-export const appConfig = {providers:[provideRouter(routes)]};
+export const appConfig = { providers: [provideRouter(routes)] };
 ```
 
 **Expected behavior:** With RouterOutlet in the shell, /courses loads the lazy component. The Courses file belongs to your app.
@@ -60,7 +63,7 @@ const id = this.route.snapshot.paramMap.get('id');
 **Practical example (illustrative excerpt)**
 
 ```html
-<a [routerLink]="['/orders',42]" [queryParams]="{tab:'history'}">Order</a>
+<a [routerLink]="['/orders', 42]" [queryParams]="{ tab: 'history' }">Order</a>
 ```
 
 **Expected behavior:** The URL is /orders/42?tab=history.
@@ -80,7 +83,7 @@ const id = this.route.snapshot.paramMap.get('id');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const id$ = this.route.paramMap.pipe(map(params=>params.get('id')));
+const id$ = this.route.paramMap.pipe(map((params) => params.get('id')));
 ```
 
 **Expected behavior:** A reused component can observe parameter changes.
@@ -100,7 +103,11 @@ const id$ = this.route.paramMap.pipe(map(params=>params.get('id')));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const routes: Routes = [{path:'new',component:NewOrder},{path:':id',component:Order},{path:'**',component:NotFound}];
+const routes: Routes = [
+  { path: 'new', component: NewOrder },
+  { path: ':id', component: Order },
+  { path: '**', component: NotFound },
+];
 ```
 
 **Expected behavior:** Specific new route wins before the parameterized and wildcard routes.
@@ -162,7 +169,12 @@ const routes: Routes = [{path:'new',component:NewOrder},{path:':id',component:Or
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const routes: Routes = [{path:'reports',loadComponent:()=>import('./reports').then(m=>m.Reports)}];
+const routes: Routes = [
+  {
+    path: 'reports',
+    loadComponent: () => import('./reports').then((m) => m.Reports),
+  },
+];
 ```
 
 **Expected behavior:** The standalone component chunk loads when the route is visited.
@@ -182,7 +194,12 @@ const routes: Routes = [{path:'reports',loadComponent:()=>import('./reports').th
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const routes: Routes = [{path:'admin',loadChildren:()=>import('./admin.routes').then(m=>m.ADMIN_ROUTES)}];
+const routes: Routes = [
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin.routes').then((m) => m.ADMIN_ROUTES),
+  },
+];
 ```
 
 **Expected behavior:** The admin route configuration is lazy-loaded.
@@ -212,7 +229,8 @@ const routes: Routes = [{path:'admin',loadChildren:()=>import('./admin.routes').
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const guard: CanActivateFn = () => inject(Auth).signedIn() || inject(Router).createUrlTree(['/login']);
+const guard: CanActivateFn = () =>
+  inject(Auth).signedIn() || inject(Router).createUrlTree(['/login']);
 ```
 
 **Expected behavior:** Signed-out users are redirected; the API must enforce authorization independently.
@@ -297,7 +315,7 @@ export const guard: CanActivateFn = () =>
 **Practical example (illustrative excerpt)**
 
 ```typescript
-provideRouter(routes,withComponentInputBinding());
+provideRouter(routes, withComponentInputBinding());
 // Routed component field: id = input.required<string>();
 ```
 
@@ -318,7 +336,7 @@ provideRouter(routes,withComponentInputBinding());
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.router.navigate(['../',nextId],{relativeTo:this.route});
+this.router.navigate(['../', nextId], { relativeTo: this.route });
 ```
 
 **Expected behavior:** Navigation resolves relative to the active route segment.
@@ -381,8 +399,8 @@ this.router.navigate(['../',nextId],{relativeTo:this.route});
 // Angular component with router and current ActivatedRoute injected:
 this.router.navigate([], {
   relativeTo: this.route,
-  queryParams: {page:2},
-  queryParamsHandling: 'merge'
+  queryParams: { page: 2 },
+  queryParamsHandling: 'merge',
 });
 ```
 

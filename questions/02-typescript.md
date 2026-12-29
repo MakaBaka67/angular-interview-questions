@@ -25,7 +25,9 @@ Official reading: [everyday-types.html](https://www.typescriptlang.org/docs/hand
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function label(name: string | null) { return name ?? 'Guest'; }
+function label(name: string | null) {
+  return name ?? 'Guest';
+}
 ```
 
 **Expected behavior:** label(null) returns Guest rather than accessing null.
@@ -45,7 +47,9 @@ function label(name: string | null) { return name ?? 'Guest'; }
 **Practical example (illustrative excerpt)**
 
 ```typescript
-interface Course { title: string }
+interface Course {
+  title: string;
+}
 type Status = 'draft' | 'published';
 ```
 
@@ -67,10 +71,12 @@ type Status = 'draft' | 'published';
 
 ```typescript
 import { inject, InjectionToken } from '@angular/core';
-export interface Config { apiOrigin: string }
+export interface Config {
+  apiOrigin: string;
+}
 export const CONFIG = new InjectionToken<Config>('CONFIG');
 export const providers = [
-  { provide: CONFIG, useValue: {apiOrigin: 'https://api.example.invalid'} }
+  { provide: CONFIG, useValue: { apiOrigin: 'https://api.example.invalid' } },
 ];
 // Within an injection context:
 const origin = inject(CONFIG).apiOrigin;
@@ -94,7 +100,7 @@ const origin = inject(CONFIG).apiOrigin;
 
 ```typescript
 type Page<T> = { items: T[]; total: number };
-const page: Page<string> = {items:['Angular'],total:1};
+const page: Page<string> = { items: ['Angular'], total: 1 };
 ```
 
 **Expected behavior:** Page retains the item's concrete type rather than any.
@@ -143,7 +149,9 @@ function label(s: RequestState) {
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function isName(x: unknown): x is string { return typeof x === 'string'; }
+function isName(x: unknown): x is string {
+  return typeof x === 'string';
+}
 ```
 
 **Expected behavior:** A response field can be narrowed after a runtime check.
@@ -163,7 +171,9 @@ function isName(x: unknown): x is string { return typeof x === 'string'; }
 **Practical example (illustrative excerpt)**
 
 ```typescript
-function format(x: unknown) { return typeof x === 'number' ? x.toFixed(2) : 'Invalid'; }
+function format(x: unknown) {
+  return typeof x === 'number' ? x.toFixed(2) : 'Invalid';
+}
 ```
 
 **Expected behavior:** format(4) returns 4.00; unsupported values are handled.
@@ -206,7 +216,7 @@ function format(x: unknown) { return typeof x === 'number' ? x.toFixed(2) : 'Inv
 type Status = 'pending' | 'done';
 const labels = {
   pending: 'Waiting',
-  done: 'Ready'
+  done: 'Ready',
 } satisfies Record<Status, string>;
 ```
 
@@ -250,7 +260,7 @@ type Complete = Required<Profile>;
 
 ```typescript
 type Account = { name: string; id: number; secret: string };
-type PublicCard = Pick<Account,'name'|'id'>;
+type PublicCard = Pick<Account, 'name' | 'id'>;
 ```
 
 **Expected behavior:** The public view contract only contains the chosen fields; type alone does not redact runtime data.
@@ -270,7 +280,7 @@ type PublicCard = Pick<Account,'name'|'id'>;
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const scores: Record<'math'|'english', number> = {math:90,english:88};
+const scores: Record<'math' | 'english', number> = { math: 90, english: 88 };
 ```
 
 **Expected behavior:** Both keys must be present with numeric values.
@@ -393,7 +403,9 @@ if (typeof raw !== 'string') throw new TypeError('Expected text');
 **Practical example (illustrative excerpt)**
 
 ```html
-@if (course; as c) { <h2>{{ c.title }}</h2> }
+@if (course; as c) {
+  <h2>{{ c.title }}</h2>
+}
 ```
 
 **Expected behavior:** The guarded branch only renders when course is truthy.

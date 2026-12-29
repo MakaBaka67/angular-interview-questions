@@ -17,9 +17,9 @@ Official reading: [releases](https://angular.dev/reference/releases) · [ChangeD
 ```typescript
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 @Component({
-  selector:'app-example',
-  template:'Example',
-  changeDetection: ChangeDetectionStrategy.Eager
+  selector: 'app-example',
+  template: 'Example',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Example {}
 ```
@@ -55,7 +55,9 @@ import { Service, inject } from '@angular/core';
 
 @Service()
 export class MessageService {
-  getMessage() { return 'Hello'; }
+  getMessage() {
+    return 'Hello';
+  }
 }
 // In an injection context:
 const messages = inject(MessageService);
@@ -90,7 +92,7 @@ const messages = inject(MessageService);
 ```typescript
 // In an Angular-created component:
 private readonly exporter = injectAsync(() =>
-  import('./report-exporter').then(m => m.ReportExporter)
+  import('./report-exporter').then((m) => m.ReportExporter),
 );
 async exportReport() {
   const service = await this.exporter();
@@ -137,8 +139,12 @@ async exportReport() {
 ```html
 @switch (status()) {
   @case ('ready')
-  @case ('cached') { <p>Available</p> }
-  @default { <p>Waiting</p> }
+  @case ('cached') {
+    <p>Available</p>
+  }
+  @default {
+    <p>Waiting</p>
+  }
 }
 ```
 
@@ -161,8 +167,12 @@ async exportReport() {
 ```html
 @let currentState = state();
 @switch (currentState) {
-  @case ('loading') { <p>Loading</p> }
-  @case ('ready') { <p>Ready</p> }
+  @case ('loading') {
+    <p>Loading</p>
+  }
+  @case ('ready') {
+    <p>Ready</p>
+  }
   @default never;
 }
 ```
@@ -184,7 +194,7 @@ async exportReport() {
 **Practical example (illustrative excerpt)**
 
 ```html
-<app-card [options]="{...defaults, compact: true}" />
+<app-card [options]="{ ...defaults, compact: true }" />
 ```
 
 **Expected behavior:** The merged object overrides compact without changing defaults.
@@ -225,7 +235,7 @@ async exportReport() {
 
 ```typescript
 // Component members; import form from @angular/forms/signals
-model = signal({name:''});
+model = signal({ name: '' });
 profileForm = form(this.model);
 // Template (import FormField): <input [formField]="profileForm.name">
 ```
@@ -248,7 +258,7 @@ profileForm = form(this.model);
 
 ```typescript
 // Signal form model
-profile = signal({name:'Asha'});
+profile = signal({ name: 'Asha' });
 profileForm = form(this.profile);
 // profile() owns the current value
 ```
@@ -291,7 +301,9 @@ profileForm = form(this.profile);
 
 ```typescript
 // Component member; import httpResource from @angular/common/http
-results = httpResource<Course[]>(()=>'/api/courses?q='+encodeURIComponent(this.query()));
+results = httpResource<Course[]>(
+  () => '/api/courses?q=' + encodeURIComponent(this.query()),
+);
 ```
 
 **Expected behavior:** Changing query reacts by requesting the new data; handle loading and error states.
@@ -342,9 +354,13 @@ User click → explicit mutation command → invalidate/refetch
 **Practical example (illustrative excerpt)**
 
 ```html
-@if (courses.error()) { <p>Could not load</p> }
-@else if (courses.hasValue()) { <p>{{ courses.value().length }}</p> }
-@else { <p>Loading...</p> }
+@if (courses.error()) {
+  <p>Could not load</p>
+} @else if (courses.hasValue()) {
+  <p>{{ courses.value().length }}</p>
+} @else {
+  <p>Loading...</p>
+}
 ```
 
 **Expected behavior:** The template reads value only when the resource has one.

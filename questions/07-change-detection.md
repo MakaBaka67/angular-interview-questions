@@ -237,7 +237,7 @@ this.status.set('ready');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.user = {...this.user, name:'Asha'};
+this.user = { ...this.user, name: 'Asha' };
 ```
 
 **Expected behavior:** A new object reference can be detected at the input boundary.
@@ -338,7 +338,7 @@ this.user = {...this.user, name:'Asha'};
 
 ```html
 @if (profile$ | async; as profile) {
-  <p>{{profile.name}}</p>
+  <p>{{ profile.name }}</p>
 }
 ```
 

@@ -25,7 +25,7 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 **Practical example (illustrative excerpt)**
 
 ```typescript
-@NgModule({declarations:[LegacyCard],exports:[LegacyCard]})
+@NgModule({ declarations: [LegacyCard], exports: [LegacyCard] })
 export class LegacyUiModule {}
 ```
 
@@ -76,7 +76,7 @@ export class LegacyUiModule {}
 **Practical example (illustrative excerpt)**
 
 ```typescript
-bootstrapApplication(App,{providers:[importProvidersFrom(LegacyCoreModule)]});
+bootstrapApplication(App, { providers: [importProvidersFrom(LegacyCoreModule)] });
 ```
 
 **Expected behavior:** Existing NgModule providers can be collected during standalone migration.
@@ -107,7 +107,9 @@ bootstrapApplication(App,{providers:[importProvidersFrom(LegacyCoreModule)]});
 
 ```html
 <!-- Modern replacement for legacy *ngIf -->
-@if (ready) { <p>Ready</p> }
+@if (ready) {
+  <p>Ready</p>
+}
 ```
 
 **Expected behavior:** The block renders Ready only when the condition is truthy.
@@ -220,7 +222,9 @@ export { CourseCard } from './lib/course-card';
 **Practical example (illustrative excerpt)**
 
 ```json
-{"peerDependencies":{"@angular/core":"^22.0.0","@angular/common":"^22.0.0"}}
+{
+  "peerDependencies": { "@angular/core": "^22.0.0", "@angular/common": "^22.0.0" }
+}
 ```
 
 **Expected behavior:** The application supplies compatible Angular packages rather than the library bundling its own copy.
@@ -273,7 +277,9 @@ shared/   (reusable UI and utilities)
 **Practical example (illustrative excerpt)**
 
 ```typescript
-interface CourseRepository { list(): Observable<Course[]>; }
+interface CourseRepository {
+  list(): Observable<Course[]>;
+}
 ```
 
 **Expected behavior:** Components can depend on a narrow contract; Angular injection needs a runtime token.

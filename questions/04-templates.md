@@ -161,9 +161,11 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 } @else if (items().length === 0) {
   <p>No items</p>
 } @else {
-  <ul>@for (item of items(); track item.id) {
-    <li>{{ item.title }}</li>
-  }</ul>
+  <ul>
+    @for (item of items(); track item.id) {
+      <li>{{ item.title }}</li>
+    }
+  </ul>
 }
 ```
 
@@ -184,7 +186,13 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 **Practical example (illustrative excerpt)**
 
 ```html
-@if (busy()) { Loading } @else if (failed()) { Error } @else { Ready }
+@if (busy()) {
+  Loading
+} @else if (failed()) {
+  Error
+} @else {
+  Ready
+}
 ```
 
 **Expected behavior:** Exactly the first matching branch renders.
@@ -226,7 +234,11 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 **Practical example (illustrative excerpt)**
 
 ```html
-@for (item of items(); track item.id) { {{ item.name }} } @empty { No items }
+@for (item of items(); track item.id) {
+  {{ item.name }}
+} @empty {
+  No items
+}
 ```
 
 **Expected behavior:** An empty iterable renders the empty branch.
@@ -256,7 +268,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 **Practical example (illustrative excerpt)**
 
 ```html
-@switch (state()) { @case ('loading') { Loading } @case ('ready') { Ready } @default { Failed } }
+@switch (state()) {
+  @case ('loading') {
+    Loading
+  }
+  @case ('ready') {
+    Ready
+  }
+  @default {
+    Failed
+  }
+}
 ```
 
 **Expected behavior:** One matching case or the default is rendered.
@@ -277,7 +299,7 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 ```html
 @let fullName = firstName() + ' ' + lastName();
-<p>Hello, {{fullName}}</p>
+<p>Hello, {{ fullName }}</p>
 ```
 
 **Expected behavior:** The local value stays derived from its inputs.
@@ -368,11 +390,12 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 ```html
 <ng-template #empty let-name>
-  <p>No results for {{name}}</p>
+  <p>No results for {{ name }}</p>
 </ng-template>
 <ng-container
   [ngTemplateOutlet]="empty"
-  [ngTemplateOutletContext]="{ $implicit: query() }" />
+  [ngTemplateOutletContext]="{ $implicit: query() }"
+/>
 ```
 
 **Expected behavior:** Import NgTemplateOutlet in the host. The displayed name comes from the outlet context. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
@@ -394,7 +417,9 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 ```html
 @if (courses$ | async; as courses) {
   <p>{{ courses.length }}</p>
-  @for (c of courses; track c.id) { {{ c.title }} }
+  @for (c of courses; track c.id) {
+    {{ c.title }}
+  }
 }
 ```
 

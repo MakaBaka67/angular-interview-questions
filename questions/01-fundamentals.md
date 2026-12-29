@@ -71,7 +71,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-greeting',
   standalone: true,
-  template: '<h2>Hello, Angular!</h2>'
+  template: '<h2>Hello, Angular!</h2>',
 })
 export class Greeting {}
 ```
@@ -98,7 +98,7 @@ import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 
-bootstrapApplication(App, {providers: [provideRouter(routes)]});
+bootstrapApplication(App, { providers: [provideRouter(routes)] });
 ```
 
 **Expected behavior:** The root starts with route providers available. App and routes are application files.
@@ -150,7 +150,13 @@ npm start
 **Practical example (illustrative excerpt)**
 
 ```json
-{"projects":{"shop":{"architect":{"build":{"options":{"outputPath":"dist/shop"}}}}}}
+{
+  "projects": {
+    "shop": {
+      "architect": { "build": { "options": { "outputPath": "dist/shop" } } }
+    }
+  }
+}
 ```
 
 **Expected behavior:** The build target configures the output location (excerpt).

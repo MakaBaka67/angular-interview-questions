@@ -16,10 +16,12 @@ Official reading: [form-validation](https://angular.dev/guide/forms/form-validat
 
 ```typescript
 import { AbstractControl, ValidationErrors } from '@angular/forms';
-export function matchPasswords(control: AbstractControl): ValidationErrors|null {
+export function matchPasswords(
+  control: AbstractControl,
+): ValidationErrors | null {
   const a = control.get('password')?.value;
   const b = control.get('confirmation')?.value;
-  return typeof a === 'string' && a === b ? null : {mismatch:true};
+  return typeof a === 'string' && a === b ? null : { mismatch: true };
 }
 ```
 
@@ -95,7 +97,7 @@ control.updateValueAndValidity();
 **Practical example (illustrative excerpt)**
 
 ```typescript
-control.setValue('Draft',{emitEvent:false});
+control.setValue('Draft', { emitEvent: false });
 ```
 
 **Expected behavior:** The control value changes without emitting valueChanges/statusChanges for that update.
@@ -138,9 +140,16 @@ control.setValue('Draft',{emitEvent:false});
 class ValueAccessorSketch {
   private changed: (value: number) => void = () => {};
   value = 0;
-  writeValue(value: number) { this.value = value; }
-  registerOnChange(fn: (value: number) => void) { this.changed = fn; }
-  userSelect(value: number) { this.value = value; this.changed(value); }
+  writeValue(value: number) {
+    this.value = value;
+  }
+  registerOnChange(fn: (value: number) => void) {
+    this.changed = fn;
+  }
+  userSelect(value: number) {
+    this.value = value;
+    this.changed(value);
+  }
 }
 ```
 
@@ -192,7 +201,13 @@ class ValueAccessorSketch {
 
 ```typescript
 // In custom CVA component metadata
-providers:[{provide:NG_VALUE_ACCESSOR,useExisting:forwardRef(()=>RatingComponent),multi:true}]
+providers: [
+  {
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => RatingComponent),
+    multi: true,
+  },
+];
 ```
 
 **Expected behavior:** The form discovers the existing component's value accessor.
@@ -243,7 +258,10 @@ providers:[{provide:NG_VALUE_ACCESSOR,useExisting:forwardRef(()=>RatingComponent
 
 ```typescript
 // Async validator excerpt
-return api.checkName(control.value).pipe(take(1),map(taken=>taken?{taken:true}:null));
+return api.checkName(control.value).pipe(
+  take(1),
+  map((taken) => (taken ? { taken: true } : null)),
+);
 ```
 
 **Expected behavior:** A response yields one validation result and completes; also handle network errors.
@@ -343,7 +361,8 @@ return api.checkName(control.value).pipe(take(1),map(taken=>taken?{taken:true}:n
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const canLeave: CanDeactivateFn<Editor> = editor => !editor.form.dirty || editor.confirmDiscard();
+const canLeave: CanDeactivateFn<Editor> = (editor) =>
+  !editor.form.dirty || editor.confirmDiscard();
 ```
 
 **Expected behavior:** Navigation is allowed when the form is clean or the user confirms discarding.

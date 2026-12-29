@@ -15,7 +15,7 @@ Official reading: [http](https://angular.dev/guide/http) · [making-requests](ht
 **Practical example (illustrative excerpt)**
 
 ```typescript
-bootstrapApplication(App,{providers:[provideHttpClient()]});
+bootstrapApplication(App, { providers: [provideHttpClient()] });
 ```
 
 **Expected behavior:** HttpClient becomes available from application DI.
@@ -35,8 +35,8 @@ bootstrapApplication(App,{providers:[provideHttpClient()]});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const courses$=this.http.get<Course[]>('/api/courses');
-courses$.subscribe(courses=>console.log(courses.length));
+const courses$ = this.http.get<Course[]>('/api/courses');
+courses$.subscribe((courses) => console.log(courses.length));
 ```
 
 **Expected behavior:** The subscribed request emits the typed response, without runtime schema validation.
@@ -56,7 +56,9 @@ courses$.subscribe(courses=>console.log(courses.length));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.http.get('/health',{responseType:'text',observe:'response'}).subscribe(r=>console.log(r.status,r.body));
+this.http
+  .get('/health', { responseType: 'text', observe: 'response' })
+  .subscribe((r) => console.log(r.status, r.body));
 ```
 
 **Expected behavior:** The full HTTP response includes status and a string body.
@@ -78,9 +80,9 @@ this.http.get('/health',{responseType:'text',observe:'response'}).subscribe(r=>c
 ```typescript
 import { HttpParams } from '@angular/common/http';
 let params = new HttpParams();
-params.set('page','2'); // discarded returned value
+params.set('page', '2'); // discarded returned value
 console.log(params.has('page')); // false
-params = params.set('page','2');
+params = params.set('page', '2');
 console.log(params.get('page')); // '2'
 ```
 
@@ -101,7 +103,7 @@ console.log(params.get('page')); // '2'
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const params=new HttpParams().append('tag','angular').append('tag','rxjs');
+const params = new HttpParams().append('tag', 'angular').append('tag', 'rxjs');
 ```
 
 **Expected behavior:** Serializes as tag=angular&tag=rxjs.
@@ -131,9 +133,13 @@ const params=new HttpParams().append('tag','angular').append('tag','rxjs');
 **Practical example (exercise excerpt)**
 
 ```typescript
-import { provideHttpClient, withInterceptors, HttpInterceptorFn } from '@angular/common/http';
+import {
+  provideHttpClient,
+  withInterceptors,
+  HttpInterceptorFn,
+} from '@angular/common/http';
 const demoHeader: HttpInterceptorFn = (req, next) =>
-  next(req.clone({setHeaders:{'X-Client':'interview-lab'}}));
+  next(req.clone({ setHeaders: { 'X-Client': 'interview-lab' } }));
 export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 ```
 
@@ -154,7 +160,8 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 **Practical example (illustrative excerpt)**
 
 ```typescript
-export const trace: HttpInterceptorFn = (req,next)=>next(req.clone({setHeaders:{'X-Client':'web'}}));
+export const trace: HttpInterceptorFn = (req, next) =>
+  next(req.clone({ setHeaders: { 'X-Client': 'web' } }));
 ```
 
 **Expected behavior:** The cloned request contains the header without mutating the original.
@@ -174,9 +181,9 @@ export const trace: HttpInterceptorFn = (req,next)=>next(req.clone({setHeaders:{
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const SKIP_CACHE = new HttpContextToken(()=>false);
-const context=new HttpContext().set(SKIP_CACHE,true);
-this.http.get('/api/items',{context});
+const SKIP_CACHE = new HttpContextToken(() => false);
+const context = new HttpContext().set(SKIP_CACHE, true);
+this.http.get('/api/items', { context });
 ```
 
 **Expected behavior:** Interceptors can read the request-local option without adding an HTTP header.
@@ -226,7 +233,9 @@ this.http.get('/api/items',{context});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-query$.pipe(switchMap(q=>this.http.get('/api/search',{params:{q}}))).subscribe();
+query$
+  .pipe(switchMap((q) => this.http.get('/api/search', { params: { q } })))
+  .subscribe();
 ```
 
 **Expected behavior:** A newer query unsubscribes the previous request.
@@ -256,9 +265,9 @@ query$.pipe(switchMap(q=>this.http.get('/api/search',{params:{q}}))).subscribe()
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const body=new FormData();
-body.append('resume',file);
-this.http.post('/api/upload',body).subscribe();
+const body = new FormData();
+body.append('resume', file);
+this.http.post('/api/upload', body).subscribe();
 ```
 
 **Expected behavior:** The browser supplies the multipart boundary; the server validates the file.
@@ -381,11 +390,11 @@ GET /profile + If-None-Match: "v1" → 304 Not Modified
 ```typescript
 // Angular TestBed setup (service and endpoint are application files):
 TestBed.configureTestingModule({
-  providers:[provideHttpClient(),provideHttpClientTesting()]
+  providers: [provideHttpClient(), provideHttpClientTesting()],
 });
 const http = TestBed.inject(HttpClient);
 const mock = TestBed.inject(HttpTestingController);
-http.get('/api/items').subscribe(items => console.log(items));
+http.get('/api/items').subscribe((items) => console.log(items));
 mock.expectOne('/api/items').flush(['Angular']);
 mock.verify();
 ```

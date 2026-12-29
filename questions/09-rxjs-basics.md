@@ -48,7 +48,10 @@ Observable → subscribe → next(value)* → complete OR error
 ```typescript
 import { defer, of } from 'rxjs';
 let executions = 0;
-const cold$ = defer(() => { executions++; return of('value'); });
+const cold$ = defer(() => {
+  executions++;
+  return of('value');
+});
 cold$.subscribe();
 cold$.subscribe();
 console.log(executions);
@@ -106,7 +109,7 @@ event$.next('saved');
 import { BehaviorSubject } from 'rxjs';
 const status = new BehaviorSubject('idle');
 status.next('ready');
-status.subscribe(value => console.log(value));
+status.subscribe((value) => console.log(value));
 ```
 
 **Expected behavior:** Output: ready, because a new subscriber receives current state. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
@@ -127,7 +130,9 @@ status.subscribe(value => console.log(value));
 
 ```typescript
 const history = new ReplaySubject<number>(2);
-history.next(1); history.next(2); history.next(3);
+history.next(1);
+history.next(2);
+history.next(3);
 history.subscribe(console.log);
 ```
 
@@ -150,7 +155,9 @@ history.subscribe(console.log);
 ```typescript
 const result = new AsyncSubject<number>();
 result.subscribe(console.log);
-result.next(1); result.next(2); result.complete();
+result.next(1);
+result.next(2);
+result.complete();
 ```
 
 **Expected behavior:** Only 2 is emitted, on completion.
@@ -170,7 +177,9 @@ result.next(1); result.next(2); result.complete();
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2,3).pipe(map(n=>n*10)).subscribe(console.log);
+of(1, 2, 3)
+  .pipe(map((n) => n * 10))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** The output is 10, 20, 30.
@@ -190,7 +199,12 @@ of(1,2,3).pipe(map(n=>n*10)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(2).pipe(tap(n=>console.log('before',n)),map(n=>n*3)).subscribe(console.log);
+of(2)
+  .pipe(
+    tap((n) => console.log('before', n)),
+    map((n) => n * 3),
+  )
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Logs before 2 and then 6; tap does not transform the value.
@@ -210,7 +224,9 @@ of(2).pipe(tap(n=>console.log('before',n)),map(n=>n*3)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2,3,4).pipe(filter(n=>n%2===0)).subscribe(console.log);
+of(1, 2, 3, 4)
+  .pipe(filter((n) => n % 2 === 0))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Only 2 and 4 are emitted.
@@ -230,8 +246,8 @@ of(1,2,3,4).pipe(filter(n=>n%2===0)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-EMPTY.pipe(take(1)).subscribe({complete:()=>console.log('done')});
-EMPTY.pipe(first()).subscribe({error:e=>console.log(e.name)});
+EMPTY.pipe(take(1)).subscribe({ complete: () => console.log('done') });
+EMPTY.pipe(first()).subscribe({ error: (e) => console.log(e.name) });
 ```
 
 **Expected behavior:** take completes without value; first reports EmptyError.
@@ -251,7 +267,7 @@ EMPTY.pipe(first()).subscribe({error:e=>console.log(e.name)});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,1,2,2,1).pipe(distinctUntilChanged()).subscribe(console.log);
+of(1, 1, 2, 2, 1).pipe(distinctUntilChanged()).subscribe(console.log);
 ```
 
 **Expected behavior:** Output is 1, 2, 1; only adjacent duplicates are suppressed.
@@ -272,9 +288,11 @@ of(1,1,2,2,1).pipe(distinctUntilChanged()).subscribe(console.log);
 
 ```typescript
 import { of, scan, reduce } from 'rxjs';
-of(2,3,4).pipe(scan((sum,n) => sum+n,0))
+of(2, 3, 4)
+  .pipe(scan((sum, n) => sum + n, 0))
   .subscribe(console.log);
-of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
+of(2, 3, 4)
+  .pipe(reduce((sum, n) => sum + n, 0))
   .subscribe(console.log);
 ```
 
@@ -369,7 +387,9 @@ debounce:           c        d  (after quiet periods)
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1).pipe(finalize(()=>console.log('cleanup'))).subscribe(console.log);
+of(1)
+  .pipe(finalize(() => console.log('cleanup')))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Logs 1 and then cleanup on termination.
@@ -389,7 +409,9 @@ of(1).pipe(finalize(()=>console.log('cleanup'))).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-throwError(()=>new Error('offline')).pipe(catchError(()=>of('fallback'))).subscribe(console.log);
+throwError(() => new Error('offline'))
+  .pipe(catchError(() => of('fallback')))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** The error is replaced with fallback.
@@ -411,13 +433,16 @@ throwError(()=>new Error('offline')).pipe(catchError(()=>of('fallback'))).subscr
 ```typescript
 import { Subject, defer, of, switchMap, catchError } from 'rxjs';
 const input$ = new Subject<string>();
-input$.pipe(switchMap(q =>
-  defer(() => {
-    if (q === 'bad') throw Error('failure');
-    return of(q);
-  })
-    .pipe(catchError(() => of('try again')))
-)).subscribe(console.log);
+input$
+  .pipe(
+    switchMap((q) =>
+      defer(() => {
+        if (q === 'bad') throw Error('failure');
+        return of(q);
+      }).pipe(catchError(() => of('try again'))),
+    ),
+  )
+  .subscribe(console.log);
 input$.next('bad');
 input$.next('Angular');
 ```
@@ -450,7 +475,7 @@ input$.next('Angular');
 
 ```typescript
 // Inside a component injection context
-this.events$.pipe(takeUntilDestroyed()).subscribe(event=>this.handle(event));
+this.events$.pipe(takeUntilDestroyed()).subscribe((event) => this.handle(event));
 ```
 
 **Expected behavior:** The subscription completes when its context is destroyed.

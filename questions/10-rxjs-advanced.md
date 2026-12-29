@@ -17,8 +17,7 @@ Official reading: [operators](https://rxjs.dev/guide/operators) · [shareReplay]
 ```typescript
 import { Subject, delay, of, switchMap } from 'rxjs';
 const query$ = new Subject<string>();
-query$.pipe(switchMap(q => of(q).pipe(delay(100))))
-  .subscribe(console.log);
+query$.pipe(switchMap((q) => of(q).pipe(delay(100)))).subscribe(console.log);
 query$.next('old');
 query$.next('new');
 ```
@@ -40,7 +39,9 @@ query$.next('new');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2).pipe(concatMap(n=>of(n*10).pipe(delay(10)))).subscribe(console.log);
+of(1, 2)
+  .pipe(concatMap((n) => of(n * 10).pipe(delay(10))))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Outputs 10 then 20; inner streams are queued in order.
@@ -60,7 +61,9 @@ of(1,2).pipe(concatMap(n=>of(n*10).pipe(delay(10)))).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-of(1,2).pipe(mergeMap(n=>of(n).pipe(delay(n===1?30:5)))).subscribe(console.log);
+of(1, 2)
+  .pipe(mergeMap((n) => of(n).pipe(delay(n === 1 ? 30 : 5))))
+  .subscribe(console.log);
 ```
 
 **Expected behavior:** Likely emits 2 before 1 because both run concurrently.
@@ -127,7 +130,7 @@ page$.next(2);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-forkJoin({user:of('Asha'), count:of(1,2)}).subscribe(console.log);
+forkJoin({ user: of('Asha'), count: of(1, 2) }).subscribe(console.log);
 ```
 
 **Expected behavior:** Emits once with user Asha and count 2, after completion.
@@ -147,7 +150,7 @@ forkJoin({user:of('Asha'), count:of(1,2)}).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-zip(of(1,2),of('a','b','c')).subscribe(console.log);
+zip(of(1, 2), of('a', 'b', 'c')).subscribe(console.log);
 ```
 
 **Expected behavior:** Emits [1,'a'] and [2,'b']; the unpaired c is unused.
@@ -167,7 +170,7 @@ zip(of(1,2),of('a','b','c')).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const settings$=new BehaviorSubject('dark');
+const settings$ = new BehaviorSubject('dark');
 of('save').pipe(withLatestFrom(settings$)).subscribe(console.log);
 ```
 
@@ -188,7 +191,7 @@ of('save').pipe(withLatestFrom(settings$)).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-concat(of('a','b'),of('c')).subscribe(console.log);
+concat(of('a', 'b'), of('c')).subscribe(console.log);
 ```
 
 **Expected behavior:** The next source starts only after the first completes; output a,b,c.
@@ -218,7 +221,9 @@ concat(of('a','b'),of('c')).subscribe(console.log);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const cached$ = this.http.get('/api/catalog').pipe(shareReplay({bufferSize:1,refCount:true}));
+const cached$ = this.http
+  .get('/api/catalog')
+  .pipe(shareReplay({ bufferSize: 1, refCount: true }));
 ```
 
 **Expected behavior:** Subscribers to the same instance share a request and replay the latest result; expiration needs explicit policy.
@@ -248,7 +253,7 @@ const cached$ = this.http.get('/api/catalog').pipe(shareReplay({bufferSize:1,ref
 **Practical example (illustrative excerpt)**
 
 ```typescript
-this.http.get('/api/catalog').pipe(retry({count:2,delay:1000}));
+this.http.get('/api/catalog').pipe(retry({ count: 2, delay: 1000 }));
 ```
 
 **Expected behavior:** At most two retries occur after failure; retry only appropriate transient failures.
@@ -268,7 +273,7 @@ this.http.get('/api/catalog').pipe(retry({count:2,delay:1000}));
 **Practical example (illustrative excerpt)**
 
 ```typescript
-NEVER.pipe(timeout(3000)).subscribe({error:e=>console.log(e.name)});
+NEVER.pipe(timeout(3000)).subscribe({ error: (e) => console.log(e.name) });
 ```
 
 **Expected behavior:** A non-emitting stream reports TimeoutError after the limit.
@@ -330,7 +335,8 @@ NEVER.pipe(timeout(3000)).subscribe({error:e=>console.log(e.name)});
 ```typescript
 import { Subject, delay, exhaustMap, of } from 'rxjs';
 const clicks$ = new Subject<void>();
-clicks$.pipe(exhaustMap(() => of('demo request').pipe(delay(100))))
+clicks$
+  .pipe(exhaustMap(() => of('demo request').pipe(delay(100))))
   .subscribe(console.log);
 clicks$.next();
 clicks$.next();
@@ -376,7 +382,7 @@ clicks$.next();
 // TestScheduler.run callback helpers
 const source = hot('a-b----|');
 const inner = cold('---x|');
-expectObservable(source.pipe(switchMap(()=>inner))).toBe('-----x-|');
+expectObservable(source.pipe(switchMap(() => inner))).toBe('-----x-|');
 ```
 
 **Expected behavior:** The first inner emission is canceled by b; only the second x appears.

@@ -15,7 +15,7 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const form = new FormGroup({name:new FormControl('',{nonNullable:true})});
+const form = new FormGroup({ name: new FormControl('', { nonNullable: true }) });
 form.controls.name.setValue('Asha');
 ```
 
@@ -58,7 +58,10 @@ form.controls.name.setValue('Asha');
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const name = new FormControl('', {nonNullable:true,validators:Validators.required});
+const name = new FormControl('', {
+  nonNullable: true,
+  validators: Validators.required,
+});
 name.setValue('Asha'); // name.valid === true
 ```
 
@@ -79,7 +82,10 @@ name.setValue('Asha'); // name.valid === true
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const address=new FormGroup({city:new FormControl('Delhi'),pin:new FormControl('110001')});
+const address = new FormGroup({
+  city: new FormControl('Delhi'),
+  pin: new FormControl('110001'),
+});
 console.log(address.value.city);
 ```
 
@@ -122,7 +128,7 @@ phones.push(new FormControl('456'));
 
 ```typescript
 const flags = new FormRecord<FormControl<boolean>>({});
-flags.addControl('email',new FormControl(true,{nonNullable:true}));
+flags.addControl('email', new FormControl(true, { nonNullable: true }));
 ```
 
 **Expected behavior:** A runtime key maps to a consistently typed boolean control.
@@ -143,7 +149,7 @@ flags.addControl('email',new FormControl(true,{nonNullable:true}));
 
 ```typescript
 // Injected FormBuilder as fb
-const form = this.fb.nonNullable.group({name:'',age:18});
+const form = this.fb.nonNullable.group({ name: '', age: 18 });
 ```
 
 **Expected behavior:** The builder creates non-nullable typed controls.
@@ -165,7 +171,7 @@ const form = this.fb.nonNullable.group({name:'',age:18});
 ```typescript
 import { FormControl } from '@angular/forms';
 const nullable = new FormControl('Angular');
-const nonNullable = new FormControl('Angular', {nonNullable:true});
+const nonNullable = new FormControl('Angular', { nonNullable: true });
 nullable.reset();
 nonNullable.reset();
 console.log(nullable.value, nonNullable.value);
@@ -190,11 +196,11 @@ console.log(nullable.value, nonNullable.value);
 ```typescript
 import { FormGroup, FormControl } from '@angular/forms';
 const form = new FormGroup({
-  name: new FormControl('', {nonNullable:true}),
-  city: new FormControl('', {nonNullable:true})
+  name: new FormControl('', { nonNullable: true }),
+  city: new FormControl('', { nonNullable: true }),
 });
-form.setValue({name:'Mohit',city:'Delhi'});
-form.patchValue({city:'Ghaziabad'});
+form.setValue({ name: 'Mohit', city: 'Delhi' });
+form.patchValue({ city: 'Ghaziabad' });
 console.log(form.value);
 ```
 
@@ -245,7 +251,10 @@ console.log(form.value);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const email = new FormControl('',{updateOn:'blur',validators:Validators.email});
+const email = new FormControl('', {
+  updateOn: 'blur',
+  validators: Validators.email,
+});
 ```
 
 **Expected behavior:** View-originated updates and validation wait for blur.
@@ -265,8 +274,8 @@ const email = new FormControl('',{updateOn:'blur',validators:Validators.email});
 **Practical example (illustrative excerpt)**
 
 ```typescript
-name.valueChanges.subscribe(v=>console.log(v));
-name.statusChanges.subscribe(s=>console.log(s));
+name.valueChanges.subscribe((v) => console.log(v));
+name.statusChanges.subscribe((s) => console.log(s));
 ```
 
 **Expected behavior:** Listeners observe value and validity status updates separately.
@@ -289,7 +298,7 @@ name.statusChanges.subscribe(s=>console.log(s));
 import { FormGroup, FormControl } from '@angular/forms';
 const form = new FormGroup({
   name: new FormControl('Demo'),
-  role: new FormControl('student')
+  role: new FormControl('student'),
 });
 form.controls.role.disable();
 console.log(form.value);
@@ -333,7 +342,8 @@ console.log(form.getRawValue());
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const positive: ValidatorFn = control => control.value>0 ? null : {positive:true};
+const positive: ValidatorFn = (control) =>
+  control.value > 0 ? null : { positive: true };
 ```
 
 **Expected behavior:** A valid number returns null; invalid input returns an error map.
@@ -363,7 +373,7 @@ const positive: ValidatorFn = control => control.value>0 ? null : {positive:true
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const accepted = new FormControl(false,Validators.requiredTrue);
+const accepted = new FormControl(false, Validators.requiredTrue);
 console.assert(accepted.invalid);
 ```
 
@@ -384,7 +394,10 @@ console.assert(accepted.invalid);
 **Practical example (illustrative excerpt)**
 
 ```typescript
-const password = new FormControl('',[Validators.required,Validators.minLength(8)]);
+const password = new FormControl('', [
+  Validators.required,
+  Validators.minLength(8),
+]);
 ```
 
 **Expected behavior:** Both required and minimum length constraints apply.

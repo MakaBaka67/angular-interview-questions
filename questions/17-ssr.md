@@ -140,7 +140,7 @@ Client Angular attaches bindings and event listeners
 
 ```typescript
 // Browser-only DOM work in a component constructor
-afterNextRender(()=> this.widget.initialize());
+afterNextRender(() => this.widget.initialize());
 ```
 
 **Expected behavior:** The render callback does not run during SSR.
@@ -181,7 +181,7 @@ afterNextRender(()=> this.widget.initialize());
 
 ```typescript
 // Inside an injected HttpClient service:
-return this.http.get('/api/profile', {transferCache: false});
+return this.http.get('/api/profile', { transferCache: false });
 ```
 
 **Expected behavior:** The personalized request is explicitly excluded from HTTP transfer caching.
@@ -252,7 +252,10 @@ const itemId = 'course-' + course.id;
 
 ```typescript
 this.title.setTitle('Angular Interview Questions');
-this.meta.updateTag({name:'description',content:'Practice Angular interview topics.'});
+this.meta.updateTag({
+  name: 'description',
+  content: 'Practice Angular interview topics.',
+});
 ```
 
 **Expected behavior:** The current page title and description are updated through Angular services.
