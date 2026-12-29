@@ -1,0 +1,17 @@
+name: Suggest a new interview question
+description: Suggest a distinct, useful original question
+title: "[Question] "
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic and difficulty
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Original question and proposed answer
+      description: Explain how it differs from existing questions and link official technical references.
+    validations:
+      required: true
