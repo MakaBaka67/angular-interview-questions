@@ -1,5 +1,7 @@
 <div align="center">
 
+[![Mohit Decodes YouTube channel](assets/mohit-decodes-youtube-banner.jpg)](https://www.youtube.com/@MohitDecodes)
+
 # Angular Interview Questions & Answers — 2027
 
 **525 original interview questions · English + Hinglish · Angular 22 · Beginner to Senior**
