@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "questions": "python3 scripts/build_readme.py",
     "validate": "python3 scripts/validate.py",
     "build:examples": "ngc -p tsconfig.examples.json",
     "test": "npm run validate && npm run build:examples && node --test dist/examples/*.test.js"

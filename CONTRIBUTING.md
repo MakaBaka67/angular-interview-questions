@@ -11,3 +11,5 @@ Thanks for improving this independent Angular interview library.
 7. Describe what was tested and what remains unverified. Do not claim browser, SSR or production tests from a logic-only test.
 
 Submit a pull request with the question ID and rationale. Original contributions use the repository's MIT (code) / CC BY 4.0 (prose) terms.
+
+After modifying question chapters, run `npm run questions` to regenerate the complete same-page README, then run `npm test`.

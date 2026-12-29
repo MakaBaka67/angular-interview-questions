@@ -3,6 +3,9 @@ from pathlib import Path
 from collections import Counter
 import re, sys
 
+from build_readme import run as check_readme
+check_readme(check=True)
+
 root = Path(__file__).resolve().parents[1]
 questions = root / "questions"
 paths = sorted(questions.glob("*.md"))
