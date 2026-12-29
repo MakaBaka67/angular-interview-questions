@@ -4,6 +4,17 @@
 
 Official reading: [testing](https://angular.dev/guide/testing) · [components-basics](https://angular.dev/guide/testing/components-basics) · [services](https://angular.dev/guide/testing/services) · [testing](https://angular.dev/guide/http/testing)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Component Testing Layers
+
+```mermaid
+flowchart LR
+  U["Pure Signal/Service Unit Test"] --> C["TestBed + ComponentHarness"]
+  C --> E["E2E Browser Flow"]
+```
+<!-- VISUAL:END -->
+
 <a name="q426"></a>
 
 ### 426. What is a unit test in Angular development?

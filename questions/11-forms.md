@@ -4,6 +4,26 @@
 
 Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](https://angular.dev/guide/forms/reactive-forms) · [typed-forms](https://angular.dev/guide/forms/typed-forms) · [template-driven-forms](https://angular.dev/guide/forms/template-driven-forms)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Reactive Form Value & Validation
+
+```mermaid
+flowchart LR
+  U["User Input"] --> C["FormControl"]
+  C --> V["Sync Validators -> Async Validators"]
+  V --> S["VALID / INVALID / PENDING"]
+```
+
+## Quick comparison cheat sheet
+
+| Form Approach | Model Location | Scalability |
+|---|---|---|
+| Template-Driven | Inside HTML (`ngModel`) | Small simple forms |
+| Reactive (`FormGroup`) | Explicit TS model | Complex dynamic validation |
+| Signal Forms | Signal-backed typed state | Fine-grained Angular 22 forms |
+<!-- VISUAL:END -->
+
 <a name="q251"></a>
 
 ### 251. What is a reactive form?

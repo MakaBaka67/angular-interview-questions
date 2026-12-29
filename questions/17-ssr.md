@@ -6,6 +6,17 @@ Additional reading: [Angular security](https://angular.dev/best-practices/securi
 
 Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://angular.dev/guide/hydration) · [incremental-hydration](https://angular.dev/guide/incremental-hydration) · [prerendering](https://angular.dev/guide/prerendering)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: SSR & Incremental Hydration
+
+```mermaid
+flowchart LR
+  S["Server Renders HTML + TransferState"] --> B["Fast FCP in Browser"]
+  B --> H["Event Replay & Incremental Hydration"]
+```
+<!-- VISUAL:END -->
+
 <a name="q401"></a>
 
 ### 401. What is client-side rendering?

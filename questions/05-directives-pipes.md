@@ -4,6 +4,24 @@
 
 Official reading: [directives](https://angular.dev/guide/directives) · [pipes](https://angular.dev/guide/templates/pipes) · [host-elements](https://angular.dev/guide/components/host-elements) · [dom-apis](https://angular.dev/guide/components/dom-apis)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Attribute vs Structural Behavior
+
+```mermaid
+flowchart TD
+  A["Host Element"] --> B["Attribute Directive (host bindings)"]
+  A --> C["Pure Pipe (memoized transform)"]
+```
+
+## Quick comparison cheat sheet
+
+| Decorator | Queries | Available By |
+|---|---|---|
+| `@ViewChild` / `viewChild()` | Component's own template | `ngAfterViewInit` / signal |
+| `@ContentChild` / `contentChild()` | Projected `<ng-content>` | `ngAfterContentInit` / signal |
+<!-- VISUAL:END -->
+
 <a name="q101"></a>
 
 ### 101. What is an Angular directive?

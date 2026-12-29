@@ -4,6 +4,18 @@
 
 Official reading: [everyday-types.html](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) · [template-typecheck](https://angular.dev/tools/cli/template-typecheck) · [versions](https://angular.dev/reference/versions)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: TypeScript Strict Compilation
+
+```mermaid
+flowchart LR
+  A["TS Source + strictTemplates"] --> B["Type Checker"]
+  B --> C["Angular ngtsc Compiler"]
+  C --> D["Tree-Shakeable JS Bundle"]
+```
+<!-- VISUAL:END -->
+
 <a name="q026"></a>
 
 ### 026. What does TypeScript add to JavaScript in an Angular project?

@@ -4,6 +4,18 @@
 
 Official reading: [overview](https://angular.dev/overview) · [releases](https://angular.dev/reference/releases) · [versions](https://angular.dev/reference/versions) · [cli](https://angular.dev/cli)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Angular Boot & Compilation Flow
+
+```mermaid
+flowchart LR
+  A["main.ts bootstrapApplication"] --> B["AOT Template Compiler"]
+  B --> C["Standalone Component Tree"]
+  C --> D["DOM Render & Zoneless Scheduler"]
+```
+<!-- VISUAL:END -->
+
 <a name="q001"></a>
 
 ### 001. What problem does Angular solve in a web application?

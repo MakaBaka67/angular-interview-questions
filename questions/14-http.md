@@ -4,6 +4,18 @@
 
 Official reading: [http](https://angular.dev/guide/http) · [making-requests](https://angular.dev/guide/http/making-requests) · [interceptors](https://angular.dev/guide/http/interceptors) · [testing](https://angular.dev/guide/http/testing)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: HttpClient Functional Interceptor Chain
+
+```mermaid
+flowchart LR
+  C["HttpClient Call"] --> I1["Auth Interceptor"]
+  I1 --> I2["Retry / Error Interceptor"]
+  I2 --> B["Fetch / XHR Backend"]
+```
+<!-- VISUAL:END -->
+
 <a name="q326"></a>
 
 ### 326. How do you make HttpClient available to a standalone Angular app?

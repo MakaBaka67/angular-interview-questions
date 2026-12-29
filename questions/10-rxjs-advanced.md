@@ -4,6 +4,28 @@
 
 Official reading: [operators](https://rxjs.dev/guide/operators) · [shareReplay](https://rxjs.dev/api/operators/shareReplay) · [scheduler](https://rxjs.dev/guide/scheduler) · [making-requests](https://angular.dev/guide/http/making-requests)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Flattening Operator Concurrency
+
+```mermaid
+flowchart TD
+  I["Inner Trigger"] --> S["switchMap: cancel previous"]
+  I --> M["mergeMap: run all in parallel"]
+  I --> K["concatMap: queue sequentially"]
+  I --> E["exhaustMap: ignore while busy"]
+```
+
+## Quick comparison cheat sheet
+
+| Operator | Cancels Old? | Parallel? | Use Case |
+|---|---|---|---|
+| `switchMap` | Yes | No | Typeahead search |
+| `mergeMap` | No | Yes | Parallel independent calls |
+| `concatMap` | No | Sequential | Ordered mutations |
+| `exhaustMap` | Ignores new | No | Prevent double submit |
+<!-- VISUAL:END -->
+
 <a name="q226"></a>
 
 ### 226. When is switchMap a suitable choice?

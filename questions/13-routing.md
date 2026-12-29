@@ -4,6 +4,26 @@
 
 Official reading: [routing](https://angular.dev/guide/routing) · [route-guards](https://angular.dev/guide/routing/route-guards) · [data-resolvers](https://angular.dev/guide/routing/data-resolvers) · [define-routes](https://angular.dev/guide/routing/define-routes)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Router Navigation Pipeline
+
+```mermaid
+flowchart LR
+  U["URL Change"] --> M["canMatch"]
+  M --> A["canActivate"]
+  A --> R["Resolve Data"]
+  R --> L["Lazy Load Component"]
+```
+
+## Quick comparison cheat sheet
+
+| Guard | Runs Before Lazy Chunk Load? | Purpose |
+|---|---|---|
+| `canMatch` | Yes | Feature flags, role-based route matching |
+| `canActivate` | No (after match) | Auth/permission check before activating |
+<!-- VISUAL:END -->
+
 <a name="q301"></a>
 
 ### 301. How do you configure routing in a standalone application?

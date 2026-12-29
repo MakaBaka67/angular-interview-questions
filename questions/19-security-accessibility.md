@@ -4,6 +4,17 @@
 
 Official reading: [security](https://angular.dev/best-practices/security) · [a11y](https://angular.dev/best-practices/a11y) · [i18n](https://angular.dev/guide/i18n) · [setup](https://angular.dev/guide/http/setup)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Template Sanitization & A11y
+
+```mermaid
+flowchart LR
+  U["Untrusted HTML/URL"] --> S["DomSanitizer Contextual Escaping"]
+  S --> A["ARIA Roles & Keyboard Focus"]
+```
+<!-- VISUAL:END -->
+
 <a name="q451"></a>
 
 ### 451. What is cross-site scripting?

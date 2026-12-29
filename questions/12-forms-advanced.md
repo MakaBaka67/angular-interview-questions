@@ -4,6 +4,18 @@
 
 Official reading: [form-validation](https://angular.dev/guide/forms/form-validation) · [ControlValueAccessor](https://angular.dev/api/forms/ControlValueAccessor) · [overview](https://angular.dev/guide/forms/signals/overview) · [releases](https://angular.dev/reference/releases)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Signal Forms & CVA Bridge
+
+```mermaid
+flowchart LR
+  M["Writable Signal Model"] --> F["Signal Form Field State"]
+  F --> UI["Native Input / Custom CVA"]
+  UI -->|updates| M
+```
+<!-- VISUAL:END -->
+
 <a name="q276"></a>
 
 ### 276. Where should a password-confirmation validator live?

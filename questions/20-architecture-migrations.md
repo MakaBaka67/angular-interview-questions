@@ -4,6 +4,18 @@
 
 Official reading: [releases](https://angular.dev/reference/releases) · [update-guide](https://angular.dev/update-guide) · [overview](https://angular.dev/guide/ngmodules/overview) · [creating-libraries](https://angular.dev/tools/libraries/creating-libraries) · [roadmap](https://angular.dev/roadmap)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Standalone Feature Boundaries
+
+```mermaid
+flowchart TD
+  A["App Shell + Routes"] --> F1["Feature A (Lazy Route)"]
+  A --> F2["Feature B (Lazy Route)"]
+  F1 --> SH["Shared UI & Core Services"]
+```
+<!-- VISUAL:END -->
+
 <a name="q476"></a>
 
 ### 476. What role do NgModules still have in an Angular interview?

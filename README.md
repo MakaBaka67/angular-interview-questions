@@ -4,7 +4,15 @@
 
 # Angular Interview Questions & Answers — 2027
 
-**525 original interview questions · English + Hinglish · Angular 22 · Beginner to Senior**
+[![Stars](https://img.shields.io/github/stars/mohitdjcet/angular-interview-questions?style=flat-square&color=dd0031)](https://github.com/mohitdjcet/angular-interview-questions/stargazers)
+[![Questions](https://img.shields.io/badge/Interview%20Q%26A-525-dd0031?style=flat-square)](#question-index)
+[![Diagrams](https://img.shields.io/badge/Mermaid%20Diagrams-21-0d9488?style=flat-square)](#visual-architecture-diagrams)
+[![Angular](https://img.shields.io/badge/Angular-22.3.4-dd0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-16a34a?style=flat-square)](LICENSE)
+
+> ⭐ **Star this repository** if it helps your Angular, TypeScript, or RxJS interview preparation!
+
+**525 original interview questions · 21 Mermaid diagrams · Comparison tables · English + Hinglish · Angular 22 · Beginner to Senior**
 
 [Start learning](#learning-path) · [**All questions and answers on this page**](#question-index) · [Alternate chapter index](INDEX.md) · [Coding practice](examples/README.md) · [Official Angular documentation](https://angular.dev/)
 
@@ -46,9 +54,45 @@ Sources: [Angular release schedule](https://angular.dev/reference/releases), [co
 
 Question mix: 56 beginner · 318 intermediate · 72 advanced · 79 scenario.
 
-## More Mohit Decodes interview guides
+## Complete Mohit Decodes Interview & Live Projects Ecosystem
 
-[JavaScript](https://github.com/mohitdjcet/Javascript-interview-questions) · [React](https://github.com/mohitdjcet/reactjs-Interview-questions) · [Node.js](https://github.com/mohitdjcet/nodejs-Interview-questions) · [Java](https://github.com/mohitdjcet/java-interview-question) · [Python](https://github.com/mohitdjcet/python-interview-question)
+| Interview Q&A Guides | Live Interactive Projects (GitHub Pages) |
+|---|---|
+| [JavaScript (1,043 Q&A)](https://github.com/mohitdjcet/Javascript-interview-questions) | [500 JavaScript Projects](https://mohitdjcet.github.io/500-javascript-projects/) |
+| [React 19 (600 Q&A)](https://github.com/mohitdjcet/reactjs-Interview-questions) | [500 React Projects](https://mohitdjcet.github.io/500-react-projects/) |
+| [React Native (550+ Q&A)](https://github.com/mohitdjcet/react-native-interview-questions) | [500 React Native Projects](https://mohitdjcet.github.io/500-react-native-projects/) |
+| [Node.js (575 Q&A)](https://github.com/mohitdjcet/nodejs-Interview-questions) | [500 Python Projects](https://mohitdjcet.github.io/500-python-projects/) |
+| [Python (572 Q&A)](https://github.com/mohitdjcet/python-interview-question) | [500 Angular Projects](https://mohitdjcet.github.io/500-angular-projects/) |
+| [Java 25/27 (650 Q&A)](https://github.com/mohitdjcet/java-interview-question) | [Angular 22 (525 Q&A)](https://github.com/mohitdjcet/angular-interview-questions) |
+
+## Visual architecture diagrams
+
+### Angular Signals & Zoneless Reactivity Flow
+
+```mermaid
+flowchart LR
+  S["signal() Writable State"] --> C["computed() Derived Signal"]
+  C --> E["effect() / Template Binding"]
+  S -.->|notifies dirty consumer| CD["Zoneless Scheduler"]
+  CD --> R["Targeted View Re-render"]
+```
+
+### RxJS Flattening Operators Comparison
+
+| Operator | Concurrency | Cancels Previous? | Best Use Case |
+|---|---|---|---|
+| `switchMap` | 1 active | Yes | Typeahead search, route params |
+| `mergeMap` | Parallel | No | Independent bulk deletes/saves |
+| `concatMap` | Sequential queue | No | Ordered writes, step-by-step workflows |
+| `exhaustMap` | 1 active (drops new) | No (ignores new) | Login button / payment double-submit guard |
+
+### Signals vs RxJS Observables
+
+| Aspect | Angular Signals (`signal`, `computed`) | RxJS (`Observable`, `Subject`) |
+|---|---|---|
+| Primary Role | Synchronous reactive UI state | Asynchronous event & stream pipelines |
+| Glitch-Free Derived State | Yes (lazy memoized DAG) | Manual (`combineLatest` + `distinctUntilChanged`) |
+| Cleanup | Automatic with `DestroyRef` | Requires `takeUntilDestroyed()` or `async` pipe |
 
 ## Chapters
 

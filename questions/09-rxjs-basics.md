@@ -4,6 +4,17 @@
 
 Official reading: [observable](https://rxjs.dev/guide/observable) · [operators](https://rxjs.dev/guide/operators) · [subject](https://rxjs.dev/guide/subject) · [rxjs-interop](https://angular.dev/ecosystem/rxjs-interop)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Cold vs Hot Observable
+
+```mermaid
+flowchart LR
+  C["Cold Observable"] -->|new producer per| S1["Subscriber 1 & 2"]
+  H["Hot / shareReplay"] -->|shared stream| S2["Multiple Subscribers"]
+```
+<!-- VISUAL:END -->
+
 <a name="q201"></a>
 
 ### 201. What is an Observable?

@@ -4,6 +4,27 @@
 
 Official reading: [components](https://angular.dev/guide/components) · [lifecycle](https://angular.dev/guide/components/lifecycle) · [inputs](https://angular.dev/guide/components/inputs) · [outputs](https://angular.dev/guide/components/outputs)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Component Lifecycle Order
+
+```mermaid
+flowchart LR
+  A["constructor"] --> B["ngOnChanges"]
+  B --> C["ngOnInit"]
+  C --> D["afterNextRender"]
+  D --> E["ngOnDestroy / DestroyRef"]
+```
+
+## Quick comparison cheat sheet
+
+| Hook / API | Runs When | Typical Use |
+|---|---|---|
+| `constructor` | Class instantiation | `inject()` dependencies |
+| `ngOnInit` | After first input binding | Initial component setup |
+| `afterNextRender` | Browser DOM committed once | Third-party DOM/chart libs |
+<!-- VISUAL:END -->
+
 <a name="q051"></a>
 
 ### 051. How does a parent provide values to a child component?

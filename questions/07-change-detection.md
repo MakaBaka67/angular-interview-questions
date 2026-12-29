@@ -4,6 +4,25 @@
 
 Official reading: [skipping-subtrees](https://angular.dev/best-practices/skipping-subtrees) · [zoneless](https://angular.dev/guide/zoneless) · [ChangeDetectorRef](https://angular.dev/api/core/ChangeDetectorRef)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Zoneless Change Detection
+
+```mermaid
+flowchart LR
+  A["Signal Set / Async Pipe / Event"] --> B["Mark View Dirty"]
+  B --> C["Angular Scheduler Coalesces"]
+  C --> D["OnPush Tree Checked"]
+```
+
+## Quick comparison cheat sheet
+
+| Mode | Trigger | Bundle & Perf |
+|---|---|---|
+| Zone.js (Legacy) | Patches all browser async APIs | Extra overhead, broad checks |
+| Zoneless (Angular 22 Default) | Signals, `async` pipe, `markForCheck()` | Smaller bundle, targeted updates |
+<!-- VISUAL:END -->
+
 <a name="q151"></a>
 
 ### 151. What is change detection in Angular?

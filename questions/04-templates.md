@@ -4,6 +4,17 @@
 
 Official reading: [templates](https://angular.dev/guide/templates) · [binding](https://angular.dev/guide/templates/binding) · [control-flow](https://angular.dev/guide/templates/control-flow) · [variables](https://angular.dev/guide/templates/variables)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Modern Control Flow & Binding
+
+```mermaid
+flowchart LR
+  A["Signal / Input"] --> B["@if / @for (track) / @switch"]
+  B --> C["Incremental DOM Update"]
+```
+<!-- VISUAL:END -->
+
 <a name="q076"></a>
 
 ### 076. What does interpolation render?

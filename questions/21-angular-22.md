@@ -4,6 +4,18 @@
 
 Official reading: [releases](https://angular.dev/reference/releases) · [ChangeDetectionStrategy](https://angular.dev/api/core/ChangeDetectionStrategy) · [comparison](https://angular.dev/guide/forms/signals/comparison) · [lazy-loading-services](https://angular.dev/guide/di/lazy-loading-services) · [http-resource](https://angular.dev/guide/http/http-resource) · [error-boundaries](https://angular.dev/guide/templates/error-boundaries) · [control-flow](https://angular.dev/guide/templates/control-flow) · [Service](https://angular.dev/api/core/Service) · [error-boundaries](https://angular.dev/guide/routing/error-boundaries) · [overview](https://angular.dev/guide/aria/overview)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Angular 22 Resource & Zoneless Stack
+
+```mermaid
+flowchart LR
+  P["Param Signal"] --> R["resource() / httpResource()"]
+  R --> S["value() / isLoading() / error()"]
+  S --> T["Zoneless OnPush Template"]
+```
+<!-- VISUAL:END -->
+
 <a name="q501"></a>
 
 ### 501. Why did Angular 22 rename ChangeDetectionStrategy.Default to Eager?

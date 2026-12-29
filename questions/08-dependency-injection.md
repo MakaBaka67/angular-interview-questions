@@ -4,6 +4,18 @@
 
 Official reading: [di](https://angular.dev/guide/di) · [dependency-injection-providers](https://angular.dev/guide/di/dependency-injection-providers) · [hierarchical-dependency-injection](https://angular.dev/guide/di/hierarchical-dependency-injection) · [dependency-injection-context](https://angular.dev/guide/di/dependency-injection-context)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Hierarchical Injector Lookup
+
+```mermaid
+flowchart TD
+  E["ElementInjector (Component)"] -->|miss| P["Parent ElementInjector"]
+  P -->|miss| ENV["EnvironmentInjector (root)"]
+  ENV -->|miss| N["NullInjector -> Error (unless optional)"]
+```
+<!-- VISUAL:END -->
+
 <a name="q176"></a>
 
 ### 176. What is dependency injection?

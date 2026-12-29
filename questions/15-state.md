@@ -4,6 +4,19 @@
 
 Official reading: [signals](https://angular.dev/guide/signals) · [hierarchical-dependency-injection](https://angular.dev/guide/di/hierarchical-dependency-injection) · [store](https://ngrx.io/guide/store) · [signals](https://ngrx.io/guide/signals)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Unidirectional State Architecture
+
+```mermaid
+flowchart LR
+  UI["Component"] -->|action| ST["SignalStore / Facade"]
+  ST -->|API| S["Service"]
+  S -->|result| ST
+  ST -->|readonly signals| UI
+```
+<!-- VISUAL:END -->
+
 <a name="q351"></a>
 
 ### 351. What is local component state?

@@ -4,6 +4,25 @@
 
 Official reading: [signals](https://angular.dev/guide/signals) · [effect](https://angular.dev/guide/signals/effect) · [linked-signal](https://angular.dev/guide/signals/linked-signal) · [resource](https://angular.dev/guide/signals/resource)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Signal Reactive Graph
+
+```mermaid
+flowchart LR
+  A["signal()"] --> B["computed()"]
+  B --> C["Template / effect()"]
+  A -.->|fine-grained dirty mark| C
+```
+
+## Quick comparison cheat sheet
+
+| Feature | `signal()` | `RxJS Observable` |
+|---|---|---|
+| Paradigm | Sync reactive value graph | Async event streams |
+| Reading | Call `count()` | Subscribe / `async` pipe |
+<!-- VISUAL:END -->
+
 <a name="q126"></a>
 
 ### 126. What is an Angular signal?

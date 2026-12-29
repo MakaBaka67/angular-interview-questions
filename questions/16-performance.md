@@ -6,6 +6,18 @@ Additional reading: [debounced signals (experimental)](https://angular.dev/guide
 
 Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-optimization](https://angular.dev/guide/image-optimization) · [build](https://angular.dev/tools/cli/build) · [service-workers](https://angular.dev/ecosystem/service-workers)
 
+<!-- VISUAL:START -->
+
+## Visual architecture: Deferrable Views (@defer)
+
+```mermaid
+flowchart LR
+  I["Initial Bundle"] --> P["@placeholder rendered immediately"]
+  T["on viewport / interaction"] --> L["Lazy-load Chunk"]
+  L --> R["Swap in Real Component"]
+```
+<!-- VISUAL:END -->
+
 <a name="q376"></a>
 
 ### 376. What is code splitting?
