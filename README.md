@@ -16,7 +16,7 @@ By **[Mohit Decodes](https://mohitdecodes.in/)** · [Free coding practice](https
 
 A free, structured collection for junior, mid-level and senior Angular developers. It covers common interview topics, modern Angular APIs, applied debugging, trade-offs and migration from legacy versions. Explanations and example implementations are written for this repository; this is not a copied upstream question bank.
 
-- **525 questions** with full English explanations first, relevant code and expected behavior next, and separate Roman-script Hinglish explanations last, with difficulty labels and chapter source references.
+- **525 questions** with English explanations first, relevant code and expected behavior next, and separate Roman-script Hinglish explanations last, with difficulty labels and chapter source references. Each chapter answer now includes an additional individual English “In practice” and Hinglish “Aur samjho” explanation (why/how, concrete use or pitfall). Follow its **Expanded answer in chapter** link for the deeper explanation; this full same-page index retains all core answers and inline examples within GitHub’s README size limit.
 - **21 chapters** with stable per-question anchors and a searchable full index.
 - **242 practical examples, code/configuration excerpts and conceptual diagrams** within the explanations, each with expected behavior and context. Complete, executable exercises are linked separately; inline excerpts are illustrative and assume the surrounding imports/context described in each answer unless linked to a compiled/tested solution. Text diagrams illustrate data flow and lifecycle.
 - **Original executable TypeScript samples** compiled by the Angular compiler (**strictTemplates**).
@@ -711,7 +711,7 @@ Answers are expanded for direct navigation. The topic files are also available f
 
 **What problem does Angular solve in a web application?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q001)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q001)
 
 **English:** It supplies a component rendering model, dependency injection, a router, forms and HTTP integration so teams can maintain interactive interfaces without inventing those systems themselves. It runs atop browser standards; it is not a replacement for HTML or CSS.
 
@@ -723,7 +723,7 @@ Answers are expanded for direct navigation. The topic files are also available f
 
 **How is Angular different from AngularJS?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q002)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q002)
 
 **English:** AngularJS is the 1.x framework built around scopes and digest cycles. Modern Angular is TypeScript-oriented, uses compiled templates, components and a different DI/rendering model; migration may require rebuilding features or using ngUpgrade temporarily.
 
@@ -735,7 +735,7 @@ Answers are expanded for direct navigation. The topic files are also available f
 
 **What are the four main parts of an Angular component?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q003)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q003)
 
 **English:** A class holds state and behavior, a template describes its view, styles control presentation, and component metadata connects those resources to the compiler and supplies selector/import information.
 
@@ -758,7 +758,7 @@ Component class → template → rendered view
 
 **What is the responsibility of the root component?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q004)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q004)
 
 **English:** It represents the top application view, commonly a layout and router outlet. It is instantiated at bootstrap; features should live in child components or lazy routes, not accumulate in this shell.
 
@@ -770,7 +770,7 @@ Component class → template → rendered view
 
 **What is a standalone component?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q005)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q005)
 
 **English:** A standalone component declares the directives, pipes and components its template needs in `imports`. It need not belong to an NgModule; current Angular defaults to standalone declarations, while legacy declarations can opt out.
 
@@ -799,7 +799,7 @@ export class Greeting {}
 
 **What does bootstrapApplication actually configure?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q006)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q006)
 
 **English:** `bootstrapApplication(App, appConfig)` creates the application and its environment injector, uses config providers, and starts rendering the standalone root component. Provider setup belongs in configuration rather than the root view constructor.
 
@@ -826,7 +826,7 @@ bootstrapApplication(App, { providers: [provideRouter(routes)] });
 
 **How do you generate a new workspace with the CLI?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q007)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q007)
 
 **English:** Run `npx @angular/cli@22 new my-app` using a compatible Node version and select options. Enter the directory, install from the generated lockfile when appropriate, and run `npm start` to start the configured dev server.
 
@@ -850,7 +850,7 @@ npm start
 
 **What does ng generate component create?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q008)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q008)
 
 **English:** The configured schematic creates component files and optional test/style files. It may update declarations in older module-based layouts; inspect the generated diff instead of assuming every workspace uses defaults.
 
@@ -862,7 +862,7 @@ npm start
 
 **What role does angular.json play?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q009)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q009)
 
 **English:** It defines project targets and builder configuration, including build, serve and test options. A project's TypeScript config handles language and Angular compiler options separately.
 
@@ -890,7 +890,7 @@ npm start
 
 **How do ng serve and ng build differ?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q010)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q010)
 
 **English:** Serve runs a development server with rebuilds and diagnostics. Build emits deployable assets using the requested optimization/output settings. A production server should deliver compiled assets rather than the dev server.
 
@@ -902,7 +902,7 @@ npm start
 
 **What is ahead-of-time compilation?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q011)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q011)
 
 **English:** AOT translates Angular templates and metadata during build, reducing runtime compiler work and catching template errors early. Modern CLI builds use AOT by default; avoid JIT in production without a specific need.
 
@@ -924,7 +924,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **What is the difference between Angular compiler and TypeScript compiler?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q012)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q012)
 
 **English:** TypeScript checks and emits JavaScript for general TS source. Angular's compiler also analyzes decorators, templates and dependency metadata, generating view instructions and type-checking template expressions.
 
@@ -936,7 +936,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **What is a library project in an Angular workspace?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q013)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q013)
 
 **English:** A library packages reusable exports with a public entry point and peer dependencies. It should not assume the host app's router, environment or root providers.
 
@@ -948,7 +948,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **What is the meaning of semantic versioning in Angular?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q014)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q014)
 
 **English:** A major release may introduce breaking public changes, minor releases add backward-compatible functionality, and patch releases generally deliver compatible fixes. Preview/experimental APIs have weaker guarantees; read release and migration notes.
 
@@ -960,7 +960,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **Which Angular versions are supported in December 2026?**
 
-**Level:** Advanced · [Topic chapter](questions/01-fundamentals.md#q015)
+**Level:** Advanced · [Expanded answer in chapter](questions/01-fundamentals.md#q015)
 
 **English:** The official release schedule identifies Angular 22 as active and Angular 21 as LTS. Latest stable visible on 29 Dec is 22.3.4; 22.4 next builds are prereleases. Earlier material helps with migration, not deployment of unsupported releases.
 
@@ -972,7 +972,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **Which Node.js and TypeScript versions should you choose for Angular 22?**
 
-**Level:** Advanced · [Topic chapter](questions/01-fundamentals.md#q016)
+**Level:** Advanced · [Expanded answer in chapter](questions/01-fundamentals.md#q016)
 
 **English:** The official matrix lists Node ^22.22.3, ^24.15.0 or ^26.0.0; TypeScript >=6.0.0 and <6.1.0; RxJS ^6.5.3 or ^7.4.0. Do not assume independent TypeScript 7 releases work with Angular 22.
 
@@ -984,7 +984,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **What is a polyfill and why does a project sometimes need one?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q017)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q017)
 
 **English:** A polyfill implements a missing platform capability at runtime. Angular has a supported browser baseline; third-party code or additional targeted features may require polyfills beyond that baseline. Inspect size and test requirements.
 
@@ -996,7 +996,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **What does a selector such as app-course-card mean?**
 
-**Level:** Beginner · [Topic chapter](questions/01-fundamentals.md#q018)
+**Level:** Beginner · [Expanded answer in chapter](questions/01-fundamentals.md#q018)
 
 **English:** It is the compiler's pattern for matching a component in a template. A project-specific prefix avoids conflicts with native elements and other libraries.
 
@@ -1018,7 +1018,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **What is an application provider versus a template import?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q019)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q019)
 
 **English:** Providers determine injector resolution of tokens; imports make declarables visible to a standalone template. Importing a component does not automatically configure application-wide router or HTTP providers.
 
@@ -1030,7 +1030,7 @@ TypeScript + HTML template → Angular AOT compiler → JS instructions → brow
 
 **A new developer installed CLI globally but sees a workspace mismatch. What should they do?**
 
-**Level:** Scenario · [Topic chapter](questions/01-fundamentals.md#q020)
+**Level:** Scenario · [Expanded answer in chapter](questions/01-fundamentals.md#q020)
 
 **English:** Use the repository's scripts and local CLI after `npm ci`, check `ng version` through it, and align Node with the compatibility matrix. Avoid upgrading the app just to match a global binary.
 
@@ -1053,7 +1053,7 @@ npm ci
 
 **A page displays old assets after release. Where would you investigate?**
 
-**Level:** Scenario · [Topic chapter](questions/01-fundamentals.md#q021)
+**Level:** Scenario · [Expanded answer in chapter](questions/01-fundamentals.md#q021)
 
 **English:** Check loaded hashed chunk URLs, network cache headers, service worker state and CDN invalidation. Publish assets before switching HTML; HTML should revalidate while hashed immutable assets can be cached longer.
 
@@ -1065,7 +1065,7 @@ npm ci
 
 **What changes after a major release no longer receives LTS?**
 
-**Level:** Advanced · [Topic chapter](questions/01-fundamentals.md#q022)
+**Level:** Advanced · [Expanded answer in chapter](questions/01-fundamentals.md#q022)
 
 **English:** Security and critical fixes are no longer guaranteed, increasing risk. Plan sequential supported migrations, review dependencies and run regression suites. Historical docs explain old code but should not guide new platform choices.
 
@@ -1077,7 +1077,7 @@ npm ci
 
 **How should environment-dependent values enter an Angular app?**
 
-**Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q023)
+**Level:** Intermediate · [Expanded answer in chapter](questions/01-fundamentals.md#q023)
 
 **English:** Use typed configuration supplied through build-time replacements or a safe runtime config request. Frontend files are public to browsers, so privileged API keys and database credentials belong on a server.
 
@@ -1089,7 +1089,7 @@ npm ci
 
 **Why avoid relying on private Angular APIs prefixed by internal markers?**
 
-**Level:** Advanced · [Topic chapter](questions/01-fundamentals.md#q024)
+**Level:** Advanced · [Expanded answer in chapter](questions/01-fundamentals.md#q024)
 
 **English:** They are implementation details without normal public compatibility guarantees. Build against the public API; compiler/runtime internals may change in releases even when they appear to work now.
 
@@ -1101,7 +1101,7 @@ npm ci
 
 **How would you compare two architectural choices in an Angular interview?**
 
-**Level:** Scenario · [Topic chapter](questions/01-fundamentals.md#q025)
+**Level:** Scenario · [Expanded answer in chapter](questions/01-fundamentals.md#q025)
 
 **English:** State the user requirement first, explain the mechanisms, compare cost and failure modes, and show measured behavior. Avoid claiming one style is universally superior without project, team and deployment constraints.
 
@@ -1115,7 +1115,7 @@ npm ci
 
 **What does TypeScript add to JavaScript in an Angular project?**
 
-**Level:** Beginner · [Topic chapter](questions/02-typescript.md#q026)
+**Level:** Beginner · [Expanded answer in chapter](questions/02-typescript.md#q026)
 
 **English:** It checks types before execution and supplies editor information. It does not validate network responses at runtime; use runtime checks when crossing external boundaries.
 
@@ -1127,7 +1127,7 @@ npm ci
 
 **Why enable strictNullChecks?**
 
-**Level:** Beginner · [Topic chapter](questions/02-typescript.md#q027)
+**Level:** Beginner · [Expanded answer in chapter](questions/02-typescript.md#q027)
 
 **English:** It requires code to handle the possibility of null and undefined, preventing accidental dereferences. In Angular templates, optional chaining or conditional branches can narrow unavailable data before display.
 
@@ -1151,7 +1151,7 @@ function label(name: string | null) {
 
 **How does an interface compare with a type alias?**
 
-**Level:** Beginner · [Topic chapter](questions/02-typescript.md#q028)
+**Level:** Beginner · [Expanded answer in chapter](questions/02-typescript.md#q028)
 
 **English:** Interfaces describe object contracts and can merge declarations, while type aliases can express unions, tuples and conditional types. Both disappear at runtime, unlike classes and runtime values.
 
@@ -1176,7 +1176,7 @@ type Status = 'draft' | 'published';
 
 **Why cannot an interface be injected directly?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q029)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q029)
 
 **English:** Interfaces are erased from JavaScript output, so an injector has no runtime token for them. Use an InjectionToken typed with that interface and configure a provider value or factory.
 
@@ -1207,7 +1207,7 @@ const origin = inject(CONFIG).apiOrigin;
 
 **What is the purpose of generics in a component or service?**
 
-**Level:** Beginner · [Topic chapter](questions/02-typescript.md#q030)
+**Level:** Beginner · [Expanded answer in chapter](questions/02-typescript.md#q030)
 
 **English:** They keep relationships between input and output types while enabling reuse. A generic data service can return a typed observable rather than casting every response to any.
 
@@ -1230,7 +1230,7 @@ const page: Page<string> = { items: ['Angular'], total: 1 };
 
 **What is a discriminated union and where is it useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q031)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q031)
 
 **English:** It combines variants with a shared literal property, enabling safe narrowing. Represent loading, success and failure as tagged states so the view cannot confuse missing data with a real empty value.
 
@@ -1261,7 +1261,7 @@ function label(s: RequestState) {
 
 **How does type narrowing work with an Angular HTTP response?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q032)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q032)
 
 **English:** Use a predicate or schema parser at the API boundary to validate unknown data, then expose a properly narrowed domain object. HttpClient generic parameters describe expected data but do not change incoming JSON.
 
@@ -1285,7 +1285,7 @@ function isName(x: unknown): x is string {
 
 **What is the difference between any and unknown?**
 
-**Level:** Beginner · [Topic chapter](questions/02-typescript.md#q033)
+**Level:** Beginner · [Expanded answer in chapter](questions/02-typescript.md#q033)
 
 **English:** any suppresses type checking; unknown permits storage but requires narrowing before unsafe operations. Use unknown for untrusted responses, errors and external values before validating their shape.
 
@@ -1309,7 +1309,7 @@ function format(x: unknown) {
 
 **How do readonly properties help with OnPush views?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q034)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q034)
 
 **English:** Readonly prevents type-checked reassignment of a property, encouraging immutable updates. It does not deep-freeze objects at runtime; when producing a changed list, send a new reference.
 
@@ -1321,7 +1321,7 @@ function format(x: unknown) {
 
 **Why avoid using non-null assertions everywhere?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q035)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q035)
 
 **English:** The postfix exclamation tells the compiler to assume a nullable value exists without checking it. It can hide lifecycle assumptions or invalid data; prefer guarded access, required inputs or well-defined initialization.
 
@@ -1333,7 +1333,7 @@ function format(x: unknown) {
 
 **What does satisfies accomplish for typed constants?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q036)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q036)
 
 **English:** It verifies a literal against a target shape while retaining narrower inferred types where possible. It is useful for configuration maps and route data to catch misspelled keys without broad assertions.
 
@@ -1359,7 +1359,7 @@ const labels = {
 
 **How do utility types Partial and Required differ?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q037)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q037)
 
 **English:** Partial makes all top-level properties optional; Required removes their optional markers. Neither performs runtime validation nor applies recursively to nested objects by default.
 
@@ -1383,7 +1383,7 @@ type Complete = Required<Profile>;
 
 **When is Pick preferable to passing a full domain model?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q038)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q038)
 
 **English:** Pick creates a subset of properties at the type level, documenting the minimum data a view needs. This reduces coupling and accidental access, although it does not remove actual extra runtime properties by itself.
 
@@ -1406,7 +1406,7 @@ type PublicCard = Pick<Account, 'name' | 'id'>;
 
 **How does an index signature compare with Record?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q039)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q039)
 
 **English:** An index signature describes values for general keys of a given type. Record creates a mapped shape over a specified key set, useful for exhaustive status-to-label mappings.
 
@@ -1428,7 +1428,7 @@ const scores: Record<'math' | 'english', number> = { math: 90, english: 88 };
 
 **What does keyof produce?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q040)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q040)
 
 **English:** It produces a union of allowed property keys for a type. A helper using a key constrained by keyof can access typed fields without arbitrary string assumptions.
 
@@ -1451,7 +1451,7 @@ type BookKey = keyof Book; // 'title' | 'pages'
 
 **What is a conditional type?**
 
-**Level:** Advanced · [Topic chapter](questions/02-typescript.md#q041)
+**Level:** Advanced · [Expanded answer in chapter](questions/02-typescript.md#q041)
 
 **English:** A type-level branch selects one result depending on whether a type extends another. It is useful for helper signatures but can make code harder to read; introduce it only when it clarifies the relationship.
 
@@ -1474,7 +1474,7 @@ type Example = Item<number[]>; // number
 
 **How does mapped type inference help reactive forms?**
 
-**Level:** Advanced · [Topic chapter](questions/02-typescript.md#q042)
+**Level:** Advanced · [Expanded answer in chapter](questions/02-typescript.md#q042)
 
 **English:** Mapped types can model a domain object's fields as corresponding FormControl types. Account for optional fields and nullability explicitly instead of relying on casts that conceal disabled or missing controls.
 
@@ -1486,7 +1486,7 @@ type Example = Item<number[]>; // number
 
 **What is function overload resolution?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q043)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q043)
 
 **English:** Multiple signatures describe supported call patterns, while the implementation handles them. Callers see the declared overload signatures, not an arbitrarily permissive implementation signature.
 
@@ -1498,7 +1498,7 @@ type Example = Item<number[]>; // number
 
 **Why might a union be better than an enum?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q044)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q044)
 
 **English:** A string literal union requires no emitted object and works naturally with serialized data. An enum creates runtime values in common cases; prefer whichever expresses the model and interoperability clearly.
 
@@ -1510,7 +1510,7 @@ type Example = Item<number[]>; // number
 
 **What is variance relevant to typed callback inputs?**
 
-**Level:** Advanced · [Topic chapter](questions/02-typescript.md#q045)
+**Level:** Advanced · [Expanded answer in chapter](questions/02-typescript.md#q045)
 
 **English:** A consumer expecting a callback for all domain records cannot safely accept one limited to a subtype. Strict function checking helps expose such incompatibilities; avoid casting callback types to silence it.
 
@@ -1522,7 +1522,7 @@ type Example = Item<number[]>; // number
 
 **An API returns 42 in a field declared as string. Why does TypeScript not reject the response?**
 
-**Level:** Scenario · [Topic chapter](questions/02-typescript.md#q046)
+**Level:** Scenario · [Expanded answer in chapter](questions/02-typescript.md#q046)
 
 **English:** TS types are erased and the generic HTTP type is an assertion about server data. Validate it at the boundary, report invalid responses and avoid rendering assumptions on unchecked payloads.
 
@@ -1545,7 +1545,7 @@ if (typeof raw !== 'string') throw new TypeError('Expected text');
 
 **A template reports an optional item cannot be read. What is the right fix?**
 
-**Level:** Scenario · [Topic chapter](questions/02-typescript.md#q047)
+**Level:** Scenario · [Expanded answer in chapter](questions/02-typescript.md#q047)
 
 **English:** Model the possible absence explicitly and guard the view with an appropriate conditional branch. Inside the branch the compiler can narrow the value; forcing a non-null assertion may hide a real rendering race.
 
@@ -1569,7 +1569,7 @@ if (typeof raw !== 'string') throw new TypeError('Expected text');
 
 **What does strictTemplates add to TypeScript checks?**
 
-**Level:** Advanced · [Topic chapter](questions/02-typescript.md#q048)
+**Level:** Advanced · [Expanded answer in chapter](questions/02-typescript.md#q048)
 
 **English:** Angular generates template checking code so binding targets, input types and inferred template context can be checked. This catches invalid properties and incompatible values that TypeScript alone cannot see in HTML.
 
@@ -1581,7 +1581,7 @@ if (typeof raw !== 'string') throw new TypeError('Expected text');
 
 **How should class member visibility be chosen?**
 
-**Level:** Intermediate · [Topic chapter](questions/02-typescript.md#q049)
+**Level:** Intermediate · [Expanded answer in chapter](questions/02-typescript.md#q049)
 
 **English:** Expose view-facing members in a way compatible with template checking; keep implementation state private and public contracts minimal. Use protected template-only members if project conventions support them.
 
@@ -1593,7 +1593,7 @@ if (typeof raw !== 'string') throw new TypeError('Expected text');
 
 **You have a domain timestamp returned as a string. Should a type annotation Date be enough?**
 
-**Level:** Scenario · [Topic chapter](questions/02-typescript.md#q050)
+**Level:** Scenario · [Expanded answer in chapter](questions/02-typescript.md#q050)
 
 **English:** No. JSON does not create Date instances. Parse and validate the timestamp using an explicit timezone policy, handle invalid values and expose a Date or normalized representation only after conversion.
 
@@ -1618,7 +1618,7 @@ if (Number.isNaN(date.valueOf())) throw new Error('Invalid date');
 
 **How does a parent provide values to a child component?**
 
-**Level:** Beginner · [Topic chapter](questions/03-components.md#q051)
+**Level:** Beginner · [Expanded answer in chapter](questions/03-components.md#q051)
 
 **English:** Bind its input property in the parent template. The child declares an input contract; it should treat incoming objects as owned by the parent unless the API explicitly describes mutable shared state.
 
@@ -1640,7 +1640,7 @@ if (Number.isNaN(date.valueOf())) throw new Error('Invalid date');
 
 **How does a child announce an event?**
 
-**Level:** Beginner · [Topic chapter](questions/03-components.md#q052)
+**Level:** Beginner · [Expanded answer in chapter](questions/03-components.md#q052)
 
 **English:** Declare an output, emit a meaningful value and let the parent choose how to react. Output events are component API contracts, not native DOM events that bubble automatically.
 
@@ -1666,7 +1666,7 @@ pick(id: number) {
 
 **What is a signal-based input?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q053)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q053)
 
 **English:** The input function defines a read-only signal whose value Angular updates from a bound consumer. Read it with parentheses, and use a computed signal to transform or combine it.
 
@@ -1694,7 +1694,7 @@ export class Label {
 
 **How does input.required differ from an optional input?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q054)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q054)
 
 **English:** It requires a consumer to supply a binding, enabling template diagnostics and a nonoptional inferred signal type. Do not read it prematurely during class construction before Angular has set the value.
 
@@ -1718,7 +1718,7 @@ city = input('Delhi');
 
 **What are input transforms?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q055)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q055)
 
 **English:** A transform normalizes incoming values when Angular writes the input. Keep it pure and statically analyzable, for instance coercing a boolean or parsing an accepted value shape.
 
@@ -1741,7 +1741,7 @@ active = input(false, { transform: booleanAttribute });
 
 **How does output() compare with EventEmitter?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q056)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q056)
 
 **English:** output() declares a typed component output reference, while traditional decorator-based EventEmitter still exists for older code. Do not use EventEmitter as an application-wide event bus; use an explicit RxJS or state API.
 
@@ -1753,7 +1753,7 @@ active = input(false, { transform: booleanAttribute });
 
 **What does model() provide?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q057)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q057)
 
 **English:** A model input exposes writable signal state and a matching change output for two-way binding. It works well for truly controlled values; a child should not silently mutate unrelated parent state.
 
@@ -1784,7 +1784,7 @@ export class Stepper {
 
 **When is the constructor invoked compared to ngOnInit?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q058)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q058)
 
 **English:** The constructor initializes the instance and injected dependencies; ngOnInit runs once when initial inputs have been set. Avoid accessing input-dependent values in constructor initializers.
 
@@ -1796,7 +1796,7 @@ export class Stepper {
 
 **What information can ngOnChanges expose?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q059)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q059)
 
 **English:** It receives SimpleChanges for changed inputs with previous/current values and firstChange information. It does not automatically observe mutation inside an object when its bound reference stays the same.
 
@@ -1820,7 +1820,7 @@ ngOnChanges(changes: SimpleChanges) {
 
 **When would ngDoCheck be appropriate?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q060)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q060)
 
 **English:** It allows custom checks during change detection when needed by legacy integration. Because it can run often, prefer clear signal or immutable input updates rather than embedding expensive comparison logic in it.
 
@@ -1832,7 +1832,7 @@ ngOnChanges(changes: SimpleChanges) {
 
 **What is a view query?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q061)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q061)
 
 **English:** It finds elements, directives or components declared in the component's own template. Modern signal queries update when matching views change; decorator queries have lifecycle timing that must be respected.
 
@@ -1855,7 +1855,7 @@ search = viewChild<ElementRef<HTMLInputElement>>('search');
 
 **How does a content query differ from a view query?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q062)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q062)
 
 **English:** A content query searches projected content supplied by a consumer, whereas a view query searches within the declaring component's view. Encapsulation prevents arbitrary searching across nested component views.
 
@@ -1878,7 +1878,7 @@ heading = contentChild(HeadingComponent);
 
 **What is ngAfterViewInit used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q063)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q063)
 
 **English:** It is called once after the component's view initializes. Use it to coordinate with initialized view children, but avoid writes that change already-checked template values in that same detection pass.
 
@@ -1890,7 +1890,7 @@ heading = contentChild(HeadingComponent);
 
 **What is ngAfterContentInit used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q064)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q064)
 
 **English:** It runs once after projected content initialization; content queries are available by this stage. Use it for content-dependent integration rather than generic data fetching.
 
@@ -1902,7 +1902,7 @@ heading = contentChild(HeadingComponent);
 
 **What does ngOnDestroy handle?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q065)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q065)
 
 **English:** It runs as Angular destroys the instance. Release non-Angular resources, timers and manual subscriptions; DestroyRef offers scope-bound cleanup registration closer to setup code.
 
@@ -1929,7 +1929,7 @@ destroyRef.onDestroy(() => controller.abort());
 
 **What do afterNextRender and afterEveryRender allow?**
 
-**Level:** Advanced · [Topic chapter](questions/03-components.md#q066)
+**Level:** Advanced · [Expanded answer in chapter](questions/03-components.md#q066)
 
 **English:** They schedule browser-side callbacks after Angular's rendering work. They do not execute during server rendering or prerendering, and rendering completion alone does not prove a particular deferred component has hydrated. Use the read/write phases for layout, and consider afterRenderEffect for reactive DOM integrations.
 
@@ -1941,7 +1941,7 @@ destroyRef.onDestroy(() => controller.abort());
 
 **How should DOM-dependent libraries be integrated with a component?**
 
-**Level:** Advanced · [Topic chapter](questions/03-components.md#q067)
+**Level:** Advanced · [Expanded answer in chapter](questions/03-components.md#q067)
 
 **English:** Initialize on browser render when the target exists, update via explicit inputs, and dispose in DestroyRef. Keep the dependency out of server evaluation paths and ensure repeated mount/unmount does not duplicate listeners.
 
@@ -1953,7 +1953,7 @@ destroyRef.onDestroy(() => controller.abort());
 
 **What is multi-slot content projection?**
 
-**Level:** Beginner · [Topic chapter](questions/03-components.md#q068)
+**Level:** Beginner · [Expanded answer in chapter](questions/03-components.md#q068)
 
 **English:** ng-content selectors assign supplied nodes to specific projection slots, such as header and body. Angular processes projection at compile time; it is not the same as dynamically inserting an arbitrary template.
 
@@ -1976,7 +1976,7 @@ destroyRef.onDestroy(() => controller.abort());
 
 **How can a component offer a custom rendering slot?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q069)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q069)
 
 **English:** Accept or query a TemplateRef and render it through NgTemplateOutlet with a documented context. This lets consumers provide a view while the wrapper owns list layout and behavior.
 
@@ -2001,7 +2001,7 @@ destroyRef.onDestroy(() => controller.abort());
 
 **When would dynamic component creation be useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q070)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q070)
 
 **English:** A dashboard may need a different component for each approved widget type. Use the public dynamic creation API with an injector and explicit input updates; avoid dynamically evaluating arbitrary component code.
 
@@ -2025,7 +2025,7 @@ ref.setInput('message', 'Saved');
 
 **How does style encapsulation affect a component?**
 
-**Level:** Intermediate · [Topic chapter](questions/03-components.md#q071)
+**Level:** Intermediate · [Expanded answer in chapter](questions/03-components.md#q071)
 
 **English:** Emulated encapsulation scopes selectors using generated markers. Shadow DOM uses browser boundaries when selected; none makes styles global. Global styles, inherited properties and specificity still matter.
 
@@ -2037,7 +2037,7 @@ ref.setInput('message', 'Saved');
 
 **A component mutates an input array and the parent unexpectedly changes. How would you fix it?**
 
-**Level:** Scenario · [Topic chapter](questions/03-components.md#q072)
+**Level:** Scenario · [Expanded answer in chapter](questions/03-components.md#q072)
 
 **English:** Expose an immutable input contract and compute a new array on user action, then emit the requested change. Parent state remains the authority; test that original items are not mutated.
 
@@ -2049,7 +2049,7 @@ ref.setInput('message', 'Saved');
 
 **A dialog remains subscribed after being closed. What is the likely issue?**
 
-**Level:** Scenario · [Topic chapter](questions/03-components.md#q073)
+**Level:** Scenario · [Expanded answer in chapter](questions/03-components.md#q073)
 
 **English:** A manual subscription outlives the component. Bind it to DestroyRef through takeUntilDestroyed or use the async pipe where appropriate; also tear down event listeners and timers owned by the dialog.
 
@@ -2061,7 +2061,7 @@ ref.setInput('message', 'Saved');
 
 **A child output never reaches the parent. What would you check?**
 
-**Level:** Scenario · [Topic chapter](questions/03-components.md#q074)
+**Level:** Scenario · [Expanded answer in chapter](questions/03-components.md#q074)
 
 **English:** Verify the exact output name and parent event binding, ensure emit occurs, and inspect whether the child is a different rendered instance. Angular outputs do not bubble through arbitrary DOM ancestors.
 
@@ -2073,7 +2073,7 @@ ref.setInput('message', 'Saved');
 
 **What makes a component API suitable for a shared design library?**
 
-**Level:** Advanced · [Topic chapter](questions/03-components.md#q075)
+**Level:** Advanced · [Expanded answer in chapter](questions/03-components.md#q075)
 
 **English:** Prefer explicit typed inputs, meaningful outputs, controlled state, accessibility contracts, predictable styling and a small stable surface. Include examples and tests for expected consumer behavior, not internal implementation.
 
@@ -2087,7 +2087,7 @@ ref.setInput('message', 'Saved');
 
 **What does interpolation render?**
 
-**Level:** Beginner · [Topic chapter](questions/04-templates.md#q076)
+**Level:** Beginner · [Expanded answer in chapter](questions/04-templates.md#q076)
 
 **English:** Double braces evaluate a template expression and render its string representation in text. Angular escapes normal text interpolation so untrusted strings are not executed as markup.
 
@@ -2109,7 +2109,7 @@ ref.setInput('message', 'Saved');
 
 **What is property binding?**
 
-**Level:** Beginner · [Topic chapter](questions/04-templates.md#q077)
+**Level:** Beginner · [Expanded answer in chapter](questions/04-templates.md#q077)
 
 **English:** Square brackets pass an expression value to a DOM property or directive/component input. Unlike plain HTML attributes, property binding can pass booleans, objects and other typed values.
 
@@ -2132,7 +2132,7 @@ ref.setInput('message', 'Saved');
 
 **How is attribute binding different from property binding?**
 
-**Level:** Beginner · [Topic chapter](questions/04-templates.md#q078)
+**Level:** Beginner · [Expanded answer in chapter](questions/04-templates.md#q078)
 
 **English:** Use attr bindings for attributes without matching DOM properties, such as some ARIA attributes. Setting an attribute to null removes it; setting a property updates the live element property.
 
@@ -2154,7 +2154,7 @@ ref.setInput('message', 'Saved');
 
 **What does event binding do?**
 
-**Level:** Beginner · [Topic chapter](questions/04-templates.md#q079)
+**Level:** Beginner · [Expanded answer in chapter](questions/04-templates.md#q079)
 
 **English:** Parentheses subscribe a handler to a DOM or component event. The expression can receive the event value via the event variable; keep complex logic in the class rather than inside a long template statement.
 
@@ -2176,7 +2176,7 @@ ref.setInput('message', 'Saved');
 
 **What is the meaning of banana-in-a-box syntax?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q080)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q080)
 
 **English:** Two-way binding combines property and matching change-event bindings. It can target ngModel or a model input, but it does not make every arbitrary property automatically two-way.
 
@@ -2198,7 +2198,7 @@ ref.setInput('message', 'Saved');
 
 **Why use a class binding instead of string concatenation for conditional styles?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q081)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q081)
 
 **English:** A class binding clearly expresses a condition and lets Angular manage the chosen classes. Reserve style interpolation for values that genuinely depend on model data and avoid generating unchecked CSS.
 
@@ -2220,7 +2220,7 @@ ref.setInput('message', 'Saved');
 
 **How do style bindings support units?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q082)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q082)
 
 **English:** A binding such as [style.width.px] appends the unit to a numeric value. It is more explicit than repeatedly building strings and makes null removal behavior clearer.
 
@@ -2242,7 +2242,7 @@ ref.setInput('message', 'Saved');
 
 **How does the @if block improve conditional rendering?**
 
-**Level:** Beginner · [Topic chapter](questions/04-templates.md#q083)
+**Level:** Beginner · [Expanded answer in chapter](questions/04-templates.md#q083)
 
 **English:** It conditionally includes a branch of the template and can introduce an alias for a condition result. Unlike hiding with CSS, an absent branch does not maintain the rendered child view.
 
@@ -2274,7 +2274,7 @@ ref.setInput('message', 'Saved');
 
 **What is @else if useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q084)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q084)
 
 **English:** It chooses one branch among ordered conditions. Use it for distinct display states such as loading, error and ready; avoid overlapping flags that can represent impossible UI states.
 
@@ -2302,7 +2302,7 @@ ref.setInput('message', 'Saved');
 
 **How does @for use track to update rendered rows?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q085)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q085)
 
 **English:** A track expression identifies each item so Angular can reuse views across updates. Prefer a stable unique domain identifier for reorderable collections instead of object identity or array index.
 
@@ -2326,7 +2326,7 @@ ref.setInput('message', 'Saved');
 
 **What does @empty show?**
 
-**Level:** Beginner · [Topic chapter](questions/04-templates.md#q086)
+**Level:** Beginner · [Expanded answer in chapter](questions/04-templates.md#q086)
 
 **English:** It supplies markup when an @for iterable has no items. It does not distinguish loading from a legitimate empty list, so render loading/error states separately when needed.
 
@@ -2352,7 +2352,7 @@ ref.setInput('message', 'Saved');
 
 **When is tracking by index acceptable?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q087)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q087)
 
 **English:** It is appropriate for stable lists whose ordering and membership never change unexpectedly. For editable or sortable collections, a stable item ID avoids associating local UI state with a different record.
 
@@ -2364,7 +2364,7 @@ ref.setInput('message', 'Saved');
 
 **What is @switch suited to?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q088)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q088)
 
 **English:** It renders cases for a discriminant value and can include a default branch. It works well with tagged state unions; current Angular also supports exhaustive-check features per release documentation.
 
@@ -2396,7 +2396,7 @@ ref.setInput('message', 'Saved');
 
 **What does @let provide?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q089)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q089)
 
 **English:** It binds the result of a template expression to a local variable, reducing repetition and improving readability. The value is updated through the rendering model rather than being assignable like a normal JavaScript let.
 
@@ -2419,7 +2419,7 @@ ref.setInput('message', 'Saved');
 
 **What is a template reference variable?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q090)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q090)
 
 **English:** A reference variable names an element, exported directive or template instance for use in its view. It is not general component state and its scope depends on where it is declared.
 
@@ -2441,7 +2441,7 @@ ref.setInput('message', 'Saved');
 
 **How do local template variables differ from component properties?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q091)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q091)
 
 **English:** Locals belong to an embedded template/view and may shadow component properties. Component properties are accessible through the component instance; explicit naming prevents confusing similarly named values.
 
@@ -2453,7 +2453,7 @@ ref.setInput('message', 'Saved');
 
 **What are angular template expressions allowed to do?**
 
-**Level:** Advanced · [Topic chapter](questions/04-templates.md#q092)
+**Level:** Advanced · [Expanded answer in chapter](questions/04-templates.md#q092)
 
 **English:** They evaluate values and supported operators rather than arbitrary JavaScript programs; event statements have somewhat different syntax. Consult the current expression-syntax docs instead of expecting assignment or declaration syntax to match JavaScript.
 
@@ -2465,7 +2465,7 @@ ref.setInput('message', 'Saved');
 
 **How does safe navigation differ in a template?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q093)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q093)
 
 **English:** Optional chaining avoids dereferencing an absent receiver. In Angular 22, ordinary template optional chaining follows JavaScript and returns undefined for a nullish receiver. Older Angular templates returned null; the legacy compatibility mechanism may preserve that behavior during migration. Check values that flow into strict inputs or pipes.
 
@@ -2487,7 +2487,7 @@ ref.setInput('message', 'Saved');
 
 **Why avoid repeated heavy calculations in a template expression?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q094)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q094)
 
 **English:** The view may reevaluate expressions across checks, multiplying work by row count. Compute a cached signal, pure transform or derived view model when inputs change rather than sorting in the template.
 
@@ -2499,7 +2499,7 @@ ref.setInput('message', 'Saved');
 
 **What does NgTemplateOutlet enable?**
 
-**Level:** Intermediate · [Topic chapter](questions/04-templates.md#q095)
+**Level:** Intermediate · [Expanded answer in chapter](questions/04-templates.md#q095)
 
 **English:** It renders a TemplateRef with a supplied context at another location. Import the directive and document context keys so reusable rows or slots receive well-defined values.
 
@@ -2527,7 +2527,7 @@ ref.setInput('message', 'Saved');
 
 **Why can two repeated async bindings trigger duplicate requests?**
 
-**Level:** Scenario · [Topic chapter](questions/04-templates.md#q096)
+**Level:** Scenario · [Expanded answer in chapter](questions/04-templates.md#q096)
 
 **English:** Each subscription to a cold observable can start its own work. Bind once into a local template value when possible, or deliberately share the stream and define its lifecycle.
 
@@ -2554,7 +2554,7 @@ ref.setInput('message', 'Saved');
 
 **A form label disappears when a checkbox is unchecked. Would CSS or @if be better?**
 
-**Level:** Scenario · [Topic chapter](questions/04-templates.md#q097)
+**Level:** Scenario · [Expanded answer in chapter](questions/04-templates.md#q097)
 
 **English:** Choose @if when the control and its child state should cease to exist; use CSS visibility/display when preserving the DOM and state is deliberate. Consider screen-reader and focus behavior in both cases.
 
@@ -2566,7 +2566,7 @@ ref.setInput('message', 'Saved');
 
 **A list reorders but text from one input appears on another row. What should you inspect?**
 
-**Level:** Scenario · [Topic chapter](questions/04-templates.md#q098)
+**Level:** Scenario · [Expanded answer in chapter](questions/04-templates.md#q098)
 
 **English:** Check for index or unstable key tracking and mutable records. Give each record a unique persistent ID; use that ID for row identity and keep input state tied to its domain object.
 
@@ -2578,7 +2578,7 @@ ref.setInput('message', 'Saved');
 
 **How do template type checking and pipes affect inferred types?**
 
-**Level:** Advanced · [Topic chapter](questions/04-templates.md#q099)
+**Level:** Advanced · [Expanded answer in chapter](questions/04-templates.md#q099)
 
 **English:** The compiler checks the pipe's transform signature and binds its result to the destination expression or input. A broadly typed pipe obscures type safety; use meaningful parameter and return types.
 
@@ -2590,7 +2590,7 @@ ref.setInput('message', 'Saved');
 
 **A button receives disabled="false" but remains disabled. Why?**
 
-**Level:** Scenario · [Topic chapter](questions/04-templates.md#q100)
+**Level:** Scenario · [Expanded answer in chapter](questions/04-templates.md#q100)
 
 **English:** Boolean HTML attributes are true by presence, even when their text is false. Use property binding [disabled]="isBusy" so the button's boolean property changes correctly.
 
@@ -2615,7 +2615,7 @@ ref.setInput('message', 'Saved');
 
 **What is an Angular directive?**
 
-**Level:** Beginner · [Topic chapter](questions/05-directives-pipes.md#q101)
+**Level:** Beginner · [Expanded answer in chapter](questions/05-directives-pipes.md#q101)
 
 **English:** A directive attaches reusable behavior to matching template nodes. A component is a directive with its own template; other directives can change host behavior without supplying a new view.
 
@@ -2627,7 +2627,7 @@ ref.setInput('message', 'Saved');
 
 **What is an attribute directive?**
 
-**Level:** Beginner · [Topic chapter](questions/05-directives-pipes.md#q102)
+**Level:** Beginner · [Expanded answer in chapter](questions/05-directives-pipes.md#q102)
 
 **English:** It attaches behavior to an existing element or component, for example changing styling or keyboard interaction. It uses a selector and is imported into the consuming template scope.
 
@@ -2639,7 +2639,7 @@ ref.setInput('message', 'Saved');
 
 **How does a structural directive differ from an attribute directive?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q103)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q103)
 
 **English:** A structural directive manages embedded views through template/container mechanisms rather than simply modifying an existing host. Modern built-in control-flow blocks are compiler syntax, not custom structural directives.
 
@@ -2651,7 +2651,7 @@ ref.setInput('message', 'Saved');
 
 **How is the asterisk structural directive shorthand represented?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q104)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q104)
 
 **English:** Angular desugars the shorthand into an ng-template with the relevant directive and bindings. Multiple shorthand structural directives cannot share the same host because one shorthand introduces one template.
 
@@ -2674,7 +2674,7 @@ ref.setInput('message', 'Saved');
 
 **What does TemplateRef represent?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q105)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q105)
 
 **English:** It is the definition of an embedded template that can create views with a context. It is not a direct copy of a live DOM subtree.
 
@@ -2686,7 +2686,7 @@ ref.setInput('message', 'Saved');
 
 **What is ViewContainerRef used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q106)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q106)
 
 **English:** It manages ordered attached views at a container location, allowing creation, insertion, detachment or clearing. It can also create dynamic components within a managed view lifecycle.
 
@@ -2698,7 +2698,7 @@ ref.setInput('message', 'Saved');
 
 **What does ng-container render?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q107)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q107)
 
 **English:** It groups template constructs without adding an ordinary DOM wrapper. It is useful around template-only control flow, outlets or directives where an extra layout element would be undesirable.
 
@@ -2723,7 +2723,7 @@ ref.setInput('message', 'Saved');
 
 **How do host bindings help a custom directive?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q108)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q108)
 
 **English:** They connect directive state to host classes, attributes and properties without imperative DOM updates. This integrates with Angular rendering and improves the declarative behavior contract.
 
@@ -2753,7 +2753,7 @@ export class Busy {
 
 **What is a host event listener?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q109)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q109)
 
 **English:** A host listener reacts to a relevant event on the directive/component host and may support documented global event targets. Keep handlers short and ensure cleanup for any independent browser listener.
 
@@ -2780,7 +2780,7 @@ export class EscapeDirective {
 
 **What are host directives?**
 
-**Level:** Advanced · [Topic chapter](questions/05-directives-pipes.md#q110)
+**Level:** Advanced · [Expanded answer in chapter](questions/05-directives-pipes.md#q110)
 
 **English:** Directive composition attaches reusable directive behavior to a component or another directive. Explicitly expose only the composed inputs and outputs you want as part of the host API.
 
@@ -2792,7 +2792,7 @@ export class EscapeDirective {
 
 **Why avoid directly reading nativeElement for ordinary styling?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q111)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q111)
 
 **English:** It couples a component to browser implementation and can bypass rendering abstractions. Prefer bindings or public rendering integration; direct DOM access may be justified for APIs such as focus but must account for SSR.
 
@@ -2804,7 +2804,7 @@ export class EscapeDirective {
 
 **What does Renderer2 offer?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q112)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q112)
 
 **English:** It exposes rendering operations such as setting properties and listeners. It is not automatic sanitization and does not make all DOM manipulation safe for SSR or hydration; use declarative templates when possible.
 
@@ -2830,7 +2830,7 @@ this.destroyRef.onDestroy(stop);
 
 **What is a pipe?**
 
-**Level:** Beginner · [Topic chapter](questions/05-directives-pipes.md#q113)
+**Level:** Beginner · [Expanded answer in chapter](questions/05-directives-pipes.md#q113)
 
 **English:** It converts a value for display in the template, for example numbers and dates. It should not secretly change application state or hide expensive side effects.
 
@@ -2842,7 +2842,7 @@ this.destroyRef.onDestroy(stop);
 
 **How does a pure pipe decide when to rerun?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q114)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q114)
 
 **English:** Angular calls a pure pipe when relevant primitive inputs change or object reference inputs change. Mutating an array in place may leave its output unchanged until a new reference is supplied.
 
@@ -2876,7 +2876,7 @@ export class Initials implements PipeTransform {
 
 **What is an impure pipe and its performance tradeoff?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q115)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q115)
 
 **English:** It is eligible for checks even when input references remain unchanged. This can be useful for selected dynamic work, but it may run frequently and should avoid heavy computation or side effects.
 
@@ -2888,7 +2888,7 @@ export class Initials implements PipeTransform {
 
 **What does DatePipe support beyond basic date formatting?**
 
-**Level:** Beginner · [Topic chapter](questions/05-directives-pipes.md#q116)
+**Level:** Beginner · [Expanded answer in chapter](questions/05-directives-pipes.md#q116)
 
 **English:** It accepts a format, timezone and locale options. It changes display representation, not underlying domain state; use explicit timezone policies for cross-region dates.
 
@@ -2910,7 +2910,7 @@ export class Initials implements PipeTransform {
 
 **How can CurrencyPipe represent Indian rupees?**
 
-**Level:** Beginner · [Topic chapter](questions/05-directives-pipes.md#q117)
+**Level:** Beginner · [Expanded answer in chapter](questions/05-directives-pipes.md#q117)
 
 **English:** Pass the currency code INR and configure the appropriate locale for display conventions. Currency formatting is presentation; use integer minor units or a decimal strategy for financial calculation.
 
@@ -2932,7 +2932,7 @@ export class Initials implements PipeTransform {
 
 **What does the async pipe manage?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q118)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q118)
 
 **English:** It subscribes to an asynchronous value source, updates the view on emitted/resolved values, and releases an observable subscription as appropriate when replaced or destroyed. It does not automatically share independent subscriptions.
 
@@ -2956,7 +2956,7 @@ export class Initials implements PipeTransform {
 
 **How can chained pipes improve readability?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q119)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q119)
 
 **English:** Apply small composable transformations when their intermediate types make sense. Avoid complicated chains that hide business logic or duplicate expensive work; derive a view model instead.
 
@@ -2978,7 +2978,7 @@ export class Initials implements PipeTransform {
 
 **Why should sort/filter pipes not mutate caller-owned inputs?**
 
-**Level:** Intermediate · [Topic chapter](questions/05-directives-pipes.md#q120)
+**Level:** Intermediate · [Expanded answer in chapter](questions/05-directives-pipes.md#q120)
 
 **English:** Mutations make rendering behavior depend on evaluation order and can corrupt shared state. Return a new result or use an immutable algorithm, especially under OnPush and signal-based updates.
 
@@ -3000,7 +3000,7 @@ const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 
 **What is the risk of using a pipe to fetch remote data?**
 
-**Level:** Advanced · [Topic chapter](questions/05-directives-pipes.md#q121)
+**Level:** Advanced · [Expanded answer in chapter](questions/05-directives-pipes.md#q121)
 
 **English:** Pure pipe execution is intended as a transformation and impure pipes may run often; fetching creates uncontrolled side effects and subscriptions. Own requests explicitly in a service/stream and render results.
 
@@ -3012,7 +3012,7 @@ const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 
 **A custom directive appears inert. What should you check?**
 
-**Level:** Scenario · [Topic chapter](questions/05-directives-pipes.md#q122)
+**Level:** Scenario · [Expanded answer in chapter](questions/05-directives-pipes.md#q122)
 
 **English:** Confirm selector matching, template imports and whether input values actually change. Inspect host attributes/classes and test the directive in an isolated host instead of assuming its constructor is never invoked.
 
@@ -3024,7 +3024,7 @@ const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 
 **A custom date pipe formats a timestamp differently after deployment. What should you inspect?**
 
-**Level:** Scenario · [Topic chapter](questions/05-directives-pipes.md#q123)
+**Level:** Scenario · [Expanded answer in chapter](questions/05-directives-pipes.md#q123)
 
 **English:** Verify input timezone interpretation, locale registration and formatting settings on client/server. An ISO timestamp with explicit offset avoids ambiguous local-time parsing.
 
@@ -3036,7 +3036,7 @@ const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 
 **A drag-and-drop directive leaks listeners. How should it own cleanup?**
 
-**Level:** Scenario · [Topic chapter](questions/05-directives-pipes.md#q124)
+**Level:** Scenario · [Expanded answer in chapter](questions/05-directives-pipes.md#q124)
 
 **English:** Use a supported directive/CDK API and register termination for pointer interactions. Release global listeners on drag end and destruction and test cancel plus navigation paths.
 
@@ -3048,7 +3048,7 @@ const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 
 **When does a custom directive outperform a shared component for reuse?**
 
-**Level:** Advanced · [Topic chapter](questions/05-directives-pipes.md#q125)
+**Level:** Advanced · [Expanded answer in chapter](questions/05-directives-pipes.md#q125)
 
 **English:** Use a directive when enhancing behavior of an existing semantic element without imposing layout. Use a component when you need a stable rendered structure and explicit content slots; keep accessibility invariants either way.
 
@@ -3062,7 +3062,7 @@ const sorted = [...courses].sort((a, b) => a.title.localeCompare(b.title));
 
 **What is an Angular signal?**
 
-**Level:** Beginner · [Topic chapter](questions/06-signals.md#q126)
+**Level:** Beginner · [Expanded answer in chapter](questions/06-signals.md#q126)
 
 **English:** It is a reactive container with a read function that can track consumers. When its value is changed through supported APIs affected consumers can be notified, allowing Angular to schedule targeted rendering work.
 
@@ -3085,7 +3085,7 @@ writable signal → computed total → template consumer
 
 **How do you create and read a writable signal?**
 
-**Level:** Beginner · [Topic chapter](questions/06-signals.md#q127)
+**Level:** Beginner · [Expanded answer in chapter](questions/06-signals.md#q127)
 
 **English:** Use signal(initialValue), read via count(), replace with count.set(newValue), or derive a replacement with count.update(old => old + 1). Calling the signal is a read, not an assignment.
 
@@ -3112,7 +3112,7 @@ console.log(doubled());
 
 **What is a computed signal?**
 
-**Level:** Beginner · [Topic chapter](questions/06-signals.md#q128)
+**Level:** Beginner · [Expanded answer in chapter](questions/06-signals.md#q128)
 
 **English:** It derives a value from tracked dependencies; Angular evaluates and caches it lazily and invalidates it when dependencies change. It is read-only, so do not set it directly.
 
@@ -3137,7 +3137,7 @@ quantity.set(3); // total() === 297
 
 **What is dynamic dependency tracking?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q129)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q129)
 
 **English:** A computed or effect tracks only signals read during the most recent execution. If a condition prevents reading a signal, changes to that signal need not invalidate the derived result until the branch is active.
 
@@ -3162,7 +3162,7 @@ label(); // name is not tracked yet
 
 **Why is a computed preferable to effect for derived state?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q130)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q130)
 
 **English:** A computed declaratively represents the relationship and is cached until tracked dependencies change. Copying values via effect creates another source of truth and can introduce timing bugs or cycles.
 
@@ -3174,7 +3174,7 @@ label(); // name is not tracked yet
 
 **What is the normal default equality comparison for signal values?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q131)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q131)
 
 **English:** Signals use referential equality through Object.is by default. Producing a new object or list when contents change is the common safe update pattern.
 
@@ -3198,7 +3198,7 @@ state.set(original);
 
 **When might a custom signal equality function be useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q132)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q132)
 
 **English:** A value-equivalence comparison can suppress updates when separately created values are meaningfully equal. It adds comparison cost, can hide changes if incorrect, and should be used only when measurable benefit justifies it.
 
@@ -3210,7 +3210,7 @@ state.set(original);
 
 **What is the purpose of a read-only signal?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q133)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q133)
 
 **English:** It exposes reactive reads without exposing set/update methods to consumers, helping enforce ownership. This does not deep-freeze the contained object; use immutable value contracts when mutations matter.
 
@@ -3234,7 +3234,7 @@ writable.set(2); // publicCount() === 2
 
 **What does an effect track?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q134)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q134)
 
 **English:** It tracks signal reads performed in its synchronous reactive execution and reruns when relevant values change. Effects are suitable for imperative integration such as analytics or browser APIs, not replacing ordinary derived values.
 
@@ -3246,7 +3246,7 @@ writable.set(2); // publicCount() === 2
 
 **How do component effects differ from root effects?**
 
-**Level:** Advanced · [Topic chapter](questions/06-signals.md#q135)
+**Level:** Advanced · [Expanded answer in chapter](questions/06-signals.md#q135)
 
 **English:** In Angular 22 both run within change detection: root effects execute before component checks begin; view effects run before the owning view is checked. Older Angular documentation described root effects as independent microtasks. An effect is not a guarantee that the DOM has already been updated; use render callbacks when necessary.
 
@@ -3258,7 +3258,7 @@ writable.set(2); // publicCount() === 2
 
 **What is effect cleanup used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q136)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q136)
 
 **English:** Register the cleanup callback to cancel work before a rerun or destruction. An effect handling a timer or listener should remove the prior resource rather than accumulating a new one each run.
 
@@ -3284,7 +3284,7 @@ effect((onCleanup) => {
 
 **What does untracked() do?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q137)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q137)
 
 **English:** It runs a read without making the active reactive computation depend on that read. Use it for incidental information such as diagnostic context, not to conceal true dependencies of a derived value.
 
@@ -3308,7 +3308,7 @@ effect(() => {
 
 **How can a signal dependency cycle arise?**
 
-**Level:** Advanced · [Topic chapter](questions/06-signals.md#q138)
+**Level:** Advanced · [Expanded answer in chapter](questions/06-signals.md#q138)
 
 **English:** A computation or effects may read and write related signals in a way that repeatedly invalidates each other. Remove unnecessary duplicated derived state and design clear directional ownership to eliminate feedback cycles.
 
@@ -3320,7 +3320,7 @@ effect(() => {
 
 **What does linkedSignal provide?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q139)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q139)
 
 **English:** It combines a writable state value with a reactive source-dependent reset or derivation. For example a selected ID can remain user-editable while adjusting when the available items change.
 
@@ -3347,7 +3347,7 @@ console.log(selected());
 
 **When should linkedSignal rather than computed be selected?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q140)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q140)
 
 **English:** Choose linkedSignal when the derived default must remain editable locally, possibly resetting in response to dependencies. Choose computed for a value that is fully determined by current state with no independent override.
 
@@ -3359,7 +3359,7 @@ console.log(selected());
 
 **How is a signal read inside an OnPush component template handled?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q141)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q141)
 
 **English:** Angular tracks that dependency and can mark the view for update when it changes. This is distinct from mutating an ordinary class field without a notification.
 
@@ -3371,7 +3371,7 @@ console.log(selected());
 
 **Is an object kept in a signal deeply reactive?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q142)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q142)
 
 **English:** Not automatically. Reading its nested properties does not install a separate proxy for every field; mutating the object in place without notifying the signal can leave observers stale.
 
@@ -3394,7 +3394,7 @@ value.update((v) => ({ ...v, done: true }));
 
 **How should a signal resource encapsulate asynchronous data?**
 
-**Level:** Advanced · [Topic chapter](questions/06-signals.md#q143)
+**Level:** Advanced · [Expanded answer in chapter](questions/06-signals.md#q143)
 
 **English:** Use the current documented resource API to express reactive request inputs, loading/error/value and cancellation. It is stable starting in Angular 22. Respect cancellation semantics; do not claim it substitutes for every RxJS workflow.
 
@@ -3406,7 +3406,7 @@ value.update((v) => ({ ...v, done: true }));
 
 **What is the benefit of cancellation for a resource loader?**
 
-**Level:** Advanced · [Topic chapter](questions/06-signals.md#q144)
+**Level:** Advanced · [Expanded answer in chapter](questions/06-signals.md#q144)
 
 **English:** When request parameters change, prior work may become irrelevant. Honor the supplied abort signal where supported so stale requests do not consume resources or overwrite the current logical state.
 
@@ -3418,7 +3418,7 @@ value.update((v) => ({ ...v, done: true }));
 
 **How does toSignal connect RxJS to Angular signals?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q145)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q145)
 
 **English:** It subscribes to an observable and exposes the latest value via a signal, optionally supplying an initial value or requiring synchronous emission. It typically needs an injection context for teardown; avoid repeatedly converting the same stream.
 
@@ -3441,7 +3441,7 @@ count = toSignal(this.count$, { initialValue: 0 });
 
 **How does toObservable publish signal changes?**
 
-**Level:** Intermediate · [Topic chapter](questions/06-signals.md#q146)
+**Level:** Intermediate · [Expanded answer in chapter](questions/06-signals.md#q146)
 
 **English:** It exposes the signal through an observable using an effect. Subsequent emitted values follow stabilization timing, so it may not emit every transient write made synchronously in the same turn.
 
@@ -3464,7 +3464,7 @@ const updates$ = toObservable(count);
 
 **A quantity computed from a cart does not update after push(). Why?**
 
-**Level:** Scenario · [Topic chapter](questions/06-signals.md#q147)
+**Level:** Scenario · [Expanded answer in chapter](questions/06-signals.md#q147)
 
 **English:** The cart signal still holds the original array reference and push did not use its update API. Replace it with a new array through update, for example items.update(xs => [...xs, item]).
 
@@ -3491,7 +3491,7 @@ console.log(size()); // 2
 
 **An effect subscribes to HTTP on every signal change and prior responses arrive late. What is a safer design?**
 
-**Level:** Scenario · [Topic chapter](questions/06-signals.md#q148)
+**Level:** Scenario · [Expanded answer in chapter](questions/06-signals.md#q148)
 
 **English:** Cancel old work using cleanup or model the query with an observable and switchMap/resource. Keep loading/error tied to the current request generation; test out-of-order completions.
 
@@ -3503,7 +3503,7 @@ console.log(size()); // 2
 
 **How can one test a computed without mounting a view?**
 
-**Level:** Advanced · [Topic chapter](questions/06-signals.md#q149)
+**Level:** Advanced · [Expanded answer in chapter](questions/06-signals.md#q149)
 
 **English:** Create source signals and the computed within a plain test, read the initial value, change one dependency and assert the result. Effect scheduling and component rendering need different test boundaries.
 
@@ -3528,7 +3528,7 @@ console.assert(doubled() === 10);
 
 **An engineer wants one global signal for all screens. What would you advise?**
 
-**Level:** Scenario · [Topic chapter](questions/06-signals.md#q150)
+**Level:** Scenario · [Expanded answer in chapter](questions/06-signals.md#q150)
 
 **English:** Start with feature-scoped state and expose small read/write contracts; share only true cross-feature state. One giant state signal risks broad invalidation, tight coupling and difficult ownership.
 
@@ -3542,7 +3542,7 @@ console.assert(doubled() === 10);
 
 **What is change detection in Angular?**
 
-**Level:** Beginner · [Topic chapter](questions/07-change-detection.md#q151)
+**Level:** Beginner · [Expanded answer in chapter](questions/07-change-detection.md#q151)
 
 **English:** It synchronizes view expressions and DOM with component/application state. Angular evaluates bindings as needed and updates outputs when values differ; the rendering process is not a wholesale recreation of every DOM element.
 
@@ -3565,7 +3565,7 @@ State notification → Angular view check → changed binding → DOM update
 
 **How do Default and OnPush strategies differ?**
 
-**Level:** Beginner · [Topic chapter](questions/07-change-detection.md#q152)
+**Level:** Beginner · [Expanded answer in chapter](questions/07-change-detection.md#q152)
 
 **English:** Eager checking (formerly Default) follows eligible traversals broadly, whereas OnPush can skip a subtree until a relevant notification makes it eligible. OnPush is the default starting in Angular 22; Default is a deprecated alias for Eager. Both use the template rendering mechanisms.
 
@@ -3577,7 +3577,7 @@ State notification → Angular view check → changed binding → DOM update
 
 **What events can cause OnPush views to be checked?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q153)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q153)
 
 **English:** Changed bound input references/values, events handled in appropriate views, signals read by templates, async-pipe emissions and explicit marking are common triggers. It is not limited to input changes.
 
@@ -3589,7 +3589,7 @@ State notification → Angular view check → changed binding → DOM update
 
 **How can an event inside an OnPush child affect ancestors?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q154)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q154)
 
 **English:** Angular must consider the event's view and ancestor path during checking, including OnPush ancestors when relevant. Unrelated OnPush subtrees can still be skipped.
 
@@ -3613,7 +3613,7 @@ App
 
 **What is ChangeDetectorRef.markForCheck used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q155)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q155)
 
 **English:** It marks a view as needing a future scheduled check. It does not immediately execute a local synchronous check; use it when integrating a source that Angular would otherwise not recognize.
 
@@ -3637,7 +3637,7 @@ this.cdr.markForCheck();
 
 **What is ChangeDetectorRef.detectChanges used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q156)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q156)
 
 **English:** It checks a specific view and its descendants synchronously. Avoid calling it throughout ordinary components; prefer normal notifications and reserve manual checks for tightly controlled integrations.
 
@@ -3660,7 +3660,7 @@ this.cdr.detectChanges();
 
 **Why detach a change detector?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q157)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q157)
 
 **English:** Detachment excludes a view from ordinary checks so specialized high-volume rendering can be driven manually. Reattach or explicitly check it when desired, and test lifecycle and accessibility freshness.
 
@@ -3685,7 +3685,7 @@ this.cdr.reattach();
 
 **What does zoneless change detection mean?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q158)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q158)
 
 **English:** Zoneless Angular schedules rendering from recognized notifications, including tracked template signals, input updates, bound listeners and markForCheck, instead of relying on ZoneJS to patch asynchronous APIs. It became stable in v20.2 and is the default since v21; v20 apps must enable it explicitly.
 
@@ -3707,7 +3707,7 @@ Signal update / template event / markForCheck → scheduler → view check
 
 **How should legacy zone-dependent code migrate?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q159)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q159)
 
 **English:** Identify side effects that merely assume an async callback causes a check, then use signals, AsyncPipe or explicit notification. Run interaction and SSR tests before removing zone-related dependencies.
 
@@ -3719,7 +3719,7 @@ Signal update / template event / markForCheck → scheduler → view check
 
 **What is NgZone.runOutsideAngular commonly used for in a zone-based app?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q160)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q160)
 
 **English:** It prevents a high-frequency third-party activity from triggering Angular work for every raw event. Reenter or explicitly notify Angular for meaningful state changes; this optimization has a different role in zoneless apps.
 
@@ -3731,7 +3731,7 @@ Signal update / template event / markForCheck → scheduler → view check
 
 **Why can changing an ordinary field in a native callback be invisible?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q161)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q161)
 
 **English:** In zoneless apps an arbitrary async callback may not notify Angular. Updating a template-read signal or marking the view can schedule work. Programmatic reactive-form changes (such as setValue or FormArray.push) also do not themselves schedule rendering; bridge relevant form events into signals or mark the view when needed.
 
@@ -3756,7 +3756,7 @@ this.status.set('ready');
 
 **How can Angular coalesce redundant rendering work?**
 
-**Level:** Advanced · [Topic chapter](questions/07-change-detection.md#q162)
+**Level:** Advanced · [Expanded answer in chapter](questions/07-change-detection.md#q162)
 
 **English:** Its scheduling model may combine multiple notifications into fewer application synchronization passes. Do not rely on one pass per assignment; use rendering/stabilization APIs when ordering matters.
 
@@ -3768,7 +3768,7 @@ this.status.set('ready');
 
 **Why does Angular sometimes throw ExpressionChangedAfterItHasBeenCheckedError in development?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q163)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q163)
 
 **English:** During development consistency checks, a value read earlier changes before the cycle finishes. This commonly signals lifecycle timing or unstable derived state; initialize earlier or redesign state flow rather than merely hide the error.
 
@@ -3780,7 +3780,7 @@ this.status.set('ready');
 
 **A chart refreshes visibly only when an unrelated button is clicked. How do you investigate?**
 
-**Level:** Scenario · [Topic chapter](questions/07-change-detection.md#q164)
+**Level:** Scenario · [Expanded answer in chapter](questions/07-change-detection.md#q164)
 
 **English:** Find where chart data changes and how Angular is notified. External callbacks should update a tracked signal or notify the view; verify behavior without relying on the unrelated event.
 
@@ -3792,7 +3792,7 @@ this.status.set('ready');
 
 **Why should component input updates usually replace rather than mutate objects?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q165)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q165)
 
 **English:** Reference-aware checks and reactive consumers can recognize replacements. Mutation can hide state transitions or change data owned by another feature, making rendering and tests unpredictable.
 
@@ -3814,7 +3814,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **A huge table stutters when a search term changes. What do you measure?**
 
-**Level:** Scenario · [Topic chapter](questions/07-change-detection.md#q166)
+**Level:** Scenario · [Expanded answer in chapter](questions/07-change-detection.md#q166)
 
 **English:** Profile script/render time, binding work and number of DOM rows. Track stable keys, derive filtered results only when inputs change, and consider virtualization or server paging before detaching detectors.
 
@@ -3826,7 +3826,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **What role does Angular DevTools have for rendering issues?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q167)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q167)
 
 **English:** It helps inspect component trees and profile change-detection activity. Use it with browser performance traces to distinguish Angular binding work, JavaScript loops, layout and network bottlenecks.
 
@@ -3838,7 +3838,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **How does change detection differ from browser painting?**
 
-**Level:** Advanced · [Topic chapter](questions/07-change-detection.md#q168)
+**Level:** Advanced · [Expanded answer in chapter](questions/07-change-detection.md#q168)
 
 **English:** Angular updates application-related DOM, after which the browser may perform style calculation, layout and paint. A fast Angular pass can still lead to expensive layout; measure both.
 
@@ -3850,7 +3850,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **How do DOM reads and writes affect performance?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q169)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q169)
 
 **English:** Alternating geometry reads with style writes may force repeated synchronous layout. Batch reads and writes or use Angular's documented render callback phases where appropriate.
 
@@ -3862,7 +3862,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **What is the purpose of event delegation in browser rendering?**
 
-**Level:** Intermediate · [Topic chapter](questions/07-change-detection.md#q170)
+**Level:** Intermediate · [Expanded answer in chapter](questions/07-change-detection.md#q170)
 
 **English:** A parent listener can sometimes process events from many child targets, reducing listener setup. Angular template handlers remain appropriate for ordinary lists; only optimize listener count after measurement and preserve keyboard semantics.
 
@@ -3874,7 +3874,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **Why is manual ApplicationRef.tick risky as routine application logic?**
 
-**Level:** Advanced · [Topic chapter](questions/07-change-detection.md#q171)
+**Level:** Advanced · [Expanded answer in chapter](questions/07-change-detection.md#q171)
 
 **English:** It synchronizes application views globally, expanding the performance impact of local state changes and obscuring normal lifecycle contracts. Prefer a targeted scheduling mechanism and use global ticks only for justified integrations.
 
@@ -3886,7 +3886,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **A third-party widget imports ZoneJS assumptions but the app is zoneless. What is your test plan?**
 
-**Level:** Scenario · [Topic chapter](questions/07-change-detection.md#q172)
+**Level:** Scenario · [Expanded answer in chapter](questions/07-change-detection.md#q172)
 
 **English:** Run widget mounting, interactions and asynchronous callback cases in zoneless mode. Bridge state updates through signals/public notifications and ensure teardown. If unsupported, isolate or replace the widget rather than blindly patching global behavior.
 
@@ -3898,7 +3898,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **Why should tests not always call fixture.detectChanges after every assignment?**
 
-**Level:** Advanced · [Topic chapter](questions/07-change-detection.md#q173)
+**Level:** Advanced · [Expanded answer in chapter](questions/07-change-detection.md#q173)
 
 **English:** That can conceal missing real-life notification paths. Tests simulating production interactions should await normal stabilization when relevant; explicit checks are useful for controlled unit scenarios, not proof of real scheduling.
 
@@ -3910,7 +3910,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **A component with OnPush has an observable updated in a service but stale DOM. How would you fix it?**
 
-**Level:** Scenario · [Topic chapter](questions/07-change-detection.md#q174)
+**Level:** Scenario · [Expanded answer in chapter](questions/07-change-detection.md#q174)
 
 **English:** Bind its stream through AsyncPipe or convert to a lifecycle-managed signal, or explicitly mark when receiving manual subscriptions. Avoid passing a mutated object with the same input reference as the only notification.
 
@@ -3934,7 +3934,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **What criteria justify optimizing an individual view's change detection?**
 
-**Level:** Advanced · [Topic chapter](questions/07-change-detection.md#q175)
+**Level:** Advanced · [Expanded answer in chapter](questions/07-change-detection.md#q175)
 
 **English:** Demonstrate repeated work or frame drops in a representative trace, identify measurable cause and compare before/after under equivalent load. Document state-consistency tradeoffs and regressions instead of treating OnPush as a guarantee of speed.
 
@@ -3948,7 +3948,7 @@ this.user = { ...this.user, name: 'Asha' };
 
 **What is dependency injection?**
 
-**Level:** Beginner · [Topic chapter](questions/08-dependency-injection.md#q176)
+**Level:** Beginner · [Expanded answer in chapter](questions/08-dependency-injection.md#q176)
 
 **English:** An injector creates or locates services using declared tokens and provider rules. Classes consume dependencies rather than constructing every collaborator directly, enabling substitution and explicit lifetime management.
 
@@ -3970,7 +3970,7 @@ Component → inject(CourseService) → nearest matching provider → service in
 
 **What does providedIn root mean on an injectable service?**
 
-**Level:** Beginner · [Topic chapter](questions/08-dependency-injection.md#q177)
+**Level:** Beginner · [Expanded answer in chapter](questions/08-dependency-injection.md#q177)
 
 **English:** It makes a provider available in the application root environment injector, normally yielding a shared instance per relevant app root. Tree shaking can remove unused injectable definitions.
 
@@ -3993,7 +3993,7 @@ export class CourseService {}
 
 **What does inject() return?**
 
-**Level:** Beginner · [Topic chapter](questions/08-dependency-injection.md#q178)
+**Level:** Beginner · [Expanded answer in chapter](questions/08-dependency-injection.md#q178)
 
 **English:** It resolves a token from the active injection context under optional modifier settings. It is a public alternative to constructor injection; calling it in an arbitrary later callback without an injection context fails.
 
@@ -4005,7 +4005,7 @@ export class CourseService {}
 
 **Which places provide a valid injection context?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q179)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q179)
 
 **English:** Constructors and class field initializers of Angular-created types, provider factories, and callbacks explicitly run in an injection context are typical examples. A method invoked asynchronously later does not inherit the old context automatically.
 
@@ -4017,7 +4017,7 @@ export class CourseService {}
 
 **What is InjectionToken used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q180)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q180)
 
 **English:** It identifies a runtime dependency whose shape may be an erased TypeScript interface, primitive or function. Its generic type helps consumers, while identity is determined by the token object.
 
@@ -4040,7 +4040,7 @@ const providers = [{ provide: API_URL, useValue: '/api' }];
 
 **What is useValue in a provider?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q181)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q181)
 
 **English:** It supplies an existing value for a token, often immutable configuration or a test double. It does not call a constructor/factory; treat shared object mutation as a deliberate policy.
 
@@ -4066,7 +4066,7 @@ const providers = [
 
 **What is useClass in a provider?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q182)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q182)
 
 **English:** It resolves a token using the specified class implementation. The target class can have dependencies resolved by DI; substitution helps swap implementations without modifying consumers.
 
@@ -4088,7 +4088,7 @@ const providers = [{ provide: Logger, useClass: ConsoleLogger }];
 
 **What is useExisting in a provider?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q183)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q183)
 
 **English:** It aliases one token to an already provided token, preserving that provider's identity. Unlike using the same class twice with useClass, aliasing avoids accidentally constructing separate instances.
 
@@ -4119,7 +4119,7 @@ console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 
 **What is useFactory in a provider?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q184)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q184)
 
 **English:** It computes a value through a factory, optionally using DI inside the factory context. It can select configuration-specific implementations; factories should have explicit, predictable resource ownership.
 
@@ -4141,7 +4141,7 @@ const providers = [{ provide: API_URL, useFactory: () => inject(Config).apiUrl }
 
 **What does multi: true configure?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q185)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q185)
 
 **English:** It aggregates multiple contributions for a token into an array, enabling plugin-like extension lists. Every provider for that token must follow compatible multi-provider semantics.
 
@@ -4166,7 +4166,7 @@ const providers = [
 
 **What is an environment injector?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q186)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q186)
 
 **English:** It supplies providers scoped to an app or other environment such as routes, outside the element tree. Modern standalone application configuration defines root environment providers.
 
@@ -4190,7 +4190,7 @@ Root EnvironmentInjector
 
 **What is an element injector?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q187)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q187)
 
 **English:** It resolves providers associated with components/directives in the view hierarchy. A component-level provider can create per-instance state that descendants resolve through that injector hierarchy.
 
@@ -4202,7 +4202,7 @@ Root EnvironmentInjector
 
 **When would a route provider be preferable to a root provider?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q188)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q188)
 
 **English:** When a feature needs isolated configuration or state shared among its route subtree, route scope avoids a global service. Confirm lifecycle with routing behavior rather than assuming navigation always destroys every provider.
 
@@ -4214,7 +4214,7 @@ Root EnvironmentInjector
 
 **How do providers and viewProviders differ?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q189)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q189)
 
 **English:** Both configure component-related DI, but viewProviders are intended for view children and are not available to projected content through the same visibility rule. Choose deliberately based on the component contract.
 
@@ -4226,7 +4226,7 @@ Root EnvironmentInjector
 
 **How does optional injection behave?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q190)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q190)
 
 **English:** With the optional setting, missing tokens resolve to null instead of throwing a missing-provider error. The consumer must handle the absent dependency explicitly.
 
@@ -4249,7 +4249,7 @@ logger?.log('Ready');
 
 **What does self injection restrict?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q191)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q191)
 
 **English:** It restricts lookup to the current injector. Use it when a dependency must be explicitly supplied at that boundary rather than accidentally inherited from a parent.
 
@@ -4271,7 +4271,7 @@ const local = inject(Settings, { self: true, optional: true });
 
 **What does skipSelf do?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q192)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q192)
 
 **English:** It starts resolution at the parent rather than the current injector. It is useful for hierarchical extension patterns and avoiding an immediate local override.
 
@@ -4293,7 +4293,7 @@ const parent = inject(Settings, { skipSelf: true });
 
 **What does host injection constrain?**
 
-**Level:** Advanced · [Topic chapter](questions/08-dependency-injection.md#q193)
+**Level:** Advanced · [Expanded answer in chapter](questions/08-dependency-injection.md#q193)
 
 **English:** It places a host-boundary restriction on the search within the relevant element injector context. Its details depend on view boundaries; avoid treating it as a general app-wide provider lookup modifier.
 
@@ -4305,7 +4305,7 @@ const parent = inject(Settings, { skipSelf: true });
 
 **What is runInInjectionContext useful for?**
 
-**Level:** Advanced · [Topic chapter](questions/08-dependency-injection.md#q194)
+**Level:** Advanced · [Expanded answer in chapter](questions/08-dependency-injection.md#q194)
 
 **English:** It establishes a specified injector context while a synchronous function executes. The context does not persist across arbitrary await continuations; resolve dependencies before the asynchronous boundary.
 
@@ -4330,7 +4330,7 @@ runInInjectionContext(injector, () => {
 
 **What is DestroyRef in dependency injection?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q195)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q195)
 
 **English:** It allows registering teardown callbacks attached to the scope where it is injected. Use it when an API must clean up listeners or subscriptions without requiring inheritance or a lifecycle method.
 
@@ -4353,7 +4353,7 @@ ref.onDestroy(() => connection.close());
 
 **How do environment initializers differ from lazy service construction?**
 
-**Level:** Intermediate · [Topic chapter](questions/08-dependency-injection.md#q196)
+**Level:** Intermediate · [Expanded answer in chapter](questions/08-dependency-injection.md#q196)
 
 **English:** Initializers run at defined initialization stages, whereas normal services may only be created when first requested. Choose the documented application initialization APIs when startup must await necessary configuration.
 
@@ -4365,7 +4365,7 @@ ref.onDestroy(() => connection.close());
 
 **Why might two components receive different instances of a service?**
 
-**Level:** Scenario · [Topic chapter](questions/08-dependency-injection.md#q197)
+**Level:** Scenario · [Expanded answer in chapter](questions/08-dependency-injection.md#q197)
 
 **English:** One or both may declare local providers that shadow the root provider. Inspect where the token is registered, route injector scope, and whether distinct class providers accidentally instantiate separate objects.
 
@@ -4377,7 +4377,7 @@ ref.onDestroy(() => connection.close());
 
 **A provider tries to inject a service inside setTimeout. Why does it fail?**
 
-**Level:** Scenario · [Topic chapter](questions/08-dependency-injection.md#q198)
+**Level:** Scenario · [Expanded answer in chapter](questions/08-dependency-injection.md#q198)
 
 **English:** The callback runs after the original injection context has ended. Resolve the service during initialization and capture it; otherwise explicitly establish a supported context when warranted.
 
@@ -4389,7 +4389,7 @@ ref.onDestroy(() => connection.close());
 
 **How can circular dependencies between services be removed?**
 
-**Level:** Advanced · [Topic chapter](questions/08-dependency-injection.md#q199)
+**Level:** Advanced · [Expanded answer in chapter](questions/08-dependency-injection.md#q199)
 
 **English:** Extract shared logic into a lower-level service or dependency token, move orchestration to a coordinator and avoid bidirectional constructor calls. Lazy lookup may postpone creation but does not solve the design cycle.
 
@@ -4401,7 +4401,7 @@ ref.onDestroy(() => connection.close());
 
 **How can a test replace an API service without changing the component?**
 
-**Level:** Scenario · [Topic chapter](questions/08-dependency-injection.md#q200)
+**Level:** Scenario · [Expanded answer in chapter](questions/08-dependency-injection.md#q200)
 
 **English:** Provide a test double under the same public token in TestBed or use an override API before creation. Keep the contract compatible and test behavior rather than reaching through unrelated private instances.
 
@@ -4415,7 +4415,7 @@ ref.onDestroy(() => connection.close());
 
 **What is an Observable?**
 
-**Level:** Beginner · [Topic chapter](questions/09-rxjs-basics.md#q201)
+**Level:** Beginner · [Expanded answer in chapter](questions/09-rxjs-basics.md#q201)
 
 **English:** It models a source of values and terminal notifications over time. Subscription starts observation and may start work depending on the producer; teardown can release resources when unsubscribed.
 
@@ -4438,7 +4438,7 @@ Observable → subscribe → next(value)* → complete OR error
 
 **How is an Observable different from a Promise?**
 
-**Level:** Beginner · [Topic chapter](questions/09-rxjs-basics.md#q202)
+**Level:** Beginner · [Expanded answer in chapter](questions/09-rxjs-basics.md#q202)
 
 **English:** A promise settles once and normally represents already-started asynchronous work. An observable can emit multiple values, may defer work until subscription, and offers explicit teardown.
 
@@ -4450,7 +4450,7 @@ Observable → subscribe → next(value)* → complete OR error
 
 **What is a cold observable?**
 
-**Level:** Beginner · [Topic chapter](questions/09-rxjs-basics.md#q203)
+**Level:** Beginner · [Expanded answer in chapter](questions/09-rxjs-basics.md#q203)
 
 **English:** Each subscription commonly creates its own execution, so subscribing twice may duplicate work. HttpClient requests are cold by default; deliberately share when one execution should serve multiple consumers.
 
@@ -4480,7 +4480,7 @@ console.log(executions);
 
 **What is a hot observable?**
 
-**Level:** Beginner · [Topic chapter](questions/09-rxjs-basics.md#q204)
+**Level:** Beginner · [Expanded answer in chapter](questions/09-rxjs-basics.md#q204)
 
 **English:** The producer's lifetime is not tied to each individual subscriber, for example a shared event subject. Late subscribers may miss earlier values unless the source retains or replays them.
 
@@ -4492,7 +4492,7 @@ console.log(executions);
 
 **What is a Subject?**
 
-**Level:** Beginner · [Topic chapter](questions/09-rxjs-basics.md#q205)
+**Level:** Beginner · [Expanded answer in chapter](questions/09-rxjs-basics.md#q205)
 
 **English:** A Subject is both observer and observable, allowing explicit next/error/complete and multicasting to subscribed observers. Keep writable subjects private when exposing feature state.
 
@@ -4516,7 +4516,7 @@ event$.next('saved');
 
 **How does BehaviorSubject differ from Subject?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q206)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q206)
 
 **English:** It stores an initial/current value and immediately emits it to new subscribers while active. The current value is useful for state streams; do not assume every subscriber should be allowed to call next.
 
@@ -4541,7 +4541,7 @@ status.subscribe((value) => console.log(value));
 
 **How is ReplaySubject different from BehaviorSubject?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q207)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q207)
 
 **English:** It retains previously emitted values within a configured buffer size and time window and replays them to late subscribers, without requiring an initial value. Configure bounded retention rather than accepting an indefinitely growing buffer.
 
@@ -4567,7 +4567,7 @@ history.subscribe(console.log);
 
 **When would AsyncSubject be useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q208)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q208)
 
 **English:** It emits the most recent value only when the source completes, if a value exists. It models completion-dependent final results differently from continuously updating state.
 
@@ -4593,7 +4593,7 @@ result.complete();
 
 **What is the role of pipe()?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q209)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q209)
 
 **English:** It composes operators into a new observable without mutating the original source. Each operator transforms or manages notifications and subscription lifecycles.
 
@@ -4617,7 +4617,7 @@ of(1, 2, 3)
 
 **How do map and tap differ?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q210)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q210)
 
 **English:** map transforms each value into a new output value; tap performs intended side effects while leaving the stream's values unchanged. Avoid mutation inside tap when consumers expect immutable objects.
 
@@ -4644,7 +4644,7 @@ of(2)
 
 **What does filter do?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q211)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q211)
 
 **English:** It passes only values accepted by a predicate. A type-guard predicate can narrow output types, useful before mapping optional values.
 
@@ -4668,7 +4668,7 @@ of(1, 2, 3, 4)
 
 **How do take and first differ?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q212)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q212)
 
 **English:** take(n) completes after at most n values; first selects the first matching value and may error if the source completes without one unless a default is supplied.
 
@@ -4691,7 +4691,7 @@ EMPTY.pipe(first()).subscribe({ error: (e) => console.log(e.name) });
 
 **What is distinctUntilChanged useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q213)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q213)
 
 **English:** It suppresses adjacent equal emissions, commonly reducing duplicated search queries. It does not remove all historical duplicates; customize comparison carefully for object values.
 
@@ -4713,7 +4713,7 @@ of(1, 1, 2, 2, 1).pipe(distinctUntilChanged()).subscribe(console.log);
 
 **How does scan differ from reduce?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q214)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q214)
 
 **English:** scan emits accumulated state as inputs arrive, while reduce emits its final accumulator when the source completes. A long-lived UI stream usually needs scan rather than awaiting completion.
 
@@ -4741,7 +4741,7 @@ of(2, 3, 4)
 
 **What is startWith?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q215)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q215)
 
 **English:** It prepends specified initial emissions per subscription, allowing a view to show an initial state or a combineLatest group to emit after all sources provide values.
 
@@ -4763,7 +4763,7 @@ of('loaded').pipe(startWith('loading')).subscribe(console.log);
 
 **What is debounceTime used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q216)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q216)
 
 **English:** It waits for a quiet period and emits the latest value in a burst. It suits type-ahead input; use another timing operator if periodic updates are needed during uninterrupted activity.
 
@@ -4787,7 +4787,7 @@ debounce 300:                                  abc
 
 **How does throttleTime differ from debounceTime?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q217)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q217)
 
 **English:** Throttle limits emissions during windows according to leading/trailing settings; debounce waits for silence. Choose based on interaction requirements, not simply reducing event counts.
 
@@ -4811,7 +4811,7 @@ debounce:           c        d  (after quiet periods)
 
 **What does auditTime do?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q218)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q218)
 
 **English:** It emits the latest value after a time window starting in response to a value. It can cap rapid UI updates while still letting the latest observed position be delivered.
 
@@ -4823,7 +4823,7 @@ debounce:           c        d  (after quiet periods)
 
 **Why use finalize?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q219)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q219)
 
 **English:** It invokes cleanup when an observable completes, errors or is unsubscribed. Use it for lifecycle-bound bookkeeping; be careful with independent requests sharing a single loading flag.
 
@@ -4847,7 +4847,7 @@ of(1)
 
 **What is the purpose of catchError?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q220)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q220)
 
 **English:** It transforms an error into a replacement observable or rethrows it. Placement determines how much of a larger composed stream ends; inner handling can let future user events continue.
 
@@ -4871,7 +4871,7 @@ throwError(() => new Error('offline'))
 
 **A search stream stops permanently after one request fails. What might be wrong?**
 
-**Level:** Scenario · [Topic chapter](questions/09-rxjs-basics.md#q221)
+**Level:** Scenario · [Expanded answer in chapter](questions/09-rxjs-basics.md#q221)
 
 **English:** catchError may be outside the request-flattening operator, completing the outer stream after the fallback. Handle recoverable errors in each inner request and keep the outer interaction stream alive.
 
@@ -4906,7 +4906,7 @@ input$.next('Angular');
 
 **How does an RxJS Subscription end?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q222)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q222)
 
 **English:** Completion and error terminate it, while explicit unsubscribe invokes teardown without emitting a completion notification to that observer. Manage long-lived streams with lifecycle cleanup.
 
@@ -4918,7 +4918,7 @@ input$.next('Angular');
 
 **What is takeUntilDestroyed for?**
 
-**Level:** Intermediate · [Topic chapter](questions/09-rxjs-basics.md#q223)
+**Level:** Intermediate · [Expanded answer in chapter](questions/09-rxjs-basics.md#q223)
 
 **English:** Angular's RxJS interop operator completes observation when the relevant DestroyRef is destroyed. Use it for manual component-owned subscriptions and pass a DestroyRef explicitly outside an active injection context.
 
@@ -4941,7 +4941,7 @@ this.events$.pipe(takeUntilDestroyed()).subscribe((event) => this.handle(event))
 
 **Why not convert all observables into promises?**
 
-**Level:** Advanced · [Topic chapter](questions/09-rxjs-basics.md#q224)
+**Level:** Advanced · [Expanded answer in chapter](questions/09-rxjs-basics.md#q224)
 
 **English:** Doing so discards multi-emission behavior, synchronous cancellation handles and operator composition. Use firstValueFrom or lastValueFrom only when a one-value or completion-based contract is intentional and bounded.
 
@@ -4953,7 +4953,7 @@ this.events$.pipe(takeUntilDestroyed()).subscribe((event) => this.handle(event))
 
 **A shared BehaviorSubject stays alive after leaving a feature. Is it necessarily a leak?**
 
-**Level:** Scenario · [Topic chapter](questions/09-rxjs-basics.md#q225)
+**Level:** Scenario · [Expanded answer in chapter](questions/09-rxjs-basics.md#q225)
 
 **English:** No: lifecycle depends on ownership and retained references. Investigate subscriptions, timers and captured resources; a deliberate root service may live for the app, while local consumers must release themselves.
 
@@ -4967,7 +4967,7 @@ this.events$.pipe(takeUntilDestroyed()).subscribe((event) => this.handle(event))
 
 **When is switchMap a suitable choice?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q226)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q226)
 
 **English:** It subscribes to the newest inner observable and unsubscribes the previous one. This matches type-ahead results where old queries are irrelevant; it may be inappropriate for writes that must all finish.
 
@@ -4993,7 +4993,7 @@ query$.next('new');
 
 **When is concatMap a suitable choice?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q227)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q227)
 
 **English:** It processes inner observables sequentially in input order, providing a controlled queue. A long-lived or non-completing inner stream can block subsequent items, so bound work appropriately.
 
@@ -5017,7 +5017,7 @@ of(1, 2)
 
 **When is mergeMap a suitable choice?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q228)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q228)
 
 **English:** It runs multiple inner subscriptions concurrently, with optional concurrency limiting. Results can arrive out of order; use it for independent work rather than order-sensitive writes.
 
@@ -5041,7 +5041,7 @@ of(1, 2)
 
 **When is exhaustMap a suitable choice?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q229)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q229)
 
 **English:** It ignores new source emissions while an active inner observable runs. It can suppress repeated form submits during a request, but ignored actions should be intentional and visible to users.
 
@@ -5066,7 +5066,7 @@ accepted:  a          d
 
 **How can combineLatest derive a view model?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q230)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q230)
 
 **English:** It emits tuples when any source changes after each source has emitted at least once. Add meaningful initial values where a source may otherwise never produce a value.
 
@@ -5092,7 +5092,7 @@ page$.next(2);
 
 **What is forkJoin designed for?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q231)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q231)
 
 **English:** It waits for every source to complete and emits one result with each source's latest value, provided each emitted at least once. In RxJS 7 an empty-completing input prevents a combined emission; a non-completing stream prevents the result, and an error normally terminates the combined operation.
 
@@ -5114,7 +5114,7 @@ forkJoin({ user: of('Asha'), count: of(1, 2) }).subscribe(console.log);
 
 **What does zip do in comparison with combineLatest?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q232)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q232)
 
 **English:** zip matches corresponding emissions by index, potentially buffering faster inputs. combineLatest combines the latest available value per input whenever one changes; select based on domain semantics.
 
@@ -5136,7 +5136,7 @@ zip(of(1, 2), of('a', 'b', 'c')).subscribe(console.log);
 
 **What is withLatestFrom useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q233)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q233)
 
 **English:** Only the primary source triggers new combined emissions, using the latest companion values after they have initialized. An example is a submit action paired with current filter state.
 
@@ -5159,7 +5159,7 @@ of('save').pipe(withLatestFrom(settings$)).subscribe(console.log);
 
 **How does merge differ from concat?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q234)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q234)
 
 **English:** merge subscribes to sources concurrently and interleaves notifications; concat subscribes sequentially after each previous source completes. Both preserve each individual source's emission order.
 
@@ -5181,7 +5181,7 @@ concat(of('a', 'b'), of('c')).subscribe(console.log);
 
 **What is a multicast observable?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q235)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q235)
 
 **English:** It shares an underlying execution with multiple consumers. Operators such as share coordinate subscription/reference behavior; a Subject can also distribute explicit emissions.
 
@@ -5193,7 +5193,7 @@ concat(of('a', 'b'), of('c')).subscribe(console.log);
 
 **What should be considered when using shareReplay?**
 
-**Level:** Advanced · [Topic chapter](questions/10-rxjs-advanced.md#q236)
+**Level:** Advanced · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q236)
 
 **English:** Specify buffer size and refCount deliberately; sharing can prevent duplicate requests and replay latest values, but retained values or long-lived sources may consume memory. Define invalidation and reset policy for caches.
 
@@ -5217,7 +5217,7 @@ const cached$ = this.http
 
 **Why can refCount matter for shared streams?**
 
-**Level:** Advanced · [Topic chapter](questions/10-rxjs-advanced.md#q237)
+**Level:** Advanced · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q237)
 
 **English:** It determines whether a shared subscription with no downstream observers keeps running or disconnects according to operator configuration. Choose based on whether work must persist when all views leave.
 
@@ -5229,7 +5229,7 @@ const cached$ = this.http
 
 **How do you use retry responsibly?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q238)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q238)
 
 **English:** Retry a bounded number of transient failures with suitable delay or backoff, and only repeat unsafe operations if idempotency is guaranteed. Authentication and validation failures generally require a different response.
 
@@ -5251,7 +5251,7 @@ this.http.get('/api/catalog').pipe(retry({ count: 2, delay: 1000 }));
 
 **What does timeout provide for a stream?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q239)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q239)
 
 **English:** It reports a timeout or switches to a configured fallback when specified timing limits are missed. Combine it with user-friendly error states and cancel obsolete work; it does not fix the underlying server.
 
@@ -5273,7 +5273,7 @@ NEVER.pipe(timeout(3000)).subscribe({ error: (e) => console.log(e.name) });
 
 **What is an RxJS scheduler?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q240)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q240)
 
 **English:** It controls when scheduled actions are executed, allowing timing and execution context to be modeled. It is not a parallel worker by itself; virtual scheduler tests can avoid unreliable real-time sleeps.
 
@@ -5285,7 +5285,7 @@ NEVER.pipe(timeout(3000)).subscribe({ error: (e) => console.log(e.name) });
 
 **How do subscribeOn and observeOn differ?**
 
-**Level:** Advanced · [Topic chapter](questions/10-rxjs-advanced.md#q241)
+**Level:** Advanced · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q241)
 
 **English:** subscribeOn schedules the subscription side of observable work, while observeOn schedules downstream notifications. Neither turns CPU-heavy processing into another thread automatically.
 
@@ -5297,7 +5297,7 @@ NEVER.pipe(timeout(3000)).subscribe({ error: (e) => console.log(e.name) });
 
 **What is a higher-order observable?**
 
-**Level:** Advanced · [Topic chapter](questions/10-rxjs-advanced.md#q242)
+**Level:** Advanced · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q242)
 
 **English:** It emits observables as its values. Flattening operators define how inner subscriptions overlap, cancel or queue; choose by the intended request/state semantics.
 
@@ -5309,7 +5309,7 @@ NEVER.pipe(timeout(3000)).subscribe({ error: (e) => console.log(e.name) });
 
 **A profile edit autosave must preserve ordering. Which operator fits and why?**
 
-**Level:** Scenario · [Topic chapter](questions/10-rxjs-advanced.md#q243)
+**Level:** Scenario · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q243)
 
 **English:** concatMap queues writes in order, but ensure queue growth is bounded and consider dropping intermediate edits only when the server protocol permits it. Add version/revision handling for concurrent edits from other clients.
 
@@ -5321,7 +5321,7 @@ NEVER.pipe(timeout(3000)).subscribe({ error: (e) => console.log(e.name) });
 
 **A payment button double-submits. Is exhaustMap enough?**
 
-**Level:** Scenario · [Topic chapter](questions/10-rxjs-advanced.md#q244)
+**Level:** Scenario · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q244)
 
 **English:** It can ignore multiple clicks while one stream is active, but payments require server-side idempotency and a clear pending state. A refresh or network retry can still submit again.
 
@@ -5349,7 +5349,7 @@ clicks$.next();
 
 **A dashboard never displays despite several successful emissions. Why might forkJoin be wrong?**
 
-**Level:** Scenario · [Topic chapter](questions/10-rxjs-advanced.md#q245)
+**Level:** Scenario · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q245)
 
 **English:** One source may be a long-lived subject that never completes. Use combineLatest for continuously updated state or take a bounded emission where final-value semantics truly apply.
 
@@ -5361,7 +5361,7 @@ clicks$.next();
 
 **Two components call the same GET method; server logs two requests. What approach solves it?**
 
-**Level:** Scenario · [Topic chapter](questions/10-rxjs-advanced.md#q246)
+**Level:** Scenario · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q246)
 
 **English:** Place sharing at the service/request-cache boundary and reuse the same observable instance when appropriate. Merely applying shareReplay separately on each new call creates separate executions.
 
@@ -5373,7 +5373,7 @@ clicks$.next();
 
 **How can you test cancellation without depending on network timing?**
 
-**Level:** Advanced · [Topic chapter](questions/10-rxjs-advanced.md#q247)
+**Level:** Advanced · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q247)
 
 **English:** Use RxJS TestScheduler marble tests or controllable fake observables and assert subscription/unsubscription. For HTTP integration, test outstanding requests and cancellation behavior separately.
 
@@ -5398,7 +5398,7 @@ expectObservable(source.pipe(switchMap(() => inner))).toBe('-----x-|');
 
 **Why avoid nested subscribe calls?**
 
-**Level:** Intermediate · [Topic chapter](questions/10-rxjs-advanced.md#q248)
+**Level:** Intermediate · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q248)
 
 **English:** They obscure error propagation, cancellation and ordering and easily leak inner subscriptions. Compose higher-order operators and keep one clear lifecycle boundary unless a deliberate imperative subscription is needed.
 
@@ -5410,7 +5410,7 @@ expectObservable(source.pipe(switchMap(() => inner))).toBe('-----x-|');
 
 **Where should catchError and finalize sit in a composed type-ahead?**
 
-**Level:** Advanced · [Topic chapter](questions/10-rxjs-advanced.md#q249)
+**Level:** Advanced · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q249)
 
 **English:** Handle each request's recoverable error inside the switched inner observable so new inputs continue. Attach cleanup at the scope whose lifecycle it represents; avoid turning every old cancellation into a visible error.
 
@@ -5422,7 +5422,7 @@ expectObservable(source.pipe(switchMap(() => inner))).toBe('-----x-|');
 
 **A shared cache returns yesterday's user profile after logout. How would you fix it?**
 
-**Level:** Scenario · [Topic chapter](questions/10-rxjs-advanced.md#q250)
+**Level:** Scenario · [Expanded answer in chapter](questions/10-rxjs-advanced.md#q250)
 
 **English:** Partition or invalidate caches by verified user/session identity and avoid retaining authenticated data after logout. Ensure subscribers receive fresh state and network responses from older sessions cannot overwrite current state.
 
@@ -5436,7 +5436,7 @@ expectObservable(source.pipe(switchMap(() => inner))).toBe('-----x-|');
 
 **What is a reactive form?**
 
-**Level:** Beginner · [Topic chapter](questions/11-forms.md#q251)
+**Level:** Beginner · [Expanded answer in chapter](questions/11-forms.md#q251)
 
 **English:** It models inputs and validation as explicit control objects in component/service code. The model provides state and change streams independently of template structure, supporting predictable testing.
 
@@ -5459,7 +5459,7 @@ form.controls.name.setValue('Asha');
 
 **What is a template-driven form?**
 
-**Level:** Beginner · [Topic chapter](questions/11-forms.md#q252)
+**Level:** Beginner · [Expanded answer in chapter](questions/11-forms.md#q252)
 
 **English:** It builds form control behavior through template directives and two-way binding. It suits simple forms where little custom orchestration is needed; import FormsModule in the consuming scope.
 
@@ -5483,7 +5483,7 @@ form.controls.name.setValue('Asha');
 
 **What is FormControl?**
 
-**Level:** Beginner · [Topic chapter](questions/11-forms.md#q253)
+**Level:** Beginner · [Expanded answer in chapter](questions/11-forms.md#q253)
 
 **English:** It represents an individual input value and related validation/status state. It provides changes, reset and update operations without requiring an actual DOM element in a unit test.
 
@@ -5509,7 +5509,7 @@ name.setValue('Asha'); // name.valid === true
 
 **What is FormGroup?**
 
-**Level:** Beginner · [Topic chapter](questions/11-forms.md#q254)
+**Level:** Beginner · [Expanded answer in chapter](questions/11-forms.md#q254)
 
 **English:** It aggregates named child controls into an object-shaped form and calculates their overall status. Group validators can express rules involving multiple fields.
 
@@ -5535,7 +5535,7 @@ console.log(address.value.city);
 
 **What is FormArray?**
 
-**Level:** Beginner · [Topic chapter](questions/11-forms.md#q255)
+**Level:** Beginner · [Expanded answer in chapter](questions/11-forms.md#q255)
 
 **English:** It represents an ordered dynamic collection of controls or groups, such as editable line items. Insert/remove through its supported methods rather than mutating the internal controls array.
 
@@ -5558,7 +5558,7 @@ phones.push(new FormControl('456'));
 
 **What is FormRecord useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q256)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q256)
 
 **English:** It supports dynamically named controls of a consistent control type. It is appropriate when keys are unknown at compile time and fields share a type; FormGroup fits a fixed typed structure.
 
@@ -5581,7 +5581,7 @@ flags.addControl('email', new FormControl(true, { nonNullable: true }));
 
 **What is FormBuilder?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q257)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q257)
 
 **English:** It provides shorthand methods for creating control structures. NonNullableFormBuilder is useful for intentional non-null control values, though disabled group fields can still be omitted from group values.
 
@@ -5604,7 +5604,7 @@ const form = this.fb.nonNullable.group({ name: '', age: 18 });
 
 **How does typed reactive form inference handle null?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q258)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q258)
 
 **English:** A normal control may reset to null, so its inferred type often includes null. Configure nonNullable when reset should restore the initial value and make that behavior explicit.
 
@@ -5631,7 +5631,7 @@ console.log(nullable.value, nonNullable.value);
 
 **How do setValue and patchValue differ?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q259)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q259)
 
 **English:** setValue expects an exact compatible structure; patchValue accepts partial compatible updates for groups/arrays. Use exact updates when loading complete documents and partial updates deliberately for independent fields.
 
@@ -5660,7 +5660,7 @@ console.log(form.value);
 
 **How do pristine and dirty describe input state?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q260)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q260)
 
 **English:** Pristine indicates the control has not been changed through the UI by normal interaction; dirty indicates a change. Programmatic value changes do not automatically imply the user edited a field.
 
@@ -5672,7 +5672,7 @@ console.log(form.value);
 
 **What does touched mean?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q261)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q261)
 
 **English:** It commonly tracks whether the input has experienced blur/focus-leaving interaction. It is useful for showing errors after the user has visited a field; programmatic methods can mark it explicitly.
 
@@ -5684,7 +5684,7 @@ console.log(form.value);
 
 **What is the difference between invalid and pending?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q262)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q262)
 
 **English:** Invalid means validation produced errors, while pending indicates asynchronous validation is unresolved. Do not submit merely because invalid is false if a pending state also needs blocking.
 
@@ -5696,7 +5696,7 @@ console.log(form.value);
 
 **How can updateOn affect validation?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q263)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q263)
 
 **English:** The control can update according to change, blur or submit behavior. Choose based on UX and request cost, particularly for server-side validation; confirm when displayed errors become visible.
 
@@ -5721,7 +5721,7 @@ const email = new FormControl('', {
 
 **How does valueChanges differ from statusChanges?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q264)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q264)
 
 **English:** valueChanges publishes control values after user or programmatic updates; enabling/disabling may also emit unless emitEvent is false. statusChanges reports status recalculation, not necessarily distinct statuses. Subscribe to the parent when reading aggregate values; manage the subscription lifetime.
 
@@ -5744,7 +5744,7 @@ name.statusChanges.subscribe((s) => console.log(s));
 
 **What is getRawValue useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q265)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q265)
 
 **English:** It returns values including disabled child controls for relevant aggregate controls. Ordinary enabled-group value aggregation omits disabled children; do not implicitly treat omitted properties as null.
 
@@ -5773,7 +5773,7 @@ console.log(form.getRawValue());
 
 **What happens when a control is disabled?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q266)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q266)
 
 **English:** It is excluded from enabled parent value and validation calculations, and reports a disabled status. A disabled UI control is not an authorization mechanism; the server must independently validate.
 
@@ -5785,7 +5785,7 @@ console.log(form.getRawValue());
 
 **Why should form submissions use ngSubmit?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q267)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q267)
 
 **English:** It observes the form submission interaction, including appropriate keyboard behavior, and integrates with Angular form handling. Avoid binding only a button click when Enter key submission should work too.
 
@@ -5797,7 +5797,7 @@ console.log(form.getRawValue());
 
 **How is a synchronous validator shaped?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q268)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q268)
 
 **English:** It examines a control and returns null for success or a ValidationErrors object with named keys describing problems. Keep it pure and avoid altering unrelated control values.
 
@@ -5820,7 +5820,7 @@ const positive: ValidatorFn = (control) =>
 
 **What is an async validator?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q269)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q269)
 
 **English:** It performs asynchronous validation and returns a suitable observable or promise of errors/null. Ensure it eventually resolves/completes appropriately and handles request errors intentionally.
 
@@ -5832,7 +5832,7 @@ const positive: ValidatorFn = (control) =>
 
 **How do built-in required and requiredTrue validators differ?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q270)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q270)
 
 **English:** required checks that a value is present according to its semantics. requiredTrue specifically expects a boolean true, useful for a required agreement checkbox.
 
@@ -5855,7 +5855,7 @@ console.assert(accepted.invalid);
 
 **How do you compose field-level validators?**
 
-**Level:** Intermediate · [Topic chapter](questions/11-forms.md#q271)
+**Level:** Intermediate · [Expanded answer in chapter](questions/11-forms.md#q271)
 
 **English:** Supply an array of validators or a composition function; errors are collected by key. Keep keys distinct where needed to present specific messages rather than relying on error order.
 
@@ -5880,7 +5880,7 @@ const password = new FormControl('', [
 
 **A reset button clears fields to null instead of initial values. How do you address it?**
 
-**Level:** Scenario · [Topic chapter](questions/11-forms.md#q272)
+**Level:** Scenario · [Expanded answer in chapter](questions/11-forms.md#q272)
 
 **English:** Configure nonNullable controls when appropriate or pass explicit reset values. Reset is a deliberate state operation; define whether it restores a loaded record or a new-form default.
 
@@ -5892,7 +5892,7 @@ const password = new FormControl('', [
 
 **A saved object misses a disabled field. How would you handle it?**
 
-**Level:** Scenario · [Topic chapter](questions/11-forms.md#q273)
+**Level:** Scenario · [Expanded answer in chapter](questions/11-forms.md#q273)
 
 **English:** Determine whether the field should be persisted; if so use getRawValue or reconstruct the field from an authoritative model. Never rely on disabled controls to prevent malicious requests.
 
@@ -5904,7 +5904,7 @@ const password = new FormControl('', [
 
 **Why might changing FormArray controls by direct push not update the form correctly?**
 
-**Level:** Scenario · [Topic chapter](questions/11-forms.md#q274)
+**Level:** Scenario · [Expanded answer in chapter](questions/11-forms.md#q274)
 
 **English:** The parent does not receive the expected registration and change lifecycle notifications. Use FormArray.push/insert/removeAt and test value/status propagation for dynamic rows.
 
@@ -5928,7 +5928,7 @@ items.removeAt(0);
 
 **How would you test a form with a cross-field and field-level validator?**
 
-**Level:** Advanced · [Topic chapter](questions/11-forms.md#q275)
+**Level:** Advanced · [Expanded answer in chapter](questions/11-forms.md#q275)
 
 **English:** Create a typed form directly, vary individual and paired inputs, and assert errors at the owning control/group. Then use a view-level test to ensure meaningful messages, focus and submission behavior.
 
@@ -5942,7 +5942,7 @@ items.removeAt(0);
 
 **Where should a password-confirmation validator live?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q276)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q276)
 
 **English:** Attach it to the group containing both controls so it can compare current values and report a mismatch error on the group. Avoid imperatively replacing child validation errors that belong to other rules.
 
@@ -5971,7 +5971,7 @@ export function matchPasswords(
 
 **How can server errors be associated with fields?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q277)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q277)
 
 **English:** Map documented server error keys to relevant controls and show a separate form-level fallback. Clear stale errors when the pertinent value changes and preserve independent client validation.
 
@@ -5983,7 +5983,7 @@ export function matchPasswords(
 
 **How does setValidators affect existing rules?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q278)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q278)
 
 **English:** It replaces synchronous validators for that control. To extend existing behavior use addValidators where appropriate, then updateValueAndValidity to recalculate status.
 
@@ -6009,7 +6009,7 @@ console.log(name.hasError('minlength'));
 
 **Why is updateValueAndValidity important after dynamic validator changes?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q279)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q279)
 
 **English:** Changing the rule set does not automatically guarantee immediate recalculation for every path. Invoke the public method with intentional propagation/emit settings so parent and visible status are refreshed.
 
@@ -6032,7 +6032,7 @@ control.updateValueAndValidity();
 
 **What is emitEvent: false used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q280)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q280)
 
 **English:** It suppresses configured form change/status emissions during a programmatic update. Use it when synchronizing state to avoid feedback loops, and explicitly verify needed downstream derived state still updates.
 
@@ -6054,7 +6054,7 @@ control.setValue('Draft', { emitEvent: false });
 
 **When would onlySelf: true be useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q281)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q281)
 
 **English:** It limits propagation of a form update to the targeted control temporarily. If batching work, explicitly reconcile parent status/value afterward; otherwise visible aggregate state may be stale.
 
@@ -6066,7 +6066,7 @@ control.setValue('Draft', { emitEvent: false });
 
 **What is ControlValueAccessor?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q282)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q282)
 
 **English:** It bridges Angular form control APIs with a custom UI widget. The component implements value writes, change/touched registration and disabled handling, so the form can own state without knowing widget internals.
 
@@ -6078,7 +6078,7 @@ control.setValue('Draft', { emitEvent: false });
 
 **What should writeValue do in a custom value accessor?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q283)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q283)
 
 **English:** It updates the widget from the form model without reporting a fresh user-originated change. Calling registered onChange during writeValue can create feedback loops.
 
@@ -6113,7 +6113,7 @@ class ValueAccessorSketch {
 
 **When should a custom widget invoke registered onChange?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q284)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q284)
 
 **English:** When the user commits a meaningful control value change according to interaction semantics. Do not invoke it on every external model write or before initialization has established a stable contract.
 
@@ -6125,7 +6125,7 @@ class ValueAccessorSketch {
 
 **When should a custom widget invoke onTouched?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q285)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q285)
 
 **English:** When it has experienced the relevant interaction boundary, commonly blur. Complex multi-element widgets should report touched when focus truly leaves the control, not merely moves inside it.
 
@@ -6137,7 +6137,7 @@ class ValueAccessorSketch {
 
 **Why implement setDisabledState on a value accessor?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q286)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q286)
 
 **English:** It propagates form-disabled status to every actionable widget control. Prevent focus/click interactions as appropriate, preserve accessible state and avoid treating disabled as backend security.
 
@@ -6149,7 +6149,7 @@ class ValueAccessorSketch {
 
 **How is an NG_VALUE_ACCESSOR provider registered?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q287)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q287)
 
 **English:** Register the custom widget as a multi-provider for the token. Use a reference pattern compatible with class declaration timing and avoid creating a separate instance that is not the rendered control.
 
@@ -6178,7 +6178,7 @@ providers: [
 
 **A custom select displays a value but form validation sees null. What would you inspect?**
 
-**Level:** Scenario · [Topic chapter](questions/12-forms-advanced.md#q288)
+**Level:** Scenario · [Expanded answer in chapter](questions/12-forms-advanced.md#q288)
 
 **English:** Check whether the widget registered and called the current change callback, whether its value accessor token points to the same instance, and whether the model value matches the option representation.
 
@@ -6190,7 +6190,7 @@ providers: [
 
 **A custom checkbox toggles twice after writing an initial value. What might have caused it?**
 
-**Level:** Scenario · [Topic chapter](questions/12-forms-advanced.md#q289)
+**Level:** Scenario · [Expanded answer in chapter](questions/12-forms-advanced.md#q289)
 
 **English:** writeValue may be emitting a change or the host plus child click handlers both toggle. Separate external writes from user events and test click and keyboard paths.
 
@@ -6202,7 +6202,7 @@ providers: [
 
 **Why debounce an asynchronous availability validator?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q290)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q290)
 
 **English:** A short debounce can avoid issuing requests for every character typed. Ensure the validator evaluates the intended committed value and old responses cannot overwrite newer validation states.
 
@@ -6214,7 +6214,7 @@ providers: [
 
 **An async validator hangs forever in pending. What should you test?**
 
-**Level:** Scenario · [Topic chapter](questions/12-forms-advanced.md#q291)
+**Level:** Scenario · [Expanded answer in chapter](questions/12-forms-advanced.md#q291)
 
 **English:** Verify that the observable or promise yields a validation result and terminates according to the form contract. Mock offline or timeout cases and show an appropriate retry/error message.
 
@@ -6240,7 +6240,7 @@ return api.checkName(control.value).pipe(
 
 **What are signal forms in modern Angular?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q292)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q292)
 
 **English:** They offer a model-driven form approach based on signals and a field/schema model rather than traditional FormControl composition. Signal Forms are stable starting with Angular 22; use the exact installed version documentation when adopting or migrating them.
 
@@ -6252,7 +6252,7 @@ return api.checkName(control.value).pipe(
 
 **How should you evaluate migration from reactive forms to signal forms?**
 
-**Level:** Advanced · [Topic chapter](questions/12-forms-advanced.md#q293)
+**Level:** Advanced · [Expanded answer in chapter](questions/12-forms-advanced.md#q293)
 
 **English:** Start with a contained form, verify current compatibility and feature stability, map value/validation/interaction contracts and rerun tests. Keep existing reactive forms where integrations or migration cost outweigh benefits.
 
@@ -6264,7 +6264,7 @@ return api.checkName(control.value).pipe(
 
 **What is a form schema useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/12-forms-advanced.md#q294)
+**Level:** Intermediate · [Expanded answer in chapter](questions/12-forms-advanced.md#q294)
 
 **English:** It centralizes declarative validation and relationships based on the model. In whichever forms approach is used, distinguish client UX validation from server authorization and enforce server business rules independently.
 
@@ -6276,7 +6276,7 @@ return api.checkName(control.value).pipe(
 
 **A multi-step registration must keep values from hidden steps. How should state be owned?**
 
-**Level:** Scenario · [Topic chapter](questions/12-forms-advanced.md#q295)
+**Level:** Scenario · [Expanded answer in chapter](questions/12-forms-advanced.md#q295)
 
 **English:** Keep durable form/model state in a parent or feature service and render step-specific views. Decide whether hidden controls validate immediately and ensure navigation preserves expected data and focus behavior.
 
@@ -6288,7 +6288,7 @@ return api.checkName(control.value).pipe(
 
 **What strategy supports save-as-draft for incomplete forms?**
 
-**Level:** Scenario · [Topic chapter](questions/12-forms-advanced.md#q296)
+**Level:** Scenario · [Expanded answer in chapter](questions/12-forms-advanced.md#q296)
 
 **English:** Create a separate draft representation and validation policy, including version and expiry. Do not use the final submission's strict validator to reject every draft; server still validates draft safety and permissions.
 
@@ -6300,7 +6300,7 @@ return api.checkName(control.value).pipe(
 
 **How can a dynamic questionnaire maintain strict types?**
 
-**Level:** Advanced · [Topic chapter](questions/12-forms-advanced.md#q297)
+**Level:** Advanced · [Expanded answer in chapter](questions/12-forms-advanced.md#q297)
 
 **English:** Use a discriminated schema for question variants, instantiate appropriate typed controls, and map validation and view components by variant. Validate schema received from a remote server before using it.
 
@@ -6312,7 +6312,7 @@ return api.checkName(control.value).pipe(
 
 **A file upload field accepts a renamed executable as an image. Where must validation occur?**
 
-**Level:** Scenario · [Topic chapter](questions/12-forms-advanced.md#q298)
+**Level:** Scenario · [Expanded answer in chapter](questions/12-forms-advanced.md#q298)
 
 **English:** Browser accept and MIME metadata are only hints. Validate upload size/content on the server, isolate storage and reject unauthorized files; expose useful client validation without treating it as a security boundary.
 
@@ -6324,7 +6324,7 @@ return api.checkName(control.value).pipe(
 
 **A form's error message is not announced by screen readers. What should change?**
 
-**Level:** Scenario · [Topic chapter](questions/12-forms-advanced.md#q299)
+**Level:** Scenario · [Expanded answer in chapter](questions/12-forms-advanced.md#q299)
 
 **English:** Connect relevant input and error text with labels and aria-describedby, mark invalid state when appropriate, and use restrained live announcements. Test actual keyboard focus and screen reader behavior.
 
@@ -6336,7 +6336,7 @@ return api.checkName(control.value).pipe(
 
 **How do you prevent losing unsaved edits on accidental navigation?**
 
-**Level:** Advanced · [Topic chapter](questions/12-forms-advanced.md#q300)
+**Level:** Advanced · [Expanded answer in chapter](questions/12-forms-advanced.md#q300)
 
 **English:** Track a meaningful saved-versus-current state and integrate a CanDeactivate confirmation where useful. Include browser-leave considerations and persist safe drafts where appropriate; do not rely on dirty alone for complex editing histories.
 
@@ -6361,7 +6361,7 @@ const canLeave: CanDeactivateFn<Editor> = (editor) =>
 
 **How do you configure routing in a standalone application?**
 
-**Level:** Beginner · [Topic chapter](questions/13-routing.md#q301)
+**Level:** Beginner · [Expanded answer in chapter](questions/13-routing.md#q301)
 
 **English:** Supply route definitions through provideRouter in application providers, import RouterOutlet into the shell, and use RouterLink in templates. The outlet displays the activated matched component.
 
@@ -6391,7 +6391,7 @@ export const appConfig = { providers: [provideRouter(routes)] };
 
 **What is a route parameter?**
 
-**Level:** Beginner · [Topic chapter](questions/13-routing.md#q302)
+**Level:** Beginner · [Expanded answer in chapter](questions/13-routing.md#q302)
 
 **English:** It is a dynamic path segment declared in a route pattern, for example :id. Read it from ActivatedRoute or component input binding as configured, validate it and obtain corresponding data.
 
@@ -6413,7 +6413,7 @@ const id = this.route.snapshot.paramMap.get('id');
 
 **How do query parameters differ from path parameters?**
 
-**Level:** Beginner · [Topic chapter](questions/13-routing.md#q303)
+**Level:** Beginner · [Expanded answer in chapter](questions/13-routing.md#q303)
 
 **English:** Path parameters identify positions in the matched path, while query parameters provide additional navigational state such as sorting and filters. Both are untrusted strings and should be validated.
 
@@ -6435,7 +6435,7 @@ const id = this.route.snapshot.paramMap.get('id');
 
 **What is the difference between snapshot and reactive route parameter reading?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q304)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q304)
 
 **English:** A snapshot represents route information at one point; observables support updates when the component is reused for different parameter values. Use a reactive path if the route may change without component recreation.
 
@@ -6457,7 +6457,7 @@ const id$ = this.route.paramMap.pipe(map((params) => params.get('id')));
 
 **How does route ordering affect matching?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q305)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q305)
 
 **English:** Angular selects appropriate matches in declared order, following its recognition rules. Put specific routes before broad parameter/wildcard patterns; redirects and empty paths need intentional matching options.
 
@@ -6483,7 +6483,7 @@ const routes: Routes = [
 
 **What is pathMatch full used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q306)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q306)
 
 **English:** It requires the whole URL portion to match for that route's path, particularly important for empty-path redirects. Prefix matching otherwise risks redirecting URLs intended for other routes.
 
@@ -6495,7 +6495,7 @@ const routes: Routes = [
 
 **What is a child route?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q307)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q307)
 
 **English:** It nests routing under a parent route, often rendering another outlet within the parent layout. Nested route scopes can have distinct guards, providers and data.
 
@@ -6519,7 +6519,7 @@ const routes: Routes = [
 
 **What is a named router outlet?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q308)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q308)
 
 **English:** It represents an auxiliary outlet identified by name so multiple route branches can be active simultaneously. Use it only when URL-addressable parallel views justify the complexity.
 
@@ -6531,7 +6531,7 @@ const routes: Routes = [
 
 **What does loadComponent enable?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q309)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q309)
 
 **English:** It loads a standalone route component via a dynamic import when needed. This defers code for unopened features; avoid unintentionally importing the same feature eagerly elsewhere.
 
@@ -6558,7 +6558,7 @@ const routes: Routes = [
 
 **What does loadChildren enable?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q310)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q310)
 
 **English:** It lazy-loads child route definitions or a compatible module arrangement. Feature-level route groups can expose smaller bundles and feature provider boundaries.
 
@@ -6585,7 +6585,7 @@ const routes: Routes = [
 
 **What is a router preloading strategy?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q311)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q311)
 
 **English:** It decides which lazy routes are fetched after initial navigation, trading possible faster later navigation for network consumption. Choose based on usage and bandwidth constraints.
 
@@ -6597,7 +6597,7 @@ const routes: Routes = [
 
 **What is CanActivate used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q312)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q312)
 
 **English:** It decides whether a route activation should proceed under client-side rules and may redirect through the documented return contract. Browser guards improve navigation UX but are not sufficient server authorization.
 
@@ -6620,7 +6620,7 @@ const guard: CanActivateFn = () =>
 
 **How does CanMatch differ from CanActivate?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q313)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q313)
 
 **English:** CanMatch participates in route matching, allowing another configuration to be considered when a route does not match its condition. CanActivate handles activation of the selected route.
 
@@ -6632,7 +6632,7 @@ const guard: CanActivateFn = () =>
 
 **When would CanDeactivate be useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q314)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q314)
 
 **English:** It controls leaving an activated view, for example to confirm unsaved work. Model the decision explicitly and avoid blocking navigation permanently on a failed network call.
 
@@ -6644,7 +6644,7 @@ const guard: CanActivateFn = () =>
 
 **What should a redirecting route guard return?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q315)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q315)
 
 **English:** Return a UrlTree or documented RedirectCommand when appropriate, allowing the Router to coordinate the redirect. Prefer this to imperatively navigating and returning false in the same control flow.
 
@@ -6671,7 +6671,7 @@ export const guard: CanActivateFn = () =>
 
 **What does a resolver do?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q316)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q316)
 
 **English:** It retrieves data needed before route activation. It can produce a cleaner ready state for essential data, but it may delay navigation; secondary content can load after activation with visible loading state.
 
@@ -6683,7 +6683,7 @@ export const guard: CanActivateFn = () =>
 
 **A slow API resolver makes a page feel frozen. What should you change?**
 
-**Level:** Scenario · [Topic chapter](questions/13-routing.md#q317)
+**Level:** Scenario · [Expanded answer in chapter](questions/13-routing.md#q317)
 
 **English:** Keep only essential activation-blocking data in the resolver, handle errors intentionally and add navigation progress. Move independent requests to the rendered feature so users can see progress.
 
@@ -6695,7 +6695,7 @@ export const guard: CanActivateFn = () =>
 
 **What does withComponentInputBinding offer?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q318)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q318)
 
 **English:** It allows configured router data, parameters and related route state to bind to activated component inputs. Define typed inputs carefully, including defaults for missing values, and test navigations between parameter values.
 
@@ -6718,7 +6718,7 @@ provideRouter(routes, withComponentInputBinding());
 
 **How can a component build safe relative navigation?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q319)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q319)
 
 **English:** Use RouterLink relative to its route context or Router.navigate with an explicit relativeTo route. Compose segments rather than concatenating untrusted strings or bypassing the router.
 
@@ -6740,7 +6740,7 @@ this.router.navigate(['../', nextId], { relativeTo: this.route });
 
 **Why use router.navigateByUrl and navigate differently?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q320)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q320)
 
 **English:** navigateByUrl accepts a URL string/UrlTree, useful for an exact URL; navigate takes commands and options for building route paths/query state. Use the method that matches intent and handles escaping.
 
@@ -6752,7 +6752,7 @@ this.router.navigate(['../', nextId], { relativeTo: this.route });
 
 **How can navigation errors be diagnosed?**
 
-**Level:** Intermediate · [Topic chapter](questions/13-routing.md#q321)
+**Level:** Intermediate · [Expanded answer in chapter](questions/13-routing.md#q321)
 
 **English:** Observe Router events and look for navigation cancellation/error causes, failed lazy chunks, guard results and resolver errors. Angular's debug tracing can help in a controlled development environment.
 
@@ -6764,7 +6764,7 @@ this.router.navigate(['../', nextId], { relativeTo: this.route });
 
 **Refreshing /orders/123 on hosting returns 404. Why?**
 
-**Level:** Scenario · [Topic chapter](questions/13-routing.md#q322)
+**Level:** Scenario · [Expanded answer in chapter](questions/13-routing.md#q322)
 
 **English:** Client-side navigation worked, but the server does not rewrite application paths to the SPA entry or serve the appropriate SSR routes. Configure hosting fallback only for app routes and keep API/assets separate.
 
@@ -6776,7 +6776,7 @@ this.router.navigate(['../', nextId], { relativeTo: this.route });
 
 **How does custom RouteReuseStrategy affect state?**
 
-**Level:** Advanced · [Topic chapter](questions/13-routing.md#q323)
+**Level:** Advanced · [Expanded answer in chapter](questions/13-routing.md#q323)
 
 **English:** It can retain and reattach component trees rather than destroy them. This changes lifecycle and memory assumptions; define cache invalidation/limits and ensure sensitive states are not reused across accounts.
 
@@ -6788,7 +6788,7 @@ this.router.navigate(['../', nextId], { relativeTo: this.route });
 
 **A link should keep the current search filters during pagination. What would you do?**
 
-**Level:** Scenario · [Topic chapter](questions/13-routing.md#q324)
+**Level:** Scenario · [Expanded answer in chapter](questions/13-routing.md#q324)
 
 **English:** Encode meaningful filter state in query parameters and update the page parameter via Router while deliberately preserving relevant keys. Distinguish default values from absent parameters and test direct bookmarked links.
 
@@ -6815,7 +6815,7 @@ this.router.navigate([], {
 
 **How do you protect an admin route end to end?**
 
-**Level:** Advanced · [Topic chapter](questions/13-routing.md#q325)
+**Level:** Advanced · [Expanded answer in chapter](questions/13-routing.md#q325)
 
 **English:** Use client guards for convenient UI behavior, then authenticate and authorize every backend endpoint by verified capability/role. Test direct API access without the frontend, not just whether the route hides.
 
@@ -6829,7 +6829,7 @@ this.router.navigate([], {
 
 **How do you make HttpClient available to a standalone Angular app?**
 
-**Level:** Beginner · [Topic chapter](questions/14-http.md#q326)
+**Level:** Beginner · [Expanded answer in chapter](questions/14-http.md#q326)
 
 **English:** HttpClient is available for injection by default from Angular 21 onward. Call provideHttpClient in application providers when configuring features such as interceptors or XSRF; Angular 22 defaults to fetch. Older Angular setups often require explicit provider registration. Use a service to own request contracts.
 
@@ -6851,7 +6851,7 @@ bootstrapApplication(App, { providers: [provideHttpClient()] });
 
 **What does HttpClient.get return?**
 
-**Level:** Beginner · [Topic chapter](questions/14-http.md#q327)
+**Level:** Beginner · [Expanded answer in chapter](questions/14-http.md#q327)
 
 **English:** It returns an observable of the configured response representation, usually the parsed body. Subscribing executes the request; passing a generic type does not validate the response payload.
 
@@ -6874,7 +6874,7 @@ courses$.subscribe((courses) => console.log(courses.length));
 
 **How do responseType and observe affect an HTTP request?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q328)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q328)
 
 **English:** responseType controls representation such as JSON, text, blob or ArrayBuffer. observe selects the body, full response or event stream; literal option typing helps TypeScript select the correct return type.
 
@@ -6898,7 +6898,7 @@ this.http
 
 **Why are HttpParams and HttpHeaders treated as immutable?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q329)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q329)
 
 **English:** Methods add/set/delete return new instances rather than modifying the existing object. Save the returned instance or build parameters using a supported object option.
 
@@ -6925,7 +6925,7 @@ console.log(params.get('page')); // '2'
 
 **How can you send repeated query values?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q330)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q330)
 
 **English:** Use multiple parameter append operations or an approved query representation; configure server decoding explicitly. Avoid inventing a delimiter that conflicts with the backend's documented API contract.
 
@@ -6947,7 +6947,7 @@ const params = new HttpParams().append('tag', 'angular').append('tag', 'rxjs');
 
 **What is an Angular HTTP interceptor?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q331)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q331)
 
 **English:** It handles requests/responses across clients, often adding authorized headers or tracking errors. Functional interceptors compose predictably; keep domain-specific decisions in the relevant API service.
 
@@ -6959,7 +6959,7 @@ const params = new HttpParams().append('tag', 'angular').append('tag', 'rxjs');
 
 **How are functional interceptors configured?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q332)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q332)
 
 **English:** Pass them through withInterceptors as a feature of provideHttpClient. Order matters because each interceptor wraps the subsequent chain and may modify the request or resulting events.
 
@@ -6988,7 +6988,7 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **Why must interceptors clone request metadata?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q333)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q333)
 
 **English:** HttpRequest and headers/params are immutable by design. Clone with specific changes to preserve the original and allow predictable retries; request body objects are not automatically deeply immutable.
 
@@ -7011,7 +7011,7 @@ export const trace: HttpInterceptorFn = (req, next) =>
 
 **What is HttpContext useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q334)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q334)
 
 **English:** It carries per-request metadata through the interceptor chain without necessarily transmitting it to the server. Define typed context tokens for policies such as deliberate cache bypass or retry choices.
 
@@ -7035,7 +7035,7 @@ this.http.get('/api/items', { context });
 
 **How might an auth interceptor avoid leaking credentials?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q335)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q335)
 
 **English:** Attach credentials only for known trusted API origins and intended requests. Do not send bearer tokens to arbitrary URLs or third-party image/analytics requests; verify user session and handling of cross-origin requests.
 
@@ -7047,7 +7047,7 @@ this.http.get('/api/items', { context });
 
 **How does Angular handle an HTTP non-success response?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q336)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q336)
 
 **English:** The observable normally emits an HttpErrorResponse through its error channel. Distinguish server status, client/network failures and parsing errors before mapping them into domain-friendly messages.
 
@@ -7059,7 +7059,7 @@ this.http.get('/api/items', { context });
 
 **How should an API service represent loading state?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q337)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q337)
 
 **English:** Expose state for the relevant request or operation rather than a shared boolean that any request can clear. A tagged loading/success/error model or request counter can express concurrent behavior.
 
@@ -7071,7 +7071,7 @@ this.http.get('/api/items', { context });
 
 **How can an in-progress request be canceled?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q338)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q338)
 
 **English:** Unsubscribing from an active request usually aborts the browser-side transport. Server-side processing may already have started, so cancellation is not equivalent to rolling back a mutation.
 
@@ -7095,7 +7095,7 @@ query$
 
 **What is an HTTP request idempotency requirement?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q339)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q339)
 
 **English:** Repeating an operation should not repeat unintended effects. Use server-supported idempotency keys for selected mutation workflows, especially payments and order creation, rather than trusting a frontend flag.
 
@@ -7107,7 +7107,7 @@ query$
 
 **How are file uploads constructed?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q340)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q340)
 
 **English:** Create FormData with files and required metadata, then POST it to an authorized endpoint. Let the browser establish the multipart boundary rather than manually setting an incompatible content-type header.
 
@@ -7131,7 +7131,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **Can every HttpClient backend observe upload progress?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q341)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q341)
 
 **English:** No: Angular 22's default fetch transport cannot report upload progress. For browser-only upload progress, configure provideHttpClient(withXhr()) and use observe: 'events' plus reportProgress. Avoid withXhr in SSR because of its server-side security and deprecation concerns; test real events before displaying a percentage.
 
@@ -7143,7 +7143,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **What is a CORS error in browser applications?**
 
-**Level:** Intermediate · [Topic chapter](questions/14-http.md#q342)
+**Level:** Intermediate · [Expanded answer in chapter](questions/14-http.md#q342)
 
 **English:** It is a browser cross-origin enforcement result, commonly because the response/preflight lacks allowed origin/header/method settings. Fix the server policy intentionally rather than disabling browser protections.
 
@@ -7155,7 +7155,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **How can an API service support response validation?**
 
-**Level:** Advanced · [Topic chapter](questions/14-http.md#q343)
+**Level:** Advanced · [Expanded answer in chapter](questions/14-http.md#q343)
 
 **English:** Accept unknown at the network boundary, validate against runtime shape/constraints and convert to domain types. Treat malformed payloads as controlled failures and include representative contract tests.
 
@@ -7167,7 +7167,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **Why avoid automatic token refresh retries for every HTTP error?**
 
-**Level:** Advanced · [Topic chapter](questions/14-http.md#q344)
+**Level:** Advanced · [Expanded answer in chapter](questions/14-http.md#q344)
 
 **English:** Only appropriate auth failures should initiate refresh, and refresh requests themselves must be excluded from recursive handling. Coordinate concurrent refreshes and clear session state if refresh fails.
 
@@ -7179,7 +7179,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **Ten API calls return 401 simultaneously. What is the safe refresh design?**
 
-**Level:** Scenario · [Topic chapter](questions/14-http.md#q345)
+**Level:** Scenario · [Expanded answer in chapter](questions/14-http.md#q345)
 
 **English:** Perform one coordinated refresh where the protocol supports it, hold or retry eligible requests after success, and stop/clear session after failure. Never create uncapped refresh loops or replay unsafe requests without policy.
 
@@ -7191,7 +7191,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **A GET endpoint returns success but the spinner never disappears. Where do you look?**
 
-**Level:** Scenario · [Topic chapter](questions/14-http.md#q346)
+**Level:** Scenario · [Expanded answer in chapter](questions/14-http.md#q346)
 
 **English:** Inspect subscription lifecycle, error/status mapping and finalization scope. A shared spinner may be held by another pending request or incorrect counter; test success, error and cancellation separately.
 
@@ -7203,7 +7203,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **An API is returning 429. What should the client do?**
 
-**Level:** Scenario · [Topic chapter](questions/14-http.md#q347)
+**Level:** Scenario · [Expanded answer in chapter](questions/14-http.md#q347)
 
 **English:** Honor the documented retry-after/rate-limit policy where available, throttle user-triggered requests and show a clear recovery message. Avoid aggressive automatic retries that worsen contention.
 
@@ -7215,7 +7215,7 @@ this.http.post('/api/upload', body).subscribe();
 
 **How do ETags help a frontend?**
 
-**Level:** Advanced · [Topic chapter](questions/14-http.md#q348)
+**Level:** Advanced · [Expanded answer in chapter](questions/14-http.md#q348)
 
 **English:** Conditional requests can ask whether a cached representation changed, reducing transfer when content is identical. Handle cache keys, validators and authenticated-data partitioning correctly; the server defines the policy.
 
@@ -7238,7 +7238,7 @@ GET /profile + If-None-Match: "v1" → 304 Not Modified
 
 **A page shows results from a previous signed-out user after login. What network-layer fix is needed?**
 
-**Level:** Scenario · [Topic chapter](questions/14-http.md#q349)
+**Level:** Scenario · [Expanded answer in chapter](questions/14-http.md#q349)
 
 **English:** Clear session-scoped state and caches on identity transition, cancel old requests or reject their stale completion, and authorize server responses by current identity. Avoid caching personalized data as cross-user shared content.
 
@@ -7250,7 +7250,7 @@ GET /profile + If-None-Match: "v1" → 304 Not Modified
 
 **How would you test an Angular HTTP service without real external network calls?**
 
-**Level:** Advanced · [Topic chapter](questions/14-http.md#q350)
+**Level:** Advanced · [Expanded answer in chapter](questions/14-http.md#q350)
 
 **English:** Use provideHttpClient followed by provideHttpClientTesting with HttpTestingController; assert URL, method, params and headers, flush controlled outcomes, and verify no outstanding requests remain.
 
@@ -7282,7 +7282,7 @@ mock.verify();
 
 **What is local component state?**
 
-**Level:** Beginner · [Topic chapter](questions/15-state.md#q351)
+**Level:** Beginner · [Expanded answer in chapter](questions/15-state.md#q351)
 
 **English:** State owned by one view, such as open/closed or selected tab. Keep it close to the view unless multiple features need a durable shared source.
 
@@ -7294,7 +7294,7 @@ mock.verify();
 
 **What is application state versus server state?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q352)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q352)
 
 **English:** Application state represents client behavior and selected UI values; server state is an externally authoritative resource with freshness and synchronization requirements. Avoid treating every remote response as an indefinitely valid local truth.
 
@@ -7306,7 +7306,7 @@ mock.verify();
 
 **What is a service-based state store?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q353)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q353)
 
 **English:** An injectable service privately owns state and exposes read-only signals/observables with intention-revealing methods. Scope the service according to its ownership and ensure consumers cannot mutate state references unexpectedly.
 
@@ -7336,7 +7336,7 @@ export class FavoritesStore {
 
 **What is normalized state?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q354)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q354)
 
 **English:** It stores entities by stable IDs with explicit ordering/relationships elsewhere. It simplifies updates and reduces inconsistent duplicate copies, but may be overkill for small view models.
 
@@ -7360,7 +7360,7 @@ const rows = ids.map((id) => entities[id as keyof typeof entities]);
 
 **Why distinguish derived state from stored state?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q355)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q355)
 
 **English:** Derived state can be recomputed from authoritative values, reducing duplicate updates and synchronization mistakes. Persist only independent facts or intentional user choices.
 
@@ -7385,7 +7385,7 @@ const total = computed(() =>
 
 **What are state transitions?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q356)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q356)
 
 **English:** They describe valid changes from one state to another in response to actions or events. Explicit transition rules make loading, success, failure and cancellation behavior easier to test.
 
@@ -7408,7 +7408,7 @@ idle → loading → success
 
 **When is a reducer appropriate?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q357)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q357)
 
 **English:** It represents deterministic state updates as pure functions given previous state and actions. This suits complex inspectable workflows; simply changing a single input might not warrant reducer infrastructure.
 
@@ -7432,7 +7432,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **What is NgRx Store's action model?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q358)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q358)
 
 **English:** Actions express domain events or intentions, reducers compute state changes, selectors derive values and effects coordinate side effects. Treat action payloads as explicit contracts; don't hide side effects in reducers.
 
@@ -7444,7 +7444,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **What is a selector?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q359)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q359)
 
 **English:** A selector obtains a specific or derived part of state, often memoized depending on the library API. It reduces coupling between components and state shape and should remain pure.
 
@@ -7456,7 +7456,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **What is an NgRx effect?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q360)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q360)
 
 **English:** It observes relevant events and coordinates external work, often producing further actions. Keep concurrency/operator choice aligned to domain semantics and map failures without terminating long-lived processing.
 
@@ -7468,7 +7468,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **When does a signal store fit an Angular feature?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q361)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q361)
 
 **English:** When feature state benefits from signal-based derived values and encapsulated update methods without a full global action store. Choose based on debugging, team conventions, lifecycle and complexity.
 
@@ -7480,7 +7480,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **Why should API caching have an explicit freshness policy?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q362)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q362)
 
 **English:** Server data may change outside the current client. Define TTL/revalidation, invalidation after writes, scope by user and error behavior to avoid presenting stale state as current.
 
@@ -7492,7 +7492,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **What is optimistic updating?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q363)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q363)
 
 **English:** The UI applies an expected change before the server confirms it, then reconciles with the outcome. Include rollback or conflict recovery and preserve authoritative server versions where needed.
 
@@ -7504,7 +7504,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **How do you handle conflicting updates from two browser tabs?**
 
-**Level:** Advanced · [Topic chapter](questions/15-state.md#q364)
+**Level:** Advanced · [Expanded answer in chapter](questions/15-state.md#q364)
 
 **English:** Consider backend revision/ETag checks and a deliberate conflict resolution policy. Browser communication may notify UI but cannot be the authoritative consistency mechanism for shared server records.
 
@@ -7516,7 +7516,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **What is a facade service?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q365)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q365)
 
 **English:** It offers a stable feature-facing API that hides details of underlying state or API orchestration. It helps separate views from implementation, provided it does not become an unstructured global service.
 
@@ -7528,7 +7528,7 @@ function reducer(count: number, action: 'increment' | 'reset') {
 
 **What is a presentation component versus a container?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q366)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q366)
 
 **English:** Presentation components focus on view rendering and user interaction through inputs/outputs; containers coordinate data and feature state. The distinction is a guideline, not a mandatory component hierarchy.
 
@@ -7551,7 +7551,7 @@ Container (loads data, saves) → input → Presentation component
 
 **When should URL state be preferred over global stores?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q367)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q367)
 
 **English:** When state changes navigation meaning or should survive reload/bookmark/share, such as a selected product, search or filters. Temporary dialog motion or secret data usually should not be stored in URLs.
 
@@ -7563,7 +7563,7 @@ Container (loads data, saves) → input → Presentation component
 
 **What is the appropriate use of localStorage for Angular state?**
 
-**Level:** Intermediate · [Topic chapter](questions/15-state.md#q368)
+**Level:** Intermediate · [Expanded answer in chapter](questions/15-state.md#q368)
 
 **English:** It can retain non-sensitive preferences or drafts on a device. Validate/version stored data and handle storage failure; avoid privileged credentials and private data that attackers/scripts or other local users could access.
 
@@ -7575,7 +7575,7 @@ Container (loads data, saves) → input → Presentation component
 
 **What risks accompany persisted global stores?**
 
-**Level:** Advanced · [Topic chapter](questions/15-state.md#q369)
+**Level:** Advanced · [Expanded answer in chapter](questions/15-state.md#q369)
 
 **English:** Old serialized shapes, cross-account leakage, unbounded storage and sensitive data exposure can all outlive app releases. Use versioned allowlists, migrations and account isolation, and respect consent policies.
 
@@ -7587,7 +7587,7 @@ Container (loads data, saves) → input → Presentation component
 
 **Two unrelated features both update the same global loading property. What design change helps?**
 
-**Level:** Scenario · [Topic chapter](questions/15-state.md#q370)
+**Level:** Scenario · [Expanded answer in chapter](questions/15-state.md#q370)
 
 **English:** Represent loading per feature/action or maintain an explicit request counter. Use selectors to compute a global busy view rather than letting competing requests blindly toggle a single boolean.
 
@@ -7599,7 +7599,7 @@ Container (loads data, saves) → input → Presentation component
 
 **A notification badge is stale after a modal marks a message read. How do you fix the architecture?**
 
-**Level:** Scenario · [Topic chapter](questions/15-state.md#q371)
+**Level:** Scenario · [Expanded answer in chapter](questions/15-state.md#q371)
 
 **English:** Have both consumers derive from one appropriately scoped state owner; write through an explicit feature operation and reconcile server responses. Do not maintain two unrelated copies of the unread count.
 
@@ -7611,7 +7611,7 @@ Container (loads data, saves) → input → Presentation component
 
 **How should an entity store handle deletion and references?**
 
-**Level:** Advanced · [Topic chapter](questions/15-state.md#q372)
+**Level:** Advanced · [Expanded answer in chapter](questions/15-state.md#q372)
 
 **English:** Remove or mark the entity according to domain rules, update related indexes/selections atomically, and define how missing references render safely. Use server transactions where cross-resource consistency requires them.
 
@@ -7623,7 +7623,7 @@ Container (loads data, saves) → input → Presentation component
 
 **An app consumes data with an eventual-consistency backend and reads stale results immediately after writes. What can the UI do?**
 
-**Level:** Scenario · [Topic chapter](questions/15-state.md#q373)
+**Level:** Scenario · [Expanded answer in chapter](questions/15-state.md#q373)
 
 **English:** Display pending or acknowledged state, reconcile with revisions and retry/revalidate within a bounded policy. Avoid misleading users into thinking a write failed solely because one subsequent read lagged.
 
@@ -7635,7 +7635,7 @@ Container (loads data, saves) → input → Presentation component
 
 **How do you compare NgRx, shared signals and component state in interviews?**
 
-**Level:** Advanced · [Topic chapter](questions/15-state.md#q374)
+**Level:** Advanced · [Expanded answer in chapter](questions/15-state.md#q374)
 
 **English:** Choose the simplest ownership suitable for the feature. Compare scale, concurrency/debugging, testing, ecosystem needs and team conventions rather than declaring a global store always necessary.
 
@@ -7647,7 +7647,7 @@ Container (loads data, saves) → input → Presentation component
 
 **A service used by one route unexpectedly retains another route's account data. Where is the state boundary wrong?**
 
-**Level:** Scenario · [Topic chapter](questions/15-state.md#q375)
+**Level:** Scenario · [Expanded answer in chapter](questions/15-state.md#q375)
 
 **English:** Inspect provider scope and cache identity, and reset/partition identity-dependent state across changes. Verify navigation, logout and old in-flight response isolation.
 
@@ -7661,7 +7661,7 @@ Container (loads data, saves) → input → Presentation component
 
 **What is code splitting?**
 
-**Level:** Beginner · [Topic chapter](questions/16-performance.md#q376)
+**Level:** Beginner · [Expanded answer in chapter](questions/16-performance.md#q376)
 
 **English:** It divides code into separately loadable chunks based on dynamic boundaries such as lazy routes. Users can fetch needed code first without loading every feature at startup.
 
@@ -7684,7 +7684,7 @@ await module.exportReport();
 
 **How do deferrable views differ from lazy routes?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q377)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q377)
 
 **English:** A defer block can postpone loading/rendering a portion of an existing route's template. Lazy routing defers a larger navigational feature; both can reduce startup cost if dependencies are eligible for splitting.
 
@@ -7696,7 +7696,7 @@ await module.exportReport();
 
 **What can trigger an @defer block?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q378)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q378)
 
 **English:** Supported triggers include combinations of idle, viewport, interaction, hover, timer, immediate or a when expression. Match triggers to user need and test keyboard/accessibility behavior.
 
@@ -7726,7 +7726,7 @@ await module.exportReport();
 
 **What is a defer placeholder?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q379)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q379)
 
 **English:** It renders while the deferred main content has not loaded. Use lightweight, stable-layout and accessible placeholder content that does not unexpectedly jump or hide essential text.
 
@@ -7752,7 +7752,7 @@ await module.exportReport();
 
 **How do defer loading and error blocks improve experience?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q380)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q380)
 
 **English:** Loading communicates pending deferred dependency retrieval; error provides a fallback if loading fails. Choose meaningful messages and retries according to the feature, not a blank layout.
 
@@ -7780,7 +7780,7 @@ await module.exportReport();
 
 **Why might a deferred component still appear in the eager bundle?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q381)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q381)
 
 **English:** It may be referenced eagerly outside a defer boundary or not meet lazy dependency criteria. Inspect actual generated chunks and imports rather than inferring splitting from template syntax alone.
 
@@ -7792,7 +7792,7 @@ await module.exportReport();
 
 **What does prefetching deferred dependencies change?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q382)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q382)
 
 **English:** It can fetch dependencies before the display trigger so the feature arrives sooner on demand. Extra speculative bandwidth may hurt limited connections; tune with measured usage.
 
@@ -7804,7 +7804,7 @@ await module.exportReport();
 
 **What is NgOptimizedImage designed to improve?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q383)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q383)
 
 **English:** It supplies image-loading and sizing guidance optimized for web performance, including priority/LCP handling and responsive configuration. Use explicit dimensions and appropriate loading settings rather than marking every image as priority.
 
@@ -7826,7 +7826,7 @@ await module.exportReport();
 
 **Why should a team track Largest Contentful Paint?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q384)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q384)
 
 **English:** It measures when the largest relevant content item becomes visible in a viewport. Investigate critical CSS, image loading, server latency and render work; one lab run does not represent all real users.
 
@@ -7838,7 +7838,7 @@ await module.exportReport();
 
 **What are Interaction to Next Paint and Cumulative Layout Shift?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q385)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q385)
 
 **English:** INP tracks responsiveness around user interactions; CLS reflects unexpected layout shifts. Reduce expensive callbacks and reserve layout space for dynamic assets, rather than optimizing network bytes alone.
 
@@ -7850,7 +7850,7 @@ await module.exportReport();
 
 **Why virtualize a list?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q386)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q386)
 
 **English:** Render only a window of visible items rather than thousands of DOM rows simultaneously. Use suitable scrolling/layout tools and test focus restoration, variable heights and accessibility as well as performance.
 
@@ -7862,7 +7862,7 @@ await module.exportReport();
 
 **How do Angular CLI budgets help?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q387)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q387)
 
 **English:** Build budgets can warn or fail based on configured asset sizes. They prevent unnoticed growth when monitored alongside user-centric measures; choose targets appropriate to the application and device audience.
 
@@ -7888,7 +7888,7 @@ await module.exportReport();
 
 **Why can large third-party dependencies defeat tree shaking?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q388)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q388)
 
 **English:** Side effects, broad imports or incompatible packaging may retain unused code. Import supported entry points and inspect bundle output; do not assume a shorter source line means a smaller bundle.
 
@@ -7900,7 +7900,7 @@ await module.exportReport();
 
 **What is differential performance across devices?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q389)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q389)
 
 **English:** Fast developer machines can conceal costly parsing, long tasks and memory use on low-end devices. Measure a representative mobile CPU/network and real-user data where available.
 
@@ -7912,7 +7912,7 @@ await module.exportReport();
 
 **What is source-map handling in production?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q390)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q390)
 
 **English:** Source maps help debug minified code but may expose source/structure. Configure publication and access deliberately according to security and monitoring requirements; never rely on minification to conceal secrets.
 
@@ -7924,7 +7924,7 @@ await module.exportReport();
 
 **Why should API paging be considered for very large tables?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q391)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q391)
 
 **English:** It limits transfer, parsing and client memory. Provide stable server sorting/filtering and clear pagination state; streaming or virtualization alone may not solve backend transfer cost.
 
@@ -7936,7 +7936,7 @@ await module.exportReport();
 
 **When can a Web Worker help an Angular app?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q392)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q392)
 
 **English:** It offloads expensive CPU work such as parsing or transformations from the main thread. Transfer and serialization have costs; workers cannot access ordinary DOM directly, and support SSR fallbacks where needed.
 
@@ -7959,7 +7959,7 @@ Main thread ← message event ← result
 
 **What does an Angular service worker offer?**
 
-**Level:** Intermediate · [Topic chapter](questions/16-performance.md#q393)
+**Level:** Intermediate · [Expanded answer in chapter](questions/16-performance.md#q393)
 
 **English:** It can cache configured app assets/data and coordinate version updates for supported HTTPS/browser deployments. It does not automatically provide correct offline semantics for every API or secure user-specific data.
 
@@ -7971,7 +7971,7 @@ Main thread ← message event ← result
 
 **How should a PWA cache private responses?**
 
-**Level:** Advanced · [Topic chapter](questions/16-performance.md#q394)
+**Level:** Advanced · [Expanded answer in chapter](questions/16-performance.md#q394)
 
 **English:** Default to no shared persistent caching of sensitive or personalized responses unless a reviewed offline design isolates and removes data safely. Cache policy must match authentication and privacy obligations.
 
@@ -7983,7 +7983,7 @@ Main thread ← message event ← result
 
 **Why is atomic deployment of HTML and chunks important?**
 
-**Level:** Advanced · [Topic chapter](questions/16-performance.md#q395)
+**Level:** Advanced · [Expanded answer in chapter](questions/16-performance.md#q395)
 
 **English:** Users running a previous entry point may still request old lazy chunks. Keep versioned assets available during rollout and ensure HTML points to a complete new build; handle failed lazy loads with an appropriate recovery path.
 
@@ -7995,7 +7995,7 @@ Main thread ← message event ← result
 
 **After deployment a lazy route fails with chunk-load errors. How would you diagnose?**
 
-**Level:** Scenario · [Topic chapter](questions/16-performance.md#q396)
+**Level:** Scenario · [Expanded answer in chapter](questions/16-performance.md#q396)
 
 **English:** Check stale entry HTML, service worker versioning, deleted chunks and CDN availability. Restore compatible assets and correct deployment/cache policy rather than merely telling users to clear all browser data.
 
@@ -8007,7 +8007,7 @@ Main thread ← message event ← result
 
 **A signal-based search feature performs full sorting on each keystroke. What optimizations fit?**
 
-**Level:** Scenario · [Topic chapter](questions/16-performance.md#q397)
+**Level:** Scenario · [Expanded answer in chapter](questions/16-performance.md#q397)
 
 **English:** Separate sorted data from the query so sorting happens only when its source changes. Debounce input with RxJS's debounceTime or, if evaluating an experimental API, Angular 22's debounced signal resource; its pending value may be the last resolved one. Measure CPU/latency and consider paging or workers.
 
@@ -8019,7 +8019,7 @@ Main thread ← message event ← result
 
 **An app becomes slower each time a component is opened. What do you investigate?**
 
-**Level:** Scenario · [Topic chapter](questions/16-performance.md#q398)
+**Level:** Scenario · [Expanded answer in chapter](questions/16-performance.md#q398)
 
 **English:** Capture memory and performance snapshots across repeated mounts, look for retained DOM, listeners, subscriptions and timers. Verify teardown effects and state reuse; compare same interaction over several cycles.
 
@@ -8031,7 +8031,7 @@ Main thread ← message event ← result
 
 **How do you distinguish compile-time optimization from runtime optimization?**
 
-**Level:** Advanced · [Topic chapter](questions/16-performance.md#q399)
+**Level:** Advanced · [Expanded answer in chapter](questions/16-performance.md#q399)
 
 **English:** Build optimization reduces delivered bytes and initialization costs; runtime optimization reduces work during real interactions. A smaller initial chunk can still render slowly, so measure each dimension separately.
 
@@ -8043,7 +8043,7 @@ Main thread ← message event ← result
 
 **A performance PR reduces screenshots by removing accessible labels and focus indicators. Is it acceptable?**
 
-**Level:** Scenario · [Topic chapter](questions/16-performance.md#q400)
+**Level:** Scenario · [Expanded answer in chapter](questions/16-performance.md#q400)
 
 **English:** No. Preserve semantic and accessibility contracts, then optimize avoidable scripting, layout or bytes. Include representative keyboard flows in regression tests to catch harmful trade-offs.
 
@@ -8057,7 +8057,7 @@ Main thread ← message event ← result
 
 **What is client-side rendering?**
 
-**Level:** Beginner · [Topic chapter](questions/17-ssr.md#q401)
+**Level:** Beginner · [Expanded answer in chapter](questions/17-ssr.md#q401)
 
 **English:** The browser loads scripts and builds the application view using client execution. It works well for many interactive screens but initial meaningful content may depend on script/network timing.
 
@@ -8079,7 +8079,7 @@ Browser requests shell → downloads JS → Angular renders content
 
 **What is server-side rendering?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q402)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q402)
 
 **English:** A server renders HTML for a request so initial content can arrive before browser initialization. SSR needs environment-appropriate code, data/privacy policy, and client integration for subsequent interaction.
 
@@ -8101,7 +8101,7 @@ Browser → server renders route HTML → HTML displayed → client bootstraps/h
 
 **What is prerendering?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q403)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q403)
 
 **English:** It builds HTML for chosen routes ahead of time, often at build or generation time. It is effective for fixed public pages but cannot generate a live per-user state for later unknown requests.
 
@@ -8123,7 +8123,7 @@ Build → render known route /about → static about/index.html → CDN
 
 **How can hybrid rendering benefit an Angular app?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q404)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q404)
 
 **English:** Choose suitable render modes per route: static public content, server-rendered dynamic public pages and client-rendered private interactive areas where appropriate. Consider caching and infrastructure rather than using one mode blindly.
 
@@ -8135,7 +8135,7 @@ Build → render known route /about → static about/index.html → CDN
 
 **What is hydration?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q405)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q405)
 
 **English:** It lets client Angular reuse existing server-rendered DOM and connect its interactive state rather than discarding and recreating everything. Consistency between initial server and client rendering is essential.
 
@@ -8159,7 +8159,7 @@ Client Angular attaches bindings and event listeners
 
 **What does incremental hydration change?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q406)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q406)
 
 **English:** It allows selected deferred parts of server-rendered content to become interactive at different times, based on supported triggers. Initial HTML can be present while certain JavaScript work waits; ensure users have clear interaction behavior.
 
@@ -8171,7 +8171,7 @@ Client Angular attaches bindings and event listeners
 
 **Why can direct DOM manipulation create hydration mismatch errors?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q407)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q407)
 
 **English:** Hydration expects a compatible DOM structure that Angular rendered on the server. Unmanaged node insertion/removal can alter what the client expects; use declarative rendering or documented browser-only integration timing.
 
@@ -8183,7 +8183,7 @@ Client Angular attaches bindings and event listeners
 
 **What is event replay useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q408)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q408)
 
 **English:** It can capture relevant early user interactions before hydration and replay them once the app is ready, improving perceived responsiveness. It does not make an unhydrated app fully interactive or solve duplicated server mutation logic.
 
@@ -8195,7 +8195,7 @@ Client Angular attaches bindings and event listeners
 
 **Why avoid referencing window and document blindly in a component?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q409)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q409)
 
 **English:** Server execution may not provide browser globals or equivalent behavior. Use platform-appropriate dependencies and browser-only render callbacks for actual DOM tasks.
 
@@ -8218,7 +8218,7 @@ afterNextRender(() => this.widget.initialize());
 
 **When might isPlatformBrowser be useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q410)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q410)
 
 **English:** It distinguishes the browser platform for truly browser-specific behavior. Do not conditionally change initial markup in a way that breaks hydration unless the server/client rendering design explicitly supports that.
 
@@ -8230,7 +8230,7 @@ afterNextRender(() => this.widget.initialize());
 
 **How should a browser-dependent third-party library be loaded for SSR?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q411)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q411)
 
 **English:** Avoid importing/evaluating browser-only code in server paths when unsafe. Dynamically load it in an appropriate browser lifecycle, then ensure fallback markup, teardown and hydration compatibility.
 
@@ -8242,7 +8242,7 @@ afterNextRender(() => this.widget.initialize());
 
 **What is transfer state useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q412)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q412)
 
 **English:** TransferState makes selected server-side data available from the initial HTML to the browser. Angular's HTTP transfer cache normally caches eligible GET, HEAD and QUERY reads; credentials and private/no-store/no-cache policies exclude requests in documented cases. Explicitly exclude personalized endpoints (for example transferCache: false), and never embed secrets or rely on this mechanism as a CDN privacy control.
 
@@ -8265,7 +8265,7 @@ return this.http.get('/api/profile', { transferCache: false });
 
 **What danger accompanies caching SSR HTML?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q413)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q413)
 
 **English:** A shared CDN cache could serve one user's personalized rendered content to another user. Use correct cache scope and no-store/private behavior for sensitive pages.
 
@@ -8287,7 +8287,7 @@ Cache-Control: private, no-store
 
 **How do deterministic IDs and timestamps support hydration?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q414)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q414)
 
 **English:** Server and client first-rendered structure should match. Random IDs and local timestamps can produce mismatches; pass explicit stable data or defer browser-dependent output until an appropriate point.
 
@@ -8309,7 +8309,7 @@ const itemId = 'course-' + course.id;
 
 **How is SEO affected by rendering strategy?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q415)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q415)
 
 **English:** SSR or prerender can expose meaningful HTML sooner to crawlers and social previews; CSR can still be indexed in some contexts. Content quality, URLs, metadata, crawlability and real accessibility matter more than claiming SSR guarantees rankings.
 
@@ -8321,7 +8321,7 @@ const itemId = 'course-' + course.id;
 
 **How should page titles and meta descriptions change with routes?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q416)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q416)
 
 **English:** Set them using suitable Angular Router/Title/Meta mechanisms and ensure SSR outputs correct page-specific metadata. Provide genuine descriptive text, not keyword stuffing.
 
@@ -8347,7 +8347,7 @@ this.meta.updateTag({
 
 **Why define canonical URLs on content pages?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q417)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q417)
 
 **English:** They identify the preferred address among duplicate or variant URLs. Keep canonical tags and sitemap/internal links consistent, especially with query states that do not represent unique content.
 
@@ -8359,7 +8359,7 @@ this.meta.updateTag({
 
 **How is a sitemap related to Angular routing?**
 
-**Level:** Intermediate · [Topic chapter](questions/17-ssr.md#q418)
+**Level:** Intermediate · [Expanded answer in chapter](questions/17-ssr.md#q418)
 
 **English:** The sitemap advertises relevant public canonical URLs to crawlers. Routes behind authentication, placeholders and parameterized variants do not all deserve entries; maintain verified reachable URLs.
 
@@ -8371,7 +8371,7 @@ this.meta.updateTag({
 
 **The page visually flashes when hydration begins. What might be wrong?**
 
-**Level:** Scenario · [Topic chapter](questions/17-ssr.md#q419)
+**Level:** Scenario · [Expanded answer in chapter](questions/17-ssr.md#q419)
 
 **English:** The client may recreate or materially alter initial DOM/CSS or lack matching transferred data. Inspect hydration diagnostics, asset/style loading and server/client initial content.
 
@@ -8383,7 +8383,7 @@ this.meta.updateTag({
 
 **SSR returns correct user data locally but another account gets it through a CDN. What is the first priority?**
 
-**Level:** Scenario · [Topic chapter](questions/17-ssr.md#q420)
+**Level:** Scenario · [Expanded answer in chapter](questions/17-ssr.md#q420)
 
 **English:** Stop shared caching of personalized HTML, invalidate affected caches and investigate the data exposure. Use request-scoped state and strict host/proxy/header trust for SSR; do not reconstruct trusted API destinations from arbitrary request headers. Verify two-account isolation before reenabling affected paths.
 
@@ -8395,7 +8395,7 @@ this.meta.updateTag({
 
 **Why should server rendering reach a stable state before serializing?**
 
-**Level:** Advanced · [Topic chapter](questions/17-ssr.md#q421)
+**Level:** Advanced · [Expanded answer in chapter](questions/17-ssr.md#q421)
 
 **English:** It must know when required async render work is complete. Long-running background tasks or incorrect pending-task registration can delay or prevent output; scope necessary work and clean up correctly.
 
@@ -8407,7 +8407,7 @@ this.meta.updateTag({
 
 **A route is prerendered at build yet its products must be current every minute. What should change?**
 
-**Level:** Scenario · [Topic chapter](questions/17-ssr.md#q422)
+**Level:** Scenario · [Expanded answer in chapter](questions/17-ssr.md#q422)
 
 **English:** Evaluate runtime SSR, periodic regeneration under the hosting platform, or an interactive refresh UI based on freshness requirements. Do not label build-time output as live server data.
 
@@ -8419,7 +8419,7 @@ this.meta.updateTag({
 
 **How do hybrid deployments interact with GitHub Pages?**
 
-**Level:** Advanced · [Topic chapter](questions/17-ssr.md#q423)
+**Level:** Advanced · [Expanded answer in chapter](questions/17-ssr.md#q423)
 
 **English:** GitHub Pages serves static assets, including compatible static/prerendered outputs, but not an arbitrary Angular Node SSR process. Host required server rendering/API on an appropriate server platform or use static client functionality honestly.
 
@@ -8431,7 +8431,7 @@ this.meta.updateTag({
 
 **An application reads localStorage during SSR and crashes. What is a better design?**
 
-**Level:** Scenario · [Topic chapter](questions/17-ssr.md#q424)
+**Level:** Scenario · [Expanded answer in chapter](questions/17-ssr.md#q424)
 
 **English:** Abstract storage behind a platform-aware service, supply safe server behavior and initialize browser-only preferences at the right lifecycle. Avoid changing server-rendered structure unexpectedly during hydration.
 
@@ -8443,7 +8443,7 @@ this.meta.updateTag({
 
 **How would you verify SSR and hydration after migration?**
 
-**Level:** Advanced · [Topic chapter](questions/17-ssr.md#q425)
+**Level:** Advanced · [Expanded answer in chapter](questions/17-ssr.md#q425)
 
 **English:** Check actual initial HTML for meaningful content, capture hydration diagnostics and verify interactions before/after hydration. Test multiple routes, browser-only integrations, errors, cache isolation and production deployment, not just a local screenshot.
 
@@ -8457,7 +8457,7 @@ this.meta.updateTag({
 
 **What is a unit test in Angular development?**
 
-**Level:** Beginner · [Topic chapter](questions/18-testing.md#q426)
+**Level:** Beginner · [Expanded answer in chapter](questions/18-testing.md#q426)
 
 **English:** It tests a focused behavior of a function, class or collaboration under controlled inputs. It should not depend on an external real API or on unrelated production services.
 
@@ -8469,7 +8469,7 @@ this.meta.updateTag({
 
 **How does integration testing differ from unit testing?**
 
-**Level:** Beginner · [Topic chapter](questions/18-testing.md#q427)
+**Level:** Beginner · [Expanded answer in chapter](questions/18-testing.md#q427)
 
 **English:** Integration tests prove selected pieces work together, for instance a real template with real child directives and mocked HTTP. They are broader than logic-only tests but narrower than a full deployed browser journey.
 
@@ -8481,7 +8481,7 @@ this.meta.updateTag({
 
 **What is end-to-end testing?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q428)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q428)
 
 **English:** It drives the user-facing application through realistic flows using browser automation and suitable backend/test data. It validates integrations, but use smaller tests for precise failure localization and fast feedback.
 
@@ -8493,7 +8493,7 @@ this.meta.updateTag({
 
 **What is TestBed used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q429)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q429)
 
 **English:** It configures an Angular testing environment with template imports, providers and overrides. It can instantiate tested services or components using Angular DI mechanisms instead of hand-constructing a complex dependency tree.
 
@@ -8518,7 +8518,7 @@ const service = TestBed.inject(Api);
 
 **What does ComponentFixture provide?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q430)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q430)
 
 **English:** It exposes a component instance plus test-oriented rendering/DOM and stabilization methods. It helps test behavior through visible interactions and lifecycle, not just class fields.
 
@@ -8530,7 +8530,7 @@ const service = TestBed.inject(Api);
 
 **What should a component test assert first?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q431)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q431)
 
 **English:** Prefer user-observable text, accessible names, disabled state and emitted actions for relevant interactions. Avoid overcoupling assertions to internal methods or incidental template structure.
 
@@ -8542,7 +8542,7 @@ const service = TestBed.inject(Api);
 
 **How do you test standalone components in TestBed?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q432)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q432)
 
 **English:** Include the component in imports and provide required services or test doubles; configure overrides before creating its fixture. Use a focused test setup representative of actual ownership.
 
@@ -8567,7 +8567,7 @@ const fixture = TestBed.createComponent(CourseCard);
 
 **What is a component harness?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q433)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q433)
 
 **English:** It offers a supported way to interact with a UI component through a stable behavioral abstraction rather than brittle DOM selectors. It is useful for shared libraries and Angular Material/CDK tests.
 
@@ -8579,7 +8579,7 @@ const fixture = TestBed.createComponent(CourseCard);
 
 **Why is an accessibility role locator preferable to a CSS class in UI tests?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q434)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q434)
 
 **English:** It often selects based on the actual user-facing semantic contract. CSS classes may change for styling without affecting behavior, making tests fragile and less accessible.
 
@@ -8591,7 +8591,7 @@ const fixture = TestBed.createComponent(CourseCard);
 
 **When should a test use a spy instead of a fake implementation?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q435)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q435)
 
 **English:** A spy verifies calls or controls specific collaborator responses; a fake simulates meaningful behavior of a contract. Choose the smallest double that reveals user-visible correctness without overfitting invocation counts.
 
@@ -8603,7 +8603,7 @@ const fixture = TestBed.createComponent(CourseCard);
 
 **How can you verify an Angular service's error handling?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q436)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q436)
 
 **English:** Inject or supply a controllable collaborator that returns failure, assert the resulting typed error state, and verify the service can recover if that is part of its contract.
 
@@ -8615,7 +8615,7 @@ const fixture = TestBed.createComponent(CourseCard);
 
 **How do HttpTestingController methods help?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q437)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q437)
 
 **English:** expectOne/match locate outstanding request expectations, flush controls outcomes, and verify ensures no unhandled requests remain. Assert actual method/body/auth policy instead of allowing any matching URL.
 
@@ -8627,7 +8627,7 @@ const fixture = TestBed.createComponent(CourseCard);
 
 **How do you test a reactive form without rendering it?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q438)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q438)
 
 **English:** Create its typed form controls or invoke a pure form factory, set values and check group/field errors and status. Add component tests for displayed messages and submission interactions.
 
@@ -8652,7 +8652,7 @@ console.assert(field.valid);
 
 **How should RxJS timing be tested?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q439)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q439)
 
 **English:** Use a virtual scheduler such as TestScheduler to control time, assert emissions and subscriptions, and cover cancellation/ordering. Avoid real sleeps that depend on machine/network speed.
 
@@ -8664,7 +8664,7 @@ console.assert(field.valid);
 
 **How do you test signal computed values?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q440)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q440)
 
 **English:** Change source signals and read the computed result, testing dynamic dependencies and invalidation behavior. Keep effect/component scheduler tests separate when behavior depends on Angular stabilization.
 
@@ -8692,7 +8692,7 @@ assert.equal(square(), 16);
 
 **How should the Angular 22 test stack be selected?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q441)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q441)
 
 **English:** Current Angular docs designate Vitest as the primary runner after its stable Angular 21 integration. Existing Jest/Karma setups may be encountered in migrations; use the project's supported configuration and verify version-specific capabilities.
 
@@ -8704,7 +8704,7 @@ assert.equal(square(), 16);
 
 **Why is fixture.whenStable useful?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q442)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q442)
 
 **English:** It waits for stability according to fixture/application scheduling. Await it when verifying scheduled rendering behavior instead of blindly assuming synchronous completion after an asynchronous event.
 
@@ -8716,7 +8716,7 @@ assert.equal(square(), 16);
 
 **What is a zoneless testing caveat with fakeAsync?**
 
-**Level:** Intermediate · [Topic chapter](questions/18-testing.md#q443)
+**Level:** Intermediate · [Expanded answer in chapter](questions/18-testing.md#q443)
 
 **English:** Legacy fakeAsync utilities are tied to zone-based integration; verify the chosen runner/setup supports them. For modern tests prefer runner-controlled timers, async awaits and deterministic observable testing as appropriate.
 
@@ -8728,7 +8728,7 @@ assert.equal(square(), 16);
 
 **What should code coverage percentages not be confused with?**
 
-**Level:** Advanced · [Topic chapter](questions/18-testing.md#q444)
+**Level:** Advanced · [Expanded answer in chapter](questions/18-testing.md#q444)
 
 **English:** Execution coverage does not demonstrate good assertions, realistic edge cases or correct requirements. Combine coverage signals with branch cases, mutation/regression checks and representative user scenarios.
 
@@ -8740,7 +8740,7 @@ assert.equal(square(), 16);
 
 **A flaky test passes after adding a two-second sleep. How do you fix it?**
 
-**Level:** Scenario · [Topic chapter](questions/18-testing.md#q445)
+**Level:** Scenario · [Expanded answer in chapter](questions/18-testing.md#q445)
 
 **English:** Identify the true completion condition such as rendered state, resolved mocked request or navigation. Wait explicitly for that condition with a bounded timeout and remove wall-clock dependencies where possible.
 
@@ -8764,7 +8764,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **A mocked API returns success for every request, hiding a broken URL. What should change?**
 
-**Level:** Scenario · [Topic chapter](questions/18-testing.md#q446)
+**Level:** Scenario · [Expanded answer in chapter](questions/18-testing.md#q446)
 
 **English:** Assert the expected endpoint, request method, query/body details and response contract. Fail unexpected requests and exercise error cases so the test catches integration mistakes.
 
@@ -8776,7 +8776,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **A component test accesses a private method to check a sorting algorithm. What would be better?**
 
-**Level:** Scenario · [Topic chapter](questions/18-testing.md#q447)
+**Level:** Scenario · [Expanded answer in chapter](questions/18-testing.md#q447)
 
 **English:** Extract the algorithm as a pure function if it warrants independent logic testing, and verify sorted visible rows through the component API. Tests should allow internal refactoring without needless failure.
 
@@ -8788,7 +8788,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **How should a CI pipeline verify Angular interview code samples?**
 
-**Level:** Advanced · [Topic chapter](questions/18-testing.md#q448)
+**Level:** Advanced · [Expanded answer in chapter](questions/18-testing.md#q448)
 
 **English:** Pin compatible dependencies, run the lockfile install, compile templates strictly, execute deterministic tests and validate docs links/IDs. Clearly identify code samples that are illustrative only versus compiled and tested.
 
@@ -8800,7 +8800,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **A production error only occurs in an optimized build. What is your next step?**
 
-**Level:** Scenario · [Topic chapter](questions/18-testing.md#q449)
+**Level:** Scenario · [Expanded answer in chapter](questions/18-testing.md#q449)
 
 **English:** Reproduce with a production-like build and configuration, preserve stack traces/source-map policy and inspect differences in lazy assets, minification and environment values. Add a regression that covers the actual failure condition.
 
@@ -8812,7 +8812,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **How do you decide which Angular bugs require browser tests?**
 
-**Level:** Advanced · [Topic chapter](questions/18-testing.md#q450)
+**Level:** Advanced · [Expanded answer in chapter](questions/18-testing.md#q450)
 
 **English:** If behavior depends on actual focus, layout, network/SSR or hydration integration, use browser-level coverage. Pure calculations, state transitions and validator rules generally benefit from faster unit tests.
 
@@ -8826,7 +8826,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **What is cross-site scripting?**
 
-**Level:** Beginner · [Topic chapter](questions/19-security-accessibility.md#q451)
+**Level:** Beginner · [Expanded answer in chapter](questions/19-security-accessibility.md#q451)
 
 **English:** It is execution of attacker-controlled code in a trusted browser origin. Keep untrusted data in safe bindings, avoid unnecessary HTML injection, apply server validation and deploy suitable defense-in-depth policies.
 
@@ -8838,7 +8838,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **How does Angular reduce injection risk in ordinary bindings?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q452)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q452)
 
 **English:** It treats interpolation as text and sanitizes supported security contexts in template bindings. That does not make every URL, DOM operation, direct third-party library or backend endpoint automatically safe.
 
@@ -8860,7 +8860,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **What is DomSanitizer used for?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q453)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q453)
 
 **English:** It helps enforce context-specific trust handling for values used in sensitive bindings. Bypass methods declare that a value is trusted rather than sanitizing untrusted content; use them only after documented review.
 
@@ -8872,7 +8872,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **A user pastes HTML containing an event handler into a comment. How should it be displayed?**
 
-**Level:** Scenario · [Topic chapter](questions/19-security-accessibility.md#q454)
+**Level:** Scenario · [Expanded answer in chapter](questions/19-security-accessibility.md#q454)
 
 **English:** Render it as ordinary escaped text by default or use a reviewed HTML sanitization policy if rich text is required. Never bypass trust checks to make arbitrary user-generated markup display.
 
@@ -8894,7 +8894,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **Why is an arbitrary script/resource URL especially risky?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q455)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q455)
 
 **English:** It can load executable code into the application's trusted browser context. Restrict resource origins and reviewed allowlists; do not promise sanitization can turn an arbitrary code URL into safe executable code.
 
@@ -8906,7 +8906,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **How does a Content Security Policy improve defense in depth?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q456)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q456)
 
 **English:** It limits allowed sources and execution patterns, reducing impact of some injection attacks. Test a carefully scoped policy with Angular build/runtime needs and avoid broad unsafe exemptions without justification.
 
@@ -8918,7 +8918,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **What are Trusted Types useful for?**
 
-**Level:** Advanced · [Topic chapter](questions/19-security-accessibility.md#q457)
+**Level:** Advanced · [Expanded answer in chapter](questions/19-security-accessibility.md#q457)
 
 **English:** Where browser support and policy configuration permit, they restrict dangerous DOM sinks to approved type-producing policies. Combine them with safer bindings and review any policy creation to prevent treating all strings as trusted.
 
@@ -8930,7 +8930,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **What is cross-site request forgery?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q458)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q458)
 
 **English:** It abuses a browser's automatically sent credentials to make unintended requests from another origin. Use server-protected XSRF controls such as validated tokens and appropriate cookie policy, with frontend cooperation.
 
@@ -8942,7 +8942,7 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **How does Angular's XSRF support relate to backend protection?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q459)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q459)
 
 **English:** Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF-TOKEN header to eligible mutating relative or same-origin requests; GET, HEAD and QUERY do not receive it. The token cookie must be readable to the client, unlike an HttpOnly session cookie. The server must issue and validate the token, and cross-origin clients require an explicit security design.
 
@@ -8972,7 +8972,7 @@ export const providers = [
 
 **What is an HttpOnly cookie useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q460)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q460)
 
 **English:** It restricts JavaScript access to a cookie, reducing certain token theft paths. It remains subject to cookie rules and CSRF considerations; use secure transport and appropriate SameSite settings.
 
@@ -8984,7 +8984,7 @@ export const providers = [
 
 **Why is frontend role checking insufficient for authorization?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q461)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q461)
 
 **English:** A user controls their browser and can invoke backend endpoints without Angular. Backend authorization must enforce verified user/resource permissions for every protected operation.
 
@@ -8996,7 +8996,7 @@ export const providers = [
 
 **A route guard redirects non-admin users, but a direct API request succeeds. What is the defect?**
 
-**Level:** Scenario · [Topic chapter](questions/19-security-accessibility.md#q462)
+**Level:** Scenario · [Expanded answer in chapter](questions/19-security-accessibility.md#q462)
 
 **English:** Server authorization is missing or incorrect. Fix endpoint access control, test unauthorized resource requests and review affected data access; guard changes alone do not correct the vulnerability.
 
@@ -9008,7 +9008,7 @@ export const providers = [
 
 **A GitHub demo contains a real payment API secret inside environment.ts. What should happen?**
 
-**Level:** Scenario · [Topic chapter](questions/19-security-accessibility.md#q463)
+**Level:** Scenario · [Expanded answer in chapter](questions/19-security-accessibility.md#q463)
 
 **English:** Treat the secret as exposed; revoke/rotate it through authorized channels and remove it from public output/repo history as appropriate. Use backend secrets for privileged calls and reviewed public/demo configuration only.
 
@@ -9020,7 +9020,7 @@ export const providers = [
 
 **What is semantic HTML's role in accessibility?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q464)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q464)
 
 **English:** Native buttons, headings, landmarks and labeled controls supply well-tested keyboard and assistive semantics. Prefer them before creating div-based equivalents with custom ARIA and event handlers.
 
@@ -9043,7 +9043,7 @@ export const providers = [
 
 **How is a keyboard focus trap useful in modals?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q465)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q465)
 
 **English:** It keeps Tab navigation within a truly modal dialog while open, then returns focus appropriately after closure. Include Escape/close behavior and an accessible name; do not trap focus in ordinary nonmodal content.
 
@@ -9055,7 +9055,7 @@ export const providers = [
 
 **How can an input receive an accessible name?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q466)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q466)
 
 **English:** Connect a visible label through for/id or use an appropriate accessible naming technique. Placeholder text alone is not a reliable label and should not replace instructions.
 
@@ -9079,7 +9079,7 @@ export const providers = [
 
 **What is aria-live appropriate for?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q467)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q467)
 
 **English:** It announces meaningful status changes that might otherwise be missed by assistive technology. Keep announcements concise and rate-limited, especially for frequent updates such as search results.
 
@@ -9101,7 +9101,7 @@ export const providers = [
 
 **Why preserve visible focus indicators?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q468)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q468)
 
 **English:** They show keyboard users where actions occur and support orientation. Style them with adequate contrast rather than removing outlines without an equivalent accessible replacement.
 
@@ -9126,7 +9126,7 @@ button:focus-visible {
 
 **What does internationalization mean for Angular templates?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q469)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q469)
 
 **English:** It prepares text and locale-sensitive formatting to support multiple languages and regions. Use the documented i18n tooling, extraction and locale data rather than joining translated fragments manually.
 
@@ -9148,7 +9148,7 @@ button:focus-visible {
 
 **How can localization change layout?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q470)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q470)
 
 **English:** Translations may be longer, text direction may differ, and date/currency/number formats vary. Test long strings, narrow screens and RTL rather than assuming English visual dimensions.
 
@@ -9160,7 +9160,7 @@ button:focus-visible {
 
 **Why avoid building translatable sentences from word fragments?**
 
-**Level:** Intermediate · [Topic chapter](questions/19-security-accessibility.md#q471)
+**Level:** Intermediate · [Expanded answer in chapter](questions/19-security-accessibility.md#q471)
 
 **English:** Languages differ in word order, plural and gender rules. Translate complete message units with appropriate placeholders and ICU-style variants using documented tooling.
 
@@ -9172,7 +9172,7 @@ button:focus-visible {
 
 **A custom button works by clicking but not pressing Enter or Space. How do you fix it?**
 
-**Level:** Scenario · [Topic chapter](questions/19-security-accessibility.md#q472)
+**Level:** Scenario · [Expanded answer in chapter](questions/19-security-accessibility.md#q472)
 
 **English:** Prefer a native button with proper type; implement custom keyboard semantics only when necessary and test focus, activation and disabled behavior across input methods.
 
@@ -9194,7 +9194,7 @@ button:focus-visible {
 
 **A role-sensitive navigation hides links but still flashes admin content on initial load. What improvements are necessary?**
 
-**Level:** Scenario · [Topic chapter](questions/19-security-accessibility.md#q473)
+**Level:** Scenario · [Expanded answer in chapter](questions/19-security-accessibility.md#q473)
 
 **English:** Start from an unknown-auth state and render authorized data only after verified identity/capability. Protect SSR responses and backend access; ensure cached and previous-session state cannot leak through during transition.
 
@@ -9206,7 +9206,7 @@ button:focus-visible {
 
 **How should analytics event payloads be designed?**
 
-**Level:** Advanced · [Topic chapter](questions/19-security-accessibility.md#q474)
+**Level:** Advanced · [Expanded answer in chapter](questions/19-security-accessibility.md#q474)
 
 **English:** Send only needed, consent-appropriate fields, avoid raw credentials/private answers or sensitive identifiers, and follow retention/access policy. Client events are untrusted measurements and should not be authoritative for financial or permission decisions.
 
@@ -9218,7 +9218,7 @@ button:focus-visible {
 
 **How would you verify accessibility and security beyond one automated scanner?**
 
-**Level:** Advanced · [Topic chapter](questions/19-security-accessibility.md#q475)
+**Level:** Advanced · [Expanded answer in chapter](questions/19-security-accessibility.md#q475)
 
 **English:** Use automated checks plus keyboard/screen-reader walkthroughs, threat modeling, authorization tests, content-policy review and realistic error handling. Scanners help detect symptoms but cannot certify every behavior or privacy boundary.
 
@@ -9232,7 +9232,7 @@ button:focus-visible {
 
 **What role do NgModules still have in an Angular interview?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q476)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q476)
 
 **English:** Legacy applications and some libraries use declarations, imports, exports and module providers. Explain their purpose and standalone interoperability; modern standalone-first architecture need not construct new NgModules for ordinary features.
 
@@ -9244,7 +9244,7 @@ button:focus-visible {
 
 **What is the role of NgModule declarations?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q477)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q477)
 
 **English:** They associate non-standalone component/directive/pipe definitions with a module. Standalone definitions are imported rather than declared; declarations belong to an appropriate owner.
 
@@ -9267,7 +9267,7 @@ export class LegacyUiModule {}
 
 **What is an NgModule export?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q478)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q478)
 
 **English:** It makes selected declarables visible to consumers that import the module. It is not equivalent to arbitrary JavaScript exports or application-wide provider registration.
 
@@ -9279,7 +9279,7 @@ export class LegacyUiModule {}
 
 **What are CommonModule and BrowserModule associated with?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q479)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q479)
 
 **English:** CommonModule supplies common template declarables in older or module-based code; BrowserModule historically provides browser app bootstrap essentials in the root module. In standalone applications use granular imports/provider APIs rather than importing BrowserModule everywhere.
 
@@ -9291,7 +9291,7 @@ export class LegacyUiModule {}
 
 **What was the purpose of forRoot/forChild patterns?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q480)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q480)
 
 **English:** They distinguished root provider configuration from additional declarations/child route registrations in module designs. Current provider functions often express these boundaries without relying on a module convention.
 
@@ -9303,7 +9303,7 @@ export class LegacyUiModule {}
 
 **How may importProvidersFrom help migration?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q481)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q481)
 
 **English:** It extracts providers from compatible NgModule-based configurations into an environment provider context. It does not make all module template declarables visible; use proper imports separately.
 
@@ -9325,7 +9325,7 @@ bootstrapApplication(App, { providers: [importProvidersFrom(LegacyCoreModule)] }
 
 **How can NgModule-based apps migrate to standalone?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q482)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q482)
 
 **English:** Use official migration tooling in small reviewed steps, convert declarations/import scopes, move bootstrap providers and test routes, DI scopes and library integration. Keep working hybrid code during transition where useful.
 
@@ -9337,7 +9337,7 @@ bootstrapApplication(App, { providers: [importProvidersFrom(LegacyCoreModule)] }
 
 **How should old structural directives be migrated to modern control-flow syntax?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q483)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q483)
 
 **English:** Use the official control-flow migration where supported, inspect tracking expressions, alias scopes and template references, and verify behavior. Follow each installed version's deprecation/removal policy rather than applying a blanket claim to every release.
 
@@ -9362,7 +9362,7 @@ bootstrapApplication(App, { providers: [importProvidersFrom(LegacyCoreModule)] }
 
 **How can old decorator inputs migrate to signal inputs?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q484)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q484)
 
 **English:** Use migration tools where appropriate, change consumers to read signal values, and inspect any code that wrote to input properties directly. Preserve public aliases/transforms and template compatibility during rollout.
 
@@ -9386,7 +9386,7 @@ name = input.required<string>();
 
 **How should an Angular 19 project be upgraded to 22?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q485)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q485)
 
 **English:** Use the official Update Guide and step through individual major versions with compatible dependency ranges, migrations and tests. Do not simply overwrite package versions or resolve incompatible peers by forcing install.
 
@@ -9409,7 +9409,7 @@ ng update @angular/core@20 @angular/cli@20
 
 **Why should Angular and TypeScript upgrades be planned together?**
 
-**Level:** Advanced · [Topic chapter](questions/20-architecture-migrations.md#q486)
+**Level:** Advanced · [Expanded answer in chapter](questions/20-architecture-migrations.md#q486)
 
 **English:** The Angular compiler supports a finite TypeScript range; independent newest releases may not be compatible. Consult the official version matrix and dependency lockfiles, then validate strict compilation and tests.
 
@@ -9421,7 +9421,7 @@ ng update @angular/core@20 @angular/cli@20
 
 **What is a deprecated API versus a removed API?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q487)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q487)
 
 **English:** Deprecated means supported for a transition period subject to the documented policy; removed means it is no longer available. Plan migrations while the deprecated API works rather than waiting for an urgent breaking release.
 
@@ -9433,7 +9433,7 @@ ng update @angular/core@20 @angular/cli@20
 
 **How do experimental and developer-preview APIs differ from stable APIs?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q488)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q488)
 
 **English:** Preview features can change before normal compatibility expectations apply. Check their exact maturity for the target Angular release and isolate integrations so later revisions do not require pervasive rewrites.
 
@@ -9445,7 +9445,7 @@ ng update @angular/core@20 @angular/cli@20
 
 **What is a library public API file?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q489)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q489)
 
 **English:** It defines intended public exports that consumers can import and rely upon. Avoid coupling customers to deep internal paths; changing or removing a published API may require versioned migration.
 
@@ -9467,7 +9467,7 @@ export { CourseCard } from './lib/course-card';
 
 **Why declare Angular framework packages as library peer dependencies?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q490)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q490)
 
 **English:** A reusable library should normally use the host application's compatible Angular instance rather than bundle a conflicting framework copy. Peer constraints communicate supported ranges and should be tested.
 
@@ -9491,7 +9491,7 @@ export { CourseCard } from './lib/course-card';
 
 **What is partial compilation for published Angular libraries?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q491)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q491)
 
 **English:** It emits a stable intermediate form intended for the consuming Angular build to complete. Use official library packaging tooling and verify current compatibility guarantees when distributing through npm.
 
@@ -9503,7 +9503,7 @@ export { CourseCard } from './lib/course-card';
 
 **What is a feature-first project structure?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q492)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q492)
 
 **English:** Group related views, state, services, types and tests around feature boundaries rather than spreading every file into global component/service directories. Add shared infrastructure only after clear reuse needs emerge.
 
@@ -9528,7 +9528,7 @@ shared/   (reusable UI and utilities)
 
 **How can a typed service boundary avoid tight component coupling?**
 
-**Level:** Intermediate · [Topic chapter](questions/20-architecture-migrations.md#q493)
+**Level:** Intermediate · [Expanded answer in chapter](questions/20-architecture-migrations.md#q493)
 
 **English:** Expose domain-oriented data and operations with explicit state/error contracts. Components render and initiate actions without depending on implementation details such as raw transport or storage decisions.
 
@@ -9552,7 +9552,7 @@ interface CourseRepository {
 
 **What is micro-frontend complexity that Angular teams should consider?**
 
-**Level:** Advanced · [Topic chapter](questions/20-architecture-migrations.md#q494)
+**Level:** Advanced · [Expanded answer in chapter](questions/20-architecture-migrations.md#q494)
 
 **English:** Independent deployment may help large teams but introduces shared dependency, versioning, routing, authentication and design consistency concerns. Use it only when organizational boundaries justify operational cost.
 
@@ -9564,7 +9564,7 @@ interface CourseRepository {
 
 **A shared library bundles a second Angular copy and injection misbehaves. What should you inspect?**
 
-**Level:** Scenario · [Topic chapter](questions/20-architecture-migrations.md#q495)
+**Level:** Scenario · [Expanded answer in chapter](questions/20-architecture-migrations.md#q495)
 
 **English:** Check peer dependency configuration, package build output and dependency resolution. Align compatible framework versions and public entry points rather than masking injector errors with duplicates.
 
@@ -9576,7 +9576,7 @@ interface CourseRepository {
 
 **A lazy feature imports every shared UI component through one barrel. What is the risk?**
 
-**Level:** Scenario · [Topic chapter](questions/20-architecture-migrations.md#q496)
+**Level:** Scenario · [Expanded answer in chapter](questions/20-architecture-migrations.md#q496)
 
 **English:** Broad exports or side effects may cause extra code to load or hide accidental dependency cycles. Inspect actual bundles, use focused public entry points and enforce feature dependency rules.
 
@@ -9588,7 +9588,7 @@ interface CourseRepository {
 
 **A migration removes ZoneJS but a unit test passes even though the browser UI is stale. Why?**
 
-**Level:** Scenario · [Topic chapter](questions/20-architecture-migrations.md#q497)
+**Level:** Scenario · [Expanded answer in chapter](questions/20-architecture-migrations.md#q497)
 
 **English:** Manual fixture detection may hide missing notification paths that production needs. Test interactions with actual scheduling and awaited stabilization, then migrate affected field updates to supported notifications.
 
@@ -9600,7 +9600,7 @@ interface CourseRepository {
 
 **How should GitHub contributions to a question bank be reviewed?**
 
-**Level:** Advanced · [Topic chapter](questions/20-architecture-migrations.md#q498)
+**Level:** Advanced · [Expanded answer in chapter](questions/20-architecture-migrations.md#q498)
 
 **English:** Check correctness against official docs and target versions, require a minimal reproducible example when claiming behavior, prevent duplicate/filler entries and clarify sources/license. Review changes to published answers as carefully as code.
 
@@ -9612,7 +9612,7 @@ interface CourseRepository {
 
 **An interviewer asks whether Angular is always better than React. What is a balanced answer?**
 
-**Level:** Scenario · [Topic chapter](questions/20-architecture-migrations.md#q499)
+**Level:** Scenario · [Expanded answer in chapter](questions/20-architecture-migrations.md#q499)
 
 **English:** Angular integrates a prescribed application stack and conventions; React provides a different UI model with many ecosystem choices. Match team experience, project requirements and maintenance needs, not framework loyalty.
 
@@ -9624,7 +9624,7 @@ interface CourseRepository {
 
 **How can a senior engineer prove a migrated Angular feature is production-ready?**
 
-**Level:** Advanced · [Topic chapter](questions/20-architecture-migrations.md#q500)
+**Level:** Advanced · [Expanded answer in chapter](questions/20-architecture-migrations.md#q500)
 
 **English:** Demonstrate compatible dependency versions, passing targeted and broad tests, measured bundle/runtime behavior, correct accessibility and security, deployment/rollback readiness and monitoring. Separate tested evidence from planned work.
 
@@ -9638,7 +9638,7 @@ interface CourseRepository {
 
 **Why did Angular 22 rename ChangeDetectionStrategy.Default to Eager?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q501)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q501)
 
 **English:** The old name no longer describes the default selection, which is OnPush in v22. Eager explicitly opts into eager view checking; the deprecated Default alias remains for migration where supported.
 
@@ -9666,7 +9666,7 @@ export class Example {}
 
 **After an Angular 22 upgrade, how do you evaluate a component that relies on eager checking?**
 
-**Level:** Scenario · [Topic chapter](questions/21-angular-22.md#q502)
+**Level:** Scenario · [Expanded answer in chapter](questions/21-angular-22.md#q502)
 
 **English:** Review notification paths and migration changes, verify whether an explicit Eager strategy is still needed, then replace implicit field mutation assumptions with tracked state or proper scheduling. Test interactions rather than assuming every old component has changed behavior.
 
@@ -9678,7 +9678,7 @@ export class Example {}
 
 **What does the Angular 22 Service decorator provide?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q503)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q503)
 
 **English:** The Service decorator introduced in Angular 22 is a concise way to declare a service that is automatically provided at the root unless configured otherwise. It is designed for dependencies resolved with inject(); use Injectable for constructor injection or specialized metadata.
 
@@ -9709,7 +9709,7 @@ const messages = inject(MessageService);
 
 **When should a service be declared autoProvided false?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q504)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q504)
 
 **English:** When ownership requires manual registration at a route/component or other chosen provider boundary rather than a globally available singleton. Consumers must then actually have a compatible provider in scope.
 
@@ -9721,7 +9721,7 @@ const messages = inject(MessageService);
 
 **What does injectAsync do for a rarely used feature?**
 
-**Level:** Advanced · [Topic chapter](questions/21-angular-22.md#q505)
+**Level:** Advanced · [Expanded answer in chapter](questions/21-angular-22.md#q505)
 
 **English:** It lets a service loader defer code loading through a dynamic import. After loading, the dependency resolves through normal Angular DI; the service needs appropriate auto-provision and callers await its availability.
 
@@ -9750,7 +9750,7 @@ async exportReport() {
 
 **A PDF-export service is imported eagerly in another feature. What will happen to lazy loading it with injectAsync?**
 
-**Level:** Scenario · [Topic chapter](questions/21-angular-22.md#q506)
+**Level:** Scenario · [Expanded answer in chapter](questions/21-angular-22.md#q506)
 
 **English:** The eager import may pull the code into an already loaded bundle, undermining the split. Inspect emitted chunks and actual network loads; isolate uncommon dependencies behind dynamic boundaries when appropriate.
 
@@ -9762,7 +9762,7 @@ async exportReport() {
 
 **What is prefetching an injectAsync dependency useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q507)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q507)
 
 **English:** It can start loading before the first feature invocation, balancing responsiveness against speculative downloads. A user action before the prefetch still needs to await the service; provide an error/pending UI.
 
@@ -9774,7 +9774,7 @@ async exportReport() {
 
 **How does the current @switch support multiple labels sharing one output?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q508)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q508)
 
 **English:** Adjacent @case labels can represent several matching values that render one block, reducing repeated branch markup. Keep branch meaning clear and ensure an explicit fallback if external state can be unknown.
 
@@ -9804,7 +9804,7 @@ async exportReport() {
 
 **What is the purpose of @default never in a template switch?**
 
-**Level:** Advanced · [Topic chapter](questions/21-angular-22.md#q509)
+**Level:** Advanced · [Expanded answer in chapter](questions/21-angular-22.md#q509)
 
 **English:** It lets template type checking enforce exhaustiveness over suitable union discriminants. Extending that union with a missing case can then become a compile failure; follow documented restrictions for function-call expressions and nested discriminants.
 
@@ -9835,7 +9835,7 @@ async exportReport() {
 
 **What is a benefit of spread expressions in Angular 22 templates?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q510)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q510)
 
 **English:** An expression can construct an array or object from existing entries inline or spread arguments. Avoid repeatedly allocating large new structures in hot templates; derive or memoize expensive transformations.
 
@@ -9857,7 +9857,7 @@ async exportReport() {
 
 **When are inline arrow functions reasonable in Angular 22 templates?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q511)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q511)
 
 **English:** A short event handler such as a signal update can be readable inline. Put domain rules, asynchronous orchestration and expensive operations in clearly named class functions for testability.
 
@@ -9869,7 +9869,7 @@ async exportReport() {
 
 **Why is host-directive deduplication relevant to composed design systems?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q512)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q512)
 
 **English:** When a directive matches a host through multiple composition paths, Angular 22 avoids duplicate instances in the documented cases. Explicit template matching takes precedence; check input/output aliases and conflicts during migration.
 
@@ -9881,7 +9881,7 @@ async exportReport() {
 
 **What is a signal-form FieldTree?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q513)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q513)
 
 **English:** It exposes a field structure corresponding to the writable signal model. Field state supports typed values and validation/interaction information; templates bind appropriate fields with the FormField directive.
 
@@ -9906,7 +9906,7 @@ profileForm = form(this.model);
 
 **How does a signal form's source of truth differ from that of FormGroup?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q514)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q514)
 
 **English:** The signal form is centered on the application-owned writable signal and a validation schema, while reactive forms maintain a control tree with value/status methods. Pick according to integration and lifecycle needs.
 
@@ -9931,7 +9931,7 @@ profileForm = form(this.profile);
 
 **What benefit does signal-form submit coordination provide?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q515)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q515)
 
 **English:** Its documented submit helper coordinates submission behavior and can reject a competing submit while one is active. Still enforce backend idempotency and authorization for any consequential operation.
 
@@ -9943,7 +9943,7 @@ profileForm = form(this.profile);
 
 **What is Angular Aria in version 22 useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q516)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q516)
 
 **English:** It offers stable headless accessibility behavior primitives for common interaction patterns, such as listboxes and trees. The app still owns styling, content and meaningful usability testing; primitives are not a blanket compliance guarantee.
 
@@ -9955,7 +9955,7 @@ profileForm = form(this.profile);
 
 **What differentiates HttpResource from creating an ordinary HttpClient GET observable?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q517)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q517)
 
 **English:** HttpResource uses tracked request inputs to expose response, loading and error as signals through the resource model. Ordinary HttpClient returns an observable whose subscription/lifecycle the caller controls.
 
@@ -9980,7 +9980,7 @@ results = httpResource<Course[]>(
 
 **Why is resource intended primarily for reads?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q518)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q518)
 
 **English:** Its cancellation lifecycle may abort obsolete work when inputs change or ownership is destroyed. That suits changing queries, but a mutation with required completion should use deliberate write orchestration and backend consistency controls.
 
@@ -10003,7 +10003,7 @@ User click → explicit mutation command → invalidate/refetch
 
 **What is rxResource useful for?**
 
-**Level:** Intermediate · [Topic chapter](questions/21-angular-22.md#q519)
+**Level:** Intermediate · [Expanded answer in chapter](questions/21-angular-22.md#q519)
 
 **English:** It offers the resource model with an RxJS-based loader, allowing existing observable-oriented service contracts to feed signal-based views. It is stable in Angular 22 along with resource and httpResource.
 
@@ -10015,7 +10015,7 @@ User click → explicit mutation command → invalidate/refetch
 
 **A resource's value throws while rendering its failed state. What should be changed?**
 
-**Level:** Scenario · [Topic chapter](questions/21-angular-22.md#q520)
+**Level:** Scenario · [Expanded answer in chapter](questions/21-angular-22.md#q520)
 
 **English:** Check error and value availability through the resource's public status/hasValue APIs before reading the value in a template or computed expression. Render an intentional recovery branch rather than assuming a result exists after every completion.
 
@@ -10043,7 +10043,7 @@ User click → explicit mutation command → invalidate/refetch
 
 **What error categories does a template @boundary cover?**
 
-**Level:** Advanced · [Topic chapter](questions/21-angular-22.md#q521)
+**Level:** Advanced · [Expanded answer in chapter](questions/21-angular-22.md#q521)
 
 **English:** The documented developer-preview API catches certain errors during rendering and change detection of child views. It is not a universal try/catch for unrelated asynchronous failures or arbitrary projected content.
 
@@ -10055,7 +10055,7 @@ User click → explicit mutation command → invalidate/refetch
 
 **What is the purpose of router error boundaries in Angular 22.3?**
 
-**Level:** Advanced · [Topic chapter](questions/21-angular-22.md#q522)
+**Level:** Advanced · [Expanded answer in chapter](questions/21-angular-22.md#q522)
 
 **English:** The developer-preview router feature can isolate route rendering/activation failures into a configured fallback component. Treat preview behavior as version-specific and test nested outlets, retry and navigation before adopting it broadly.
 
@@ -10067,7 +10067,7 @@ User click → explicit mutation command → invalidate/refetch
 
 **A custom RouteReuseStrategy discards an opaque handle. What public API should be considered?**
 
-**Level:** Scenario · [Topic chapter](questions/21-angular-22.md#q523)
+**Level:** Scenario · [Expanded answer in chapter](questions/21-angular-22.md#q523)
 
 **English:** Use the documented destroyDetachedRouteHandle utility when disposing cached handles rather than relying on private casts to retrieve component references. Track cache policies and provider teardown explicitly.
 
@@ -10090,7 +10090,7 @@ destroyDetachedRouteHandle(handle);
 
 **How should teams evaluate experimental platform navigation in Angular 22?**
 
-**Level:** Advanced · [Topic chapter](questions/21-angular-22.md#q524)
+**Level:** Advanced · [Expanded answer in chapter](questions/21-angular-22.md#q524)
 
 **English:** It integrates with the browser Navigation API through an opt-in feature. Check browser support, history/scroll restoration, accessibility announcements and router behavior before using it; experimental features may change.
 
@@ -10102,7 +10102,7 @@ destroyDetachedRouteHandle(handle);
 
 **Why should a legacy webpack builder migration not be conflated with a TypeScript 7 migration?**
 
-**Level:** Advanced · [Topic chapter](questions/21-angular-22.md#q525)
+**Level:** Advanced · [Expanded answer in chapter](questions/21-angular-22.md#q525)
 
 **English:** Angular 22 has deprecated older webpack-related builder paths; moving to the supported application builder has its own steps. TypeScript 7 compatibility work follows a separate compiler/tooling plan and does not override Angular 22's published compatibility range.
 

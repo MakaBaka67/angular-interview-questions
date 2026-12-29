@@ -12,6 +12,7 @@ paths = sorted(questions.glob("*.md"))
 errors = []
 rows, labels = [], Counter()
 english_rows, hinglish_rows, practical_ids = [], [], []
+english_depth, hinglish_depth = [], []
 anchors = {}
 def require(cond, msg):
     if not cond:
@@ -32,6 +33,14 @@ for p in paths:
         require(len(answer.split())>=12, f'Answer incomplete {num}')
         require(not re.search(r'\b(?:TBD|TODO|FIXME|lorem ipsum|answer coming soon)\b',answer,re.I), f'Placeholder {num}')
         require(answer.count('**English:**')==1 and answer.count('**Hinglish:**')==1, f'Missing or repeated language labels {num}')
+        en_extra=re.findall(r'<!-- DEPTH:EN:START -->\s*\*\*In practice:\*\* (.*?)\s*<!-- DEPTH:EN:END -->',answer,re.S)
+        hi_extra=re.findall(r'<!-- DEPTH:HI:START -->\s*\*\*Aur samjho:\*\* (.*?)\s*<!-- DEPTH:HI:END -->',answer,re.S)
+        require(len(en_extra)==len(hi_extra)==1, f'Expanded bilingual detail missing {num}')
+        if en_extra and hi_extra:
+            require(len(en_extra[0].split())>=12 and len(hi_extra[0].split())>=8,f'Expanded context too short {num}')
+            require(answer.index('**English:**') < answer.index('<!-- DEPTH:EN:START -->') < answer.index('**Hinglish:**') < answer.index('<!-- DEPTH:HI:START -->'),f'Expanded context out of order {num}')
+            english_depth.append(en_extra[0]); hinglish_depth.append(hi_extra[0])
+
         parts=re.fullmatch(r'\*\*English:\*\* (.*?)(?:\n\n(\*\*Practical example.*?))?\n\n\*\*Hinglish:\*\* (.*?)(?:\n\n\*\*Example samjho:\*\* (.*))?',answer.strip(),re.S)
         require(parts is not None, f'Language content malformed {num}')
         if parts:
@@ -60,6 +69,8 @@ for p in paths:
 require(len(paths)==21,'Expected 21 chapters')
 require(len(rows)==525,'Expected 525 entries')
 require(len(english_rows)==len(hinglish_rows)==525,'Every question needs both language explanations')
+require(len({norm(a) for a in english_depth})==len({norm(a) for a in hinglish_depth})==525,'Every question must have distinct expanded context in each language')
+
 require(len({norm(a) for a in english_rows})==525,'Duplicate normalized English explanations')
 require(len({norm(a) for a in hinglish_rows})==525,'Duplicate normalized Hinglish explanations')
 require(len(practical_ids)>=242,'Expected all practical examples')
@@ -81,4 +92,5 @@ if errors:
     print('\n'.join(errors),file=sys.stderr); sys.exit(1)
 print(f'PASS: {len(rows)} distinct questions and answers, {len(paths)} chapters, {sum(len(a.split()) for _,_,a in rows):,} answer words; internal links / index valid.')
 print(f'Bilingual audit: {len(english_rows)} English explanations ({sum(len(x.split()) for x in english_rows):,} words); {len(hinglish_rows)} Hinglish explanations ({sum(len(x.split()) for x in hinglish_rows):,} words); {len(practical_ids)} practical examples with expected behavior.')
+print(f'Expanded context: {len(english_depth)} English and {len(hinglish_depth)} Hinglish notes, {sum(len(x.split()) for x in english_depth+hinglish_depth):,} additional words.')
 print('Difficulty:',dict(labels))

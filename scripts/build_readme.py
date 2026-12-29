@@ -15,8 +15,11 @@ def readme_groups():
         for i in range(1,len(chunks),5):
             anchor, number, question, level, answer=chunks[i:i+5]
             assert anchor==number
-            body=answer.strip().replace('](../', '](')
-            items.append((f'Q{number}',question, f"**Level:** {level} · [Topic chapter](questions/{p.name}#q{number})\n\n{body}"))
+            # Keep GitHub's full same-page answer index within its 500 KiB limit.
+            # The canonical chapter contains individualized deeper context in both languages.
+            # The complete original English/code/Hinglish answer remains visible here.
+            body=re.sub(r'\n\n<!-- DEPTH:(EN|HI):START -->.*?<!-- DEPTH:\1:END -->','',answer.strip(),flags=re.S).replace('](../', '](')
+            items.append((f'Q{number}',question, f"**Level:** {level} · [Expanded answer in chapter](questions/{p.name}#q{number})\n\n{body}"))
         groups.append((title,items))
     return groups
 
