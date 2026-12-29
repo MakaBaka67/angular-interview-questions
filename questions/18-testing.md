@@ -152,8 +152,6 @@ Official reading: [testing](https://angular.dev/guide/testing) · [components-ba
 
 **English:** Change source signals and read the computed result, testing dynamic dependencies and invalidation behavior. Keep effect/component scheduler tests separate when behavior depends on Angular stabilization.
 
-**Hinglish:** Source signal update karke computed result read aur expected value compare karo. Conditional/dynamic dependencies bhi cover karo, component effect scheduling ke liye separate stabilization tests.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -166,7 +164,11 @@ n.set(4);
 assert.equal(square(),16);
 ```
 
-**Expected behavior / Samjho:** Both assertions pass without mounting a component. / Pure computed logic ka deterministic unit test hai.
+**Expected behavior:** Both assertions pass without mounting a component.
+
+**Hinglish:** Source signal update karke computed result read aur expected value compare karo. Conditional/dynamic dependencies bhi cover karo, component effect scheduling ke liye separate stabilization tests.
+
+**Example samjho:** Pure computed logic ka deterministic unit test hai.
 
 <a name="q441"></a>
 
@@ -216,8 +218,6 @@ assert.equal(square(),16);
 
 **English:** Identify the true completion condition such as rendered state, resolved mocked request or navigation. Wait explicitly for that condition with a bounded timeout and remove wall-clock dependencies where possible.
 
-**Hinglish:** Flaky test mein sleep add karna asli completion condition hide karta hai. Rendered state ya expected navigation/request result ke liye bounded explicit wait use karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -226,7 +226,11 @@ await page.getByRole('button',{name:'Save'}).click();
 await page.getByRole('status').getByText('Saved').waitFor();
 ```
 
-**Expected behavior / Samjho:** The test waits for observable UI completion, not a fixed sleep. / Slow CI runner par bhi meaningful condition wait hoti hai.
+**Expected behavior:** The test waits for observable UI completion, not a fixed sleep.
+
+**Hinglish:** Flaky test mein sleep add karna asli completion condition hide karta hai. Rendered state ya expected navigation/request result ke liye bounded explicit wait use karo.
+
+**Example samjho:** Slow CI runner par bhi meaningful condition wait hoti hai.
 
 <a name="q446"></a>
 

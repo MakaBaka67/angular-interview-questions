@@ -32,8 +32,6 @@ Official reading: [observable](https://rxjs.dev/guide/observable) · [operators]
 
 **English:** Each subscription commonly creates its own execution, so subscribing twice may duplicate work. HttpClient requests are cold by default; deliberately share when one execution should serve multiple consumers.
 
-**Hinglish:** Cold Observable mein har subscriber independent execution paa sakta hai. HttpClient request ko do baar subscribe karoge to duplicate call ho sakti hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -45,7 +43,11 @@ cold$.subscribe();
 console.log(executions);
 ```
 
-**Expected behavior / Samjho:** Output: 2; each subscription executes the factory. / Cold request do subscriptions se duplicate ho sakti hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: 2; each subscription executes the factory. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** Cold Observable mein har subscriber independent execution paa sakta hai. HttpClient request ko do baar subscribe karoge to duplicate call ho sakti hai.
+
+**Example samjho:** Cold request do subscriptions se duplicate ho sakti hai.
 
 <a name="q204"></a>
 
@@ -75,8 +77,6 @@ console.log(executions);
 
 **English:** It stores an initial/current value and immediately emits it to new subscribers while active. The current value is useful for state streams; do not assume every subscriber should be allowed to call next.
 
-**Hinglish:** BehaviorSubject current/initial value rakhta hai aur active state mein naye subscriber ko immediately emit karta hai. Public consumers ko direct next access dena zaroori nahi.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -86,7 +86,11 @@ status.next('ready');
 status.subscribe(value => console.log(value));
 ```
 
-**Expected behavior / Samjho:** Output: ready, because a new subscriber receives current state. / Latest stored value immediately milti hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: ready, because a new subscriber receives current state. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** BehaviorSubject current/initial value rakhta hai aur active state mein naye subscriber ko immediately emit karta hai. Public consumers ko direct next access dena zaroori nahi.
+
+**Example samjho:** Latest stored value immediately milti hai.
 
 <a name="q207"></a>
 
@@ -166,8 +170,6 @@ status.subscribe(value => console.log(value));
 
 **English:** scan emits accumulated state as inputs arrive, while reduce emits its final accumulator when the source completes. A long-lived UI stream usually needs scan rather than awaiting completion.
 
-**Hinglish:** scan har input ke saath accumulated value emit karta hai; reduce final result source complete hone par deta hai. Long-lived UI state mein scan useful hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -178,7 +180,11 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
   .subscribe(console.log);
 ```
 
-**Expected behavior / Samjho:** scan emits 2, 5, 9; reduce emits 9 once. / Running total aur final total ka difference. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** scan emits 2, 5, 9; reduce emits 9 once. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** scan har input ke saath accumulated value emit karta hai; reduce final result source complete hone par deta hai. Long-lived UI state mein scan useful hai.
+
+**Example samjho:** Running total aur final total ka difference.
 
 <a name="q215"></a>
 
@@ -248,8 +254,6 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
 
 **English:** catchError may be outside the request-flattening operator, completing the outer stream after the fallback. Handle recoverable errors in each inner request and keep the outer interaction stream alive.
 
-**Hinglish:** Ek request fail hone par outer stream permanently complete ho jaye to catchError placement check karo. Recoverable error ko inner request mein handle karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -266,7 +270,11 @@ input$.next('bad');
 input$.next('Angular');
 ```
 
-**Expected behavior / Samjho:** Output: try again, then Angular. / Inner error handle hone ke baad search stream alive rehti hai. See [tested search implementation](../examples/search.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: try again, then Angular. See [tested search implementation](../examples/search.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** Ek request fail hone par outer stream permanently complete ho jaye to catchError placement check karo. Recoverable error ko inner request mein handle karo.
+
+**Example samjho:** Inner error handle hone ke baad search stream alive rehti hai.
 
 <a name="q222"></a>
 

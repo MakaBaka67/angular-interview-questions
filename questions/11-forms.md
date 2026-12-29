@@ -82,8 +82,6 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** A normal control may reset to null, so its inferred type often includes null. Configure nonNullable when reset should restore the initial value and make that behavior explicit.
 
-**Hinglish:** Default FormControl reset par null ho sakta hai, isliye inferred type mein null aata hai. nonNullable option se initial value restore karne ka contract define karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -95,7 +93,11 @@ nonNullable.reset();
 console.log(nullable.value, nonNullable.value);
 ```
 
-**Expected behavior / Samjho:** Output: null Angular. / nonNullable reset original value restore karta hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: null Angular. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** Default FormControl reset par null ho sakta hai, isliye inferred type mein null aata hai. nonNullable option se initial value restore karne ka contract define karo.
+
+**Example samjho:** nonNullable reset original value restore karta hai.
 
 <a name="q259"></a>
 
@@ -104,8 +106,6 @@ console.log(nullable.value, nonNullable.value);
 **Intermediate**
 
 **English:** setValue expects an exact compatible structure; patchValue accepts partial compatible updates for groups/arrays. Use exact updates when loading complete documents and partial updates deliberately for independent fields.
-
-**Hinglish:** setValue poora matching form structure demand karta hai; patchValue partial updates allow karta hai. Complete record load karna ho to exact shape validate karo.
 
 **Practical example (illustrative excerpt)**
 
@@ -120,7 +120,11 @@ form.patchValue({city:'Ghaziabad'});
 console.log(form.value);
 ```
 
-**Expected behavior / Samjho:** The name stays Mohit and city becomes Ghaziabad. / Partial update mein other control preserve hota hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** The name stays Mohit and city becomes Ghaziabad. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** setValue poora matching form structure demand karta hai; patchValue partial updates allow karta hai. Complete record load karna ho to exact shape validate karo.
+
+**Example samjho:** Partial update mein other control preserve hota hai.
 
 <a name="q260"></a>
 
@@ -180,8 +184,6 @@ console.log(form.value);
 
 **English:** It returns values including disabled child controls for relevant aggregate controls. Ordinary enabled-group value aggregation omits disabled children; do not implicitly treat omitted properties as null.
 
-**Hinglish:** getRawValue aggregate control mein disabled fields bhi return karta hai. Enabled FormGroup ki ordinary value disabled fields omit karti hai; omission ko null samajhna galat hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -195,7 +197,11 @@ console.log(form.value);
 console.log(form.getRawValue());
 ```
 
-**Expected behavior / Samjho:** The enabled group value omits role; raw value includes it. / Disabled field hidden security boundary nahi. See [tested raw-value behavior](../examples/models.test.ts).
+**Expected behavior:** The enabled group value omits role; raw value includes it. See [tested raw-value behavior](../examples/models.test.ts).
+
+**Hinglish:** getRawValue aggregate control mein disabled fields bhi return karta hai. Enabled FormGroup ki ordinary value disabled fields omit karti hai; omission ko null samajhna galat hai.
+
+**Example samjho:** Disabled field hidden security boundary nahi.
 
 <a name="q266"></a>
 

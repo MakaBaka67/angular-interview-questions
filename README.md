@@ -14,7 +14,7 @@ By **[Mohit Decodes](https://mohitdecodes.in/)** · [Free coding practice](https
 
 A free, structured collection for junior, mid-level and senior Angular developers. It covers common interview topics, modern Angular APIs, applied debugging, trade-offs and migration from legacy versions. Explanations and example implementations are written for this repository; this is not a copied upstream question bank.
 
-- **525 questions** with full English and Roman-script Hinglish explanations, difficulty labels and chapter source references.
+- **525 questions** with full English explanations first, relevant code and expected behavior next, and separate Roman-script Hinglish explanations last, with difficulty labels and chapter source references.
 - **21 chapters** with stable per-question anchors and a searchable full index.
 - **57 practical code/configuration examples** within the explanations, each with expected behavior and context. Complete, executable exercises are linked separately; inline excerpts are illustrative unless linked to a compiled/tested solution.
 - **Original executable TypeScript samples** compiled by the Angular compiler (**strictTemplates**).
@@ -761,8 +761,6 @@ Answers are expanded for direct navigation. The topic files are also available f
 
 **English:** A standalone component declares the directives, pipes and components its template needs in `imports`. It need not belong to an NgModule; current Angular defaults to standalone declarations, while legacy declarations can opt out.
 
-**Hinglish:** Standalone component apni template dependencies imports mein batata hai. Use kisi NgModule mein declare nahi karna; purane declarations standalone mode se opt out kar sakte hain.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -776,7 +774,11 @@ import { Component } from '@angular/core';
 export class Greeting {}
 ```
 
-**Expected behavior / Samjho:** A standalone parent imports Greeting to use <app-greeting>. No NgModule declaration is needed. / Parent ke imports mein Greeting do; module declaration ki zaroorat nahi.
+**Expected behavior:** A standalone parent imports Greeting to use <app-greeting>. No NgModule declaration is needed.
+
+**Hinglish:** Standalone component apni template dependencies imports mein batata hai. Use kisi NgModule mein declare nahi karna; purane declarations standalone mode se opt out kar sakte hain.
+
+**Example samjho:** Parent ke imports mein Greeting do; module declaration ki zaroorat nahi.
 
 [↑ Back to question index](#question-index)
 
@@ -787,8 +789,6 @@ export class Greeting {}
 **Level:** Intermediate · [Topic chapter](questions/01-fundamentals.md#q006)
 
 **English:** `bootstrapApplication(App, appConfig)` creates the application and its environment injector, uses config providers, and starts rendering the standalone root component. Provider setup belongs in configuration rather than the root view constructor.
-
-**Hinglish:** bootstrapApplication standalone root ko render karna shuru karta hai aur application/environment injector banata hai. Router jaise app-level providers appConfig mein dena behtar hai.
 
 **Practical example (illustrative excerpt)**
 
@@ -801,7 +801,11 @@ import { routes } from './app.routes';
 bootstrapApplication(App, {providers: [provideRouter(routes)]});
 ```
 
-**Expected behavior / Samjho:** The root starts with route providers available. / Root component ke saath router services configure ho jaati hain. App and routes are application files.
+**Expected behavior:** The root starts with route providers available. App and routes are application files.
+
+**Hinglish:** bootstrapApplication standalone root ko render karna shuru karta hai aur application/environment injector banata hai. Router jaise app-level providers appConfig mein dena behtar hai.
+
+**Example samjho:** Root component ke saath router services configure ho jaati hain.
 
 [↑ Back to question index](#question-index)
 
@@ -813,8 +817,6 @@ bootstrapApplication(App, {providers: [provideRouter(routes)]});
 
 **English:** Run `npx @angular/cli@22 new my-app` using a compatible Node version and select options. Enter the directory, install from the generated lockfile when appropriate, and run `npm start` to start the configured dev server.
 
-**Hinglish:** Compatible Node install karo, phir npx @angular/cli@22 new my-app chalao. Generated folder mein jaakar lockfile ke hisaab se dependencies install karo aur npm start chalao.
-
 **Practical example (illustrative excerpt)**
 
 ```bash
@@ -823,7 +825,11 @@ cd interview-lab
 npm start
 ```
 
-**Expected behavior / Samjho:** The CLI creates the workspace, installs dependencies by default, and starts a development server. / Browser mein dev app khulti hai.
+**Expected behavior:** The CLI creates the workspace, installs dependencies by default, and starts a development server.
+
+**Hinglish:** Compatible Node install karo, phir npx @angular/cli@22 new my-app chalao. Generated folder mein jaakar lockfile ke hisaab se dependencies install karo aur npm start chalao.
+
+**Example samjho:** Browser mein dev app khulti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1089,8 +1095,6 @@ npm start
 
 **English:** Interfaces are erased from JavaScript output, so an injector has no runtime token for them. Use an InjectionToken typed with that interface and configure a provider value or factory.
 
-**Hinglish:** DI ko real runtime token chahiye, lekin interface compiled JS mein nahi hota. Interface se typed InjectionToken banao aur uska value ya factory provider register karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -1104,7 +1108,11 @@ export const providers = [
 const origin = inject(CONFIG).apiOrigin;
 ```
 
-**Expected behavior / Samjho:** origin is the configured URL even though Config disappears at runtime. / Interface erased hai, token runtime identity deta hai.
+**Expected behavior:** origin is the configured URL even though Config disappears at runtime.
+
+**Hinglish:** DI ko real runtime token chahiye, lekin interface compiled JS mein nahi hota. Interface se typed InjectionToken banao aur uska value ya factory provider register karo.
+
+**Example samjho:** Interface erased hai, token runtime identity deta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1128,8 +1136,6 @@ const origin = inject(CONFIG).apiOrigin;
 
 **English:** It combines variants with a shared literal property, enabling safe narrowing. Represent loading, success and failure as tagged states so the view cannot confuse missing data with a real empty value.
 
-**Hinglish:** Discriminated union mein har variant ka common literal tag hota hai. Loading, success aur failure ko alag states rakhoge to impossible UI combinations kam honge.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -1145,7 +1151,11 @@ function label(s: RequestState) {
 }
 ```
 
-**Expected behavior / Samjho:** Each branch narrows its fields; label({kind:'success',items:['Angular']}) returns Angular. / Success state mein compiler items ko valid samajhta hai.
+**Expected behavior:** Each branch narrows its fields; label({kind:'success',items:['Angular']}) returns Angular.
+
+**Hinglish:** Discriminated union mein har variant ka common literal tag hota hai. Loading, success aur failure ko alag states rakhoge to impossible UI combinations kam honge.
+
+**Example samjho:** Success state mein compiler items ko valid samajhta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1205,8 +1215,6 @@ function label(s: RequestState) {
 
 **English:** It verifies a literal against a target shape while retaining narrower inferred types where possible. It is useful for configuration maps and route data to catch misspelled keys without broad assertions.
 
-**Hinglish:** satisfies kisi literal ko expected shape ke against check karta hai, par useful inferred specific types rakhta hai. Route configuration mein spelling errors pakadne mein madad milti hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -1217,7 +1225,11 @@ const labels = {
 } satisfies Record<Status, string>;
 ```
 
-**Expected behavior / Samjho:** Removing done produces a type error; this catches an incomplete mapping. / Missing key compile time par pakdi jaati hai.
+**Expected behavior:** Removing done produces a type error; this catches an incomplete mapping.
+
+**Hinglish:** satisfies kisi literal ko expected shape ke against check karta hai, par useful inferred specific types rakhta hai. Route configuration mein spelling errors pakadne mein madad milti hai.
+
+**Example samjho:** Missing key compile time par pakdi jaati hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1399,15 +1411,17 @@ const labels = {
 
 **English:** Bind its input property in the parent template. The child declares an input contract; it should treat incoming objects as owned by the parent unless the API explicitly describes mutable shared state.
 
-**Hinglish:** Parent template mein child input bind karta hai. Child ko value read karni chahiye; shared mutable contract na ho to parent ke object ko directly badalna galat hai.
-
 **Practical example (exercise excerpt)**
 
 ```html
 <app-card [title]="course.title" (picked)="selected.set($event)" />
 ```
 
-**Expected behavior / Samjho:** The parent supplies the title and reacts to the child's typed event. / Parent data bhejta hai aur picked event par selection set karta hai. See [compiled component](examples/components.ts).
+**Expected behavior:** The parent supplies the title and reacts to the child's typed event. See [compiled component](examples/components.ts).
+
+**Hinglish:** Parent template mein child input bind karta hai. Child ko value read karni chahiye; shared mutable contract na ho to parent ke object ko directly badalna galat hai.
+
+**Example samjho:** Parent data bhejta hai aur picked event par selection set karta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1431,8 +1445,6 @@ const labels = {
 
 **English:** The input function defines a read-only signal whose value Angular updates from a bound consumer. Read it with parentheses, and use a computed signal to transform or combine it.
 
-**Hinglish:** input() read-only signal input banata hai jise Angular parent binding se update karta hai. Value ko inputName() se padho aur combined value computed mein nikalo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -1445,7 +1457,11 @@ export class Label {
 }
 ```
 
-**Expected behavior / Samjho:** A bound title of Angular renders ANGULAR; a required input has to be supplied by its consumer. / Parent ka title badle to computed display update hota hai. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+**Expected behavior:** A bound title of Angular renders ANGULAR; a required input has to be supplied by its consumer. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+
+**Hinglish:** input() read-only signal input banata hai jise Angular parent binding se update karta hai. Value ko inputName() se padho aur combined value computed mein nikalo.
+
+**Example samjho:** Parent ka title badle to computed display update hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1493,8 +1509,6 @@ export class Label {
 
 **English:** A model input exposes writable signal state and a matching change output for two-way binding. It works well for truly controlled values; a child should not silently mutate unrelated parent state.
 
-**Hinglish:** model() writable signal input aur matching change output together deta hai. Two-way controlled component mein suitable hai, unrelated parent state modify karne ke liye nahi.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -1506,7 +1520,11 @@ export class Stepper { count = model(0); }
 // Parent template: <app-stepper [(count)]="quantity" />
 ```
 
-**Expected behavior / Samjho:** Clicking + changes the child's model and the parent's matching bound signal/property. / Dono taraf count sync hota hai. See [compiled rating example](examples/components.ts). [Strict-template compiled companion](examples/bilingual-snippets.ts).
+**Expected behavior:** Clicking + changes the child's model and the parent's matching bound signal/property. See [compiled rating example](examples/components.ts). [Strict-template compiled companion](examples/bilingual-snippets.ts).
+
+**Hinglish:** model() writable signal input aur matching change output together deta hai. Two-way controlled component mein suitable hai, unrelated parent state modify karne ke liye nahi.
+
+**Example samjho:** Dono taraf count sync hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1602,8 +1620,6 @@ export class Stepper { count = model(0); }
 
 **English:** It runs as Angular destroys the instance. Release non-Angular resources, timers and manual subscriptions; DestroyRef offers scope-bound cleanup registration closer to setup code.
 
-**Hinglish:** ngOnDestroy par component-owned timer, listener aur manual subscription release karo. DestroyRef setup ke paas hi teardown register karne ka option deta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -1615,7 +1631,11 @@ const controller = new AbortController();
 destroyRef.onDestroy(() => controller.abort());
 ```
 
-**Expected behavior / Samjho:** Destruction aborts work that observes controller.signal. / Scope khatam hone par owned resource cancel hota hai.
+**Expected behavior:** Destruction aborts work that observes controller.signal.
+
+**Hinglish:** ngOnDestroy par component-owned timer, listener aur manual subscription release karo. DestroyRef setup ke paas hi teardown register karne ka option deta hai.
+
+**Example samjho:** Scope khatam hone par owned resource cancel hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1761,8 +1781,6 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** Square brackets pass an expression value to a DOM property or directive/component input. Unlike plain HTML attributes, property binding can pass booleans, objects and other typed values.
 
-**Hinglish:** Property binding [property] expression ka typed value DOM property ya component input ko deta hai. Object aur boolean plain HTML string attribute ki tarah nahi banne chahiye.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -1770,7 +1788,11 @@ destroyRef.onDestroy(() => controller.abort());
 <button (click)="save()">Submit</button>
 ```
 
-**Expected behavior / Samjho:** The first button follows the boolean property; the second invokes save on activation. / Disabled ka string attribute nahi, real boolean bind hota hai.
+**Expected behavior:** The first button follows the boolean property; the second invokes save on activation.
+
+**Hinglish:** Property binding [property] expression ka typed value DOM property ya component input ko deta hai. Object aur boolean plain HTML string attribute ki tarah nahi banne chahiye.
+
+**Example samjho:** Disabled ka string attribute nahi, real boolean bind hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -1842,8 +1864,6 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** It conditionally includes a branch of the template and can introduce an alias for a condition result. Unlike hiding with CSS, an absent branch does not maintain the rendered child view.
 
-**Hinglish:** @if condition true ho to actual embedded view render karta hai. CSS hiding se DOM preserve hota hai, par absent @if branch ka child view exist nahi karta.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -1858,7 +1878,11 @@ destroyRef.onDestroy(() => controller.abort());
 }
 ```
 
-**Expected behavior / Samjho:** Loading is distinct from a legitimate empty result; stable IDs track rows. / Loading aur empty separate UI hain.
+**Expected behavior:** Loading is distinct from a legitimate empty result; stable IDs track rows.
+
+**Hinglish:** @if condition true ho to actual embedded view render karta hai. CSS hiding se DOM preserve hota hai, par absent @if branch ka child view exist nahi karta.
+
+**Example samjho:** Loading aur empty separate UI hain.
 
 [↑ Back to question index](#question-index)
 
@@ -1930,8 +1954,6 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** It binds the result of a template expression to a local variable, reducing repetition and improving readability. The value is updated through the rendering model rather than being assignable like a normal JavaScript let.
 
-**Hinglish:** @let template expression ko local naam deta hai. Repeated expression readable banta hai, lekin JS let ki tarah us variable ko assign nahi karte.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -1939,7 +1961,11 @@ destroyRef.onDestroy(() => controller.abort());
 <p>Hello, {{fullName}}</p>
 ```
 
-**Expected behavior / Samjho:** The local value stays derived from its inputs. / Template mein repetition kam hoti hai; local variable assign nahi karte.
+**Expected behavior:** The local value stays derived from its inputs.
+
+**Hinglish:** @let template expression ko local naam deta hai. Repeated expression readable banta hai, lekin JS let ki tarah us variable ko assign nahi karte.
+
+**Example samjho:** Template mein repetition kam hoti hai; local variable assign nahi karte.
 
 [↑ Back to question index](#question-index)
 
@@ -2011,8 +2037,6 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** It renders a TemplateRef with a supplied context at another location. Import the directive and document context keys so reusable rows or slots receive well-defined values.
 
-**Hinglish:** NgTemplateOutlet ek TemplateRef ko dusri jagah provided context ke saath instantiate karta hai. Directive import karo aur context keys ka contract clear rakho.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -2024,7 +2048,11 @@ destroyRef.onDestroy(() => controller.abort());
   [ngTemplateOutletContext]="{ $implicit: query() }" />
 ```
 
-**Expected behavior / Samjho:** Import NgTemplateOutlet in the host. The displayed name comes from the outlet context. / Consumer context se reusable template data leta hai. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+**Expected behavior:** Import NgTemplateOutlet in the host. The displayed name comes from the outlet context. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+
+**Hinglish:** NgTemplateOutlet ek TemplateRef ko dusri jagah provided context ke saath instantiate karta hai. Directive import karo aur context keys ka contract clear rakho.
+
+**Example samjho:** Consumer context se reusable template data leta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -2084,8 +2112,6 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** Boolean HTML attributes are true by presence, even when their text is false. Use property binding [disabled]="isBusy" so the button's boolean property changes correctly.
 
-**Hinglish:** disabled boolean HTML attribute ki presence hi true hoti hai, disabled="false" bhi disabled karega. [disabled]="isBusy" se real boolean DOM property bind karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -2093,7 +2119,11 @@ destroyRef.onDestroy(() => controller.abort());
 <button [disabled]="false">Enabled button</button>
 ```
 
-**Expected behavior / Samjho:** First: disabled; second: enabled. / Boolean HTML attribute ki presence aur DOM property binding alag hain.
+**Expected behavior:** First: disabled; second: enabled.
+
+**Hinglish:** disabled boolean HTML attribute ki presence hi true hoti hai, disabled="false" bhi disabled karega. [disabled]="isBusy" se real boolean DOM property bind karo.
+
+**Example samjho:** Boolean HTML attribute ki presence aur DOM property binding alag hain.
 
 [↑ Back to question index](#question-index)
 
@@ -2191,8 +2221,6 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** They connect directive state to host classes, attributes and properties without imperative DOM updates. This integrates with Angular rendering and improves the declarative behavior contract.
 
-**Hinglish:** Host binding directive state ko host property, attribute ya class se connect karta hai. Imperative DOM manipulation ki jagah declarative rendering maintain hoti hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -2207,7 +2235,11 @@ export class Busy {
 }
 ```
 
-**Expected behavior / Samjho:** Applying [appBusy] to a host updates its accessible busy attribute. / Signal input se host attribute declaratively change hota hai. See [compiled directive](examples/components.ts).
+**Expected behavior:** Applying [appBusy] to a host updates its accessible busy attribute. See [compiled directive](examples/components.ts).
+
+**Hinglish:** Host binding directive state ko host property, attribute ya class se connect karta hai. Imperative DOM manipulation ki jagah declarative rendering maintain hoti hai.
+
+**Example samjho:** Signal input se host attribute declaratively change hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -2279,8 +2311,6 @@ export class Busy {
 
 **English:** Angular calls a pure pipe when relevant primitive inputs change or object reference inputs change. Mutating an array in place may leave its output unchanged until a new reference is supplied.
 
-**Hinglish:** Pure pipe primitive value ya object reference badalne par reevaluate hoti hai. Same array mein push karne se purana output reh sakta hai; nayi reference do.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -2295,7 +2325,11 @@ export class Initials implements PipeTransform {
 }
 ```
 
-**Expected behavior / Samjho:** Mohit Decodes becomes MD. A pure pipe reevaluates for changed input values. / Changed input par transformation update hota hai. See [compiled pipe and tests](examples/components.ts).
+**Expected behavior:** Mohit Decodes becomes MD. A pure pipe reevaluates for changed input values. See [compiled pipe and tests](examples/components.ts).
+
+**Hinglish:** Pure pipe primitive value ya object reference badalne par reevaluate hoti hai. Same array mein push karne se purana output reh sakta hai; nayi reference do.
+
+**Example samjho:** Changed input par transformation update hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -2343,8 +2377,6 @@ export class Initials implements PipeTransform {
 
 **English:** It subscribes to an asynchronous value source, updates the view on emitted/resolved values, and releases an observable subscription as appropriate when replaced or destroyed. It does not automatically share independent subscriptions.
 
-**Hinglish:** AsyncPipe Observable/Promise value template mein update karta aur replaced/destroyed Observable subscription cleanup karta hai. Alag subscriptions automatic shared request nahi banti.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -2353,7 +2385,11 @@ export class Initials implements PipeTransform {
 }
 ```
 
-**Expected behavior / Samjho:** Import AsyncPipe. One template subscription supplies products and is cleaned up with the view. / View destroy par subscription release ho jaati hai.
+**Expected behavior:** Import AsyncPipe. One template subscription supplies products and is cleaned up with the view.
+
+**Hinglish:** AsyncPipe Observable/Promise value template mein update karta aur replaced/destroyed Observable subscription cleanup karta hai. Alag subscriptions automatic shared request nahi banti.
+
+**Example samjho:** View destroy par subscription release ho jaati hai.
 
 [↑ Back to question index](#question-index)
 
@@ -2463,8 +2499,6 @@ export class Initials implements PipeTransform {
 
 **English:** Use signal(initialValue), read via count(), replace with count.set(newValue), or derive a replacement with count.update(old => old + 1). Calling the signal is a read, not an assignment.
 
-**Hinglish:** signal(0) se counter banao, count() se padho, count.set(5) se replace karo ya count.update(n=>n+1) se purani value ke basis par update karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -2476,7 +2510,11 @@ count.update(n => n + 1);
 console.log(doubled());
 ```
 
-**Expected behavior / Samjho:** Output: 4 then 6. / Source signal change par derived result automatic recalculate hota hai. See [actual signal tests](examples/models.test.ts). [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: 4 then 6. See [actual signal tests](examples/models.test.ts). [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** signal(0) se counter banao, count() se padho, count.set(5) se replace karo ya count.update(n=>n+1) se purani value ke basis par update karo.
+
+**Example samjho:** Source signal change par derived result automatic recalculate hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -2620,8 +2658,6 @@ console.log(doubled());
 
 **English:** It combines a writable state value with a reactive source-dependent reset or derivation. For example a selected ID can remain user-editable while adjusting when the available items change.
 
-**Hinglish:** linkedSignal writable selection banata hai jiska default source change par recalculate ho sakta hai. User item choose kar sake, list badle aur unavailable ID adjust bhi ho sake.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -2633,7 +2669,11 @@ options.set(['TypeScript', 'Angular']);
 console.log(selected());
 ```
 
-**Expected behavior / Samjho:** Output: TypeScript, because the source change resets the simple linked default. / User selection writable hai, source badle to default adjust hota hai. See [tested advanced selection](examples/cart.ts). [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: TypeScript, because the source change resets the simple linked default. See [tested advanced selection](examples/cart.ts). [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** linkedSignal writable selection banata hai jiska default source change par recalculate ho sakta hai. User item choose kar sake, list badle aur unavailable ID adjust bhi ho sake.
+
+**Example samjho:** User selection writable hai, source badle to default adjust hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -2729,8 +2769,6 @@ console.log(selected());
 
 **English:** The cart signal still holds the original array reference and push did not use its update API. Replace it with a new array through update, for example items.update(xs => [...xs, item]).
 
-**Hinglish:** Array par push same reference mutate karta hai; signal update notify nahi hua. items.update(xs=>[...xs,item]) se nayi list do taaki derived quantity recompute ho.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -2742,7 +2780,11 @@ items.update(xs => [...xs, 'course']);
 console.log(size()); // 2
 ```
 
-**Expected behavior / Samjho:** A new array reference invalidates the computed size. / push ki jagah nayi reference do.
+**Expected behavior:** A new array reference invalidates the computed size.
+
+**Hinglish:** Array par push same reference mutate karta hai; signal update notify nahi hua. items.update(xs=>[...xs,item]) se nayi list do taaki derived quantity recompute ho.
+
+**Example samjho:** push ki jagah nayi reference do.
 
 [↑ Back to question index](#question-index)
 
@@ -3068,8 +3110,6 @@ console.log(size()); // 2
 
 **English:** Bind its stream through AsyncPipe or convert to a lifecycle-managed signal, or explicitly mark when receiving manual subscriptions. Avoid passing a mutated object with the same input reference as the only notification.
 
-**Hinglish:** Service Observable emit kar raha hai lekin view stale hai to AsyncPipe, toSignal ya manual subscription mein marking use karo. Same object mutation par depend mat karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -3078,7 +3118,11 @@ console.log(size()); // 2
 }
 ```
 
-**Expected behavior / Samjho:** OnPush can react to AsyncPipe emissions. / Manual detectChanges ke bina stream value display ho sakti hai.
+**Expected behavior:** OnPush can react to AsyncPipe emissions.
+
+**Hinglish:** Service Observable emit kar raha hai lekin view stale hai to AsyncPipe, toSignal ya manual subscription mein marking use karo. Same object mutation par depend mat karo.
+
+**Example samjho:** Manual detectChanges ke bina stream value display ho sakti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -3164,8 +3208,6 @@ console.log(size()); // 2
 
 **English:** It supplies an existing value for a token, often immutable configuration or a test double. It does not call a constructor/factory; treat shared object mutation as a deliberate policy.
 
-**Hinglish:** useValue existing value ko provider banata hai: configuration ya test double jaise. Factory/constructor call nahi hoti; mutable shared object ki policy clear rakho.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -3176,7 +3218,11 @@ const providers = [
 ];
 ```
 
-**Expected behavior / Samjho:** The token resolves the already-created string. / useValue ko factory invoke karne ki zaroorat nahi. See [DI exercise and tests](examples/providers.ts).
+**Expected behavior:** The token resolves the already-created string. See [DI exercise and tests](examples/providers.ts).
+
+**Hinglish:** useValue existing value ko provider banata hai: configuration ya test double jaise. Factory/constructor call nahi hoti; mutable shared object ki policy clear rakho.
+
+**Example samjho:** useValue ko factory invoke karne ki zaroorat nahi.
 
 [↑ Back to question index](#question-index)
 
@@ -3200,8 +3246,6 @@ const providers = [
 
 **English:** It aliases one token to an already provided token, preserving that provider's identity. Unlike using the same class twice with useClass, aliasing avoids accidentally constructing separate instances.
 
-**Hinglish:** useExisting ek token ko already registered token ka alias banata hai. useClass separately instance create kar sakta hai; alias same identity preserve karta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -3215,7 +3259,11 @@ const injector = Injector.create({providers: [
 console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 ```
 
-**Expected behavior / Samjho:** Output: true; alias preserves identity. / Dono tokens se same instance resolve hota hai. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: true; alias preserves identity. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** useExisting ek token ko already registered token ka alias banata hai. useClass separately instance create kar sakta hai; alias same identity preserve karta hai.
+
+**Example samjho:** Dono tokens se same instance resolve hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -3457,8 +3505,6 @@ console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 
 **English:** Each subscription commonly creates its own execution, so subscribing twice may duplicate work. HttpClient requests are cold by default; deliberately share when one execution should serve multiple consumers.
 
-**Hinglish:** Cold Observable mein har subscriber independent execution paa sakta hai. HttpClient request ko do baar subscribe karoge to duplicate call ho sakti hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -3470,7 +3516,11 @@ cold$.subscribe();
 console.log(executions);
 ```
 
-**Expected behavior / Samjho:** Output: 2; each subscription executes the factory. / Cold request do subscriptions se duplicate ho sakti hai. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: 2; each subscription executes the factory. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** Cold Observable mein har subscriber independent execution paa sakta hai. HttpClient request ko do baar subscribe karoge to duplicate call ho sakti hai.
+
+**Example samjho:** Cold request do subscriptions se duplicate ho sakti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -3506,8 +3556,6 @@ console.log(executions);
 
 **English:** It stores an initial/current value and immediately emits it to new subscribers while active. The current value is useful for state streams; do not assume every subscriber should be allowed to call next.
 
-**Hinglish:** BehaviorSubject current/initial value rakhta hai aur active state mein naye subscriber ko immediately emit karta hai. Public consumers ko direct next access dena zaroori nahi.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -3517,7 +3565,11 @@ status.next('ready');
 status.subscribe(value => console.log(value));
 ```
 
-**Expected behavior / Samjho:** Output: ready, because a new subscriber receives current state. / Latest stored value immediately milti hai. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: ready, because a new subscriber receives current state. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** BehaviorSubject current/initial value rakhta hai aur active state mein naye subscriber ko immediately emit karta hai. Public consumers ko direct next access dena zaroori nahi.
+
+**Example samjho:** Latest stored value immediately milti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -3613,8 +3665,6 @@ status.subscribe(value => console.log(value));
 
 **English:** scan emits accumulated state as inputs arrive, while reduce emits its final accumulator when the source completes. A long-lived UI stream usually needs scan rather than awaiting completion.
 
-**Hinglish:** scan har input ke saath accumulated value emit karta hai; reduce final result source complete hone par deta hai. Long-lived UI state mein scan useful hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -3625,7 +3675,11 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
   .subscribe(console.log);
 ```
 
-**Expected behavior / Samjho:** scan emits 2, 5, 9; reduce emits 9 once. / Running total aur final total ka difference. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** scan emits 2, 5, 9; reduce emits 9 once. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** scan har input ke saath accumulated value emit karta hai; reduce final result source complete hone par deta hai. Long-lived UI state mein scan useful hai.
+
+**Example samjho:** Running total aur final total ka difference.
 
 [↑ Back to question index](#question-index)
 
@@ -3709,8 +3763,6 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
 
 **English:** catchError may be outside the request-flattening operator, completing the outer stream after the fallback. Handle recoverable errors in each inner request and keep the outer interaction stream alive.
 
-**Hinglish:** Ek request fail hone par outer stream permanently complete ho jaye to catchError placement check karo. Recoverable error ko inner request mein handle karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -3727,7 +3779,11 @@ input$.next('bad');
 input$.next('Angular');
 ```
 
-**Expected behavior / Samjho:** Output: try again, then Angular. / Inner error handle hone ke baad search stream alive rehti hai. See [tested search implementation](examples/search.ts). [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: try again, then Angular. See [tested search implementation](examples/search.ts). [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** Ek request fail hone par outer stream permanently complete ho jaye to catchError placement check karo. Recoverable error ko inner request mein handle karo.
+
+**Example samjho:** Inner error handle hone ke baad search stream alive rehti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -3789,8 +3845,6 @@ input$.next('Angular');
 
 **English:** It subscribes to the newest inner observable and unsubscribes the previous one. This matches type-ahead results where old queries are irrelevant; it may be inappropriate for writes that must all finish.
 
-**Hinglish:** switchMap newer query par previous inner subscription cancel karta hai. Type-ahead mein latest result chahiye; har write complete karni ho to ye wrong choice ho sakta hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -3802,7 +3856,11 @@ query$.next('old');
 query$.next('new');
 ```
 
-**Expected behavior / Samjho:** Only new is emitted after the delay. / Purani inner subscription cancel hoti hai. See [virtual-time cancellation test](examples/search.test.ts).
+**Expected behavior:** Only new is emitted after the delay. See [virtual-time cancellation test](examples/search.test.ts).
+
+**Hinglish:** switchMap newer query par previous inner subscription cancel karta hai. Type-ahead mein latest result chahiye; har write complete karni ho to ye wrong choice ho sakta hai.
+
+**Example samjho:** Purani inner subscription cancel hoti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -3850,8 +3908,6 @@ query$.next('new');
 
 **English:** It emits tuples when any source changes after each source has emitted at least once. Add meaningful initial values where a source may otherwise never produce a value.
 
-**Hinglish:** combineLatest sab sources ke at least ek value emit karne ke baad kisi bhi source change par latest combined tuple deta hai. Missing initial value se UI ruk sakti hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -3862,7 +3918,11 @@ combineLatest([term$, page$]).subscribe(console.log);
 page$.next(2);
 ```
 
-**Expected behavior / Samjho:** Output: ['angular',1], then ['angular',2]. / Dono sources initialize hone ke baad latest combination milta hai. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: ['angular',1], then ['angular',2]. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** combineLatest sab sources ke at least ek value emit karne ke baad kisi bhi source change par latest combined tuple deta hai. Missing initial value se UI ruk sakti hai.
+
+**Example samjho:** Dono sources initialize hone ke baad latest combination milta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -4030,8 +4090,6 @@ page$.next(2);
 
 **English:** It can ignore multiple clicks while one stream is active, but payments require server-side idempotency and a clear pending state. A refresh or network retry can still submit again.
 
-**Hinglish:** exhaustMap active payment request ke dauran clicks ignore kar sakta hai, par refresh/retry se duplicate charge ka risk rehta hai. Backend idempotency aur pending UI required hain.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -4043,7 +4101,11 @@ clicks$.next();
 clicks$.next();
 ```
 
-**Expected behavior / Samjho:** One simulated result is emitted; the second rapid event is ignored while active. / Real payment safety ke liye backend idempotency bhi chahiye.
+**Expected behavior:** One simulated result is emitted; the second rapid event is ignored while active.
+
+**Hinglish:** exhaustMap active payment request ke dauran clicks ignore kar sakta hai, par refresh/retry se duplicate charge ka risk rehta hai. Backend idempotency aur pending UI required hain.
+
+**Example samjho:** Real payment safety ke liye backend idempotency bhi chahiye.
 
 [↑ Back to question index](#question-index)
 
@@ -4213,8 +4275,6 @@ clicks$.next();
 
 **English:** A normal control may reset to null, so its inferred type often includes null. Configure nonNullable when reset should restore the initial value and make that behavior explicit.
 
-**Hinglish:** Default FormControl reset par null ho sakta hai, isliye inferred type mein null aata hai. nonNullable option se initial value restore karne ka contract define karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -4226,7 +4286,11 @@ nonNullable.reset();
 console.log(nullable.value, nonNullable.value);
 ```
 
-**Expected behavior / Samjho:** Output: null Angular. / nonNullable reset original value restore karta hai. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: null Angular. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** Default FormControl reset par null ho sakta hai, isliye inferred type mein null aata hai. nonNullable option se initial value restore karne ka contract define karo.
+
+**Example samjho:** nonNullable reset original value restore karta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -4237,8 +4301,6 @@ console.log(nullable.value, nonNullable.value);
 **Level:** Intermediate · [Topic chapter](questions/11-forms.md#q259)
 
 **English:** setValue expects an exact compatible structure; patchValue accepts partial compatible updates for groups/arrays. Use exact updates when loading complete documents and partial updates deliberately for independent fields.
-
-**Hinglish:** setValue poora matching form structure demand karta hai; patchValue partial updates allow karta hai. Complete record load karna ho to exact shape validate karo.
 
 **Practical example (illustrative excerpt)**
 
@@ -4253,7 +4315,11 @@ form.patchValue({city:'Ghaziabad'});
 console.log(form.value);
 ```
 
-**Expected behavior / Samjho:** The name stays Mohit and city becomes Ghaziabad. / Partial update mein other control preserve hota hai. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** The name stays Mohit and city becomes Ghaziabad. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** setValue poora matching form structure demand karta hai; patchValue partial updates allow karta hai. Complete record load karna ho to exact shape validate karo.
+
+**Example samjho:** Partial update mein other control preserve hota hai.
 
 [↑ Back to question index](#question-index)
 
@@ -4325,8 +4391,6 @@ console.log(form.value);
 
 **English:** It returns values including disabled child controls for relevant aggregate controls. Ordinary enabled-group value aggregation omits disabled children; do not implicitly treat omitted properties as null.
 
-**Hinglish:** getRawValue aggregate control mein disabled fields bhi return karta hai. Enabled FormGroup ki ordinary value disabled fields omit karti hai; omission ko null samajhna galat hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -4340,7 +4404,11 @@ console.log(form.value);
 console.log(form.getRawValue());
 ```
 
-**Expected behavior / Samjho:** The enabled group value omits role; raw value includes it. / Disabled field hidden security boundary nahi. See [tested raw-value behavior](examples/models.test.ts).
+**Expected behavior:** The enabled group value omits role; raw value includes it. See [tested raw-value behavior](examples/models.test.ts).
+
+**Hinglish:** getRawValue aggregate control mein disabled fields bhi return karta hai. Enabled FormGroup ki ordinary value disabled fields omit karti hai; omission ko null samajhna galat hai.
+
+**Example samjho:** Disabled field hidden security boundary nahi.
 
 [↑ Back to question index](#question-index)
 
@@ -4474,8 +4542,6 @@ console.log(form.getRawValue());
 
 **English:** Attach it to the group containing both controls so it can compare current values and report a mismatch error on the group. Avoid imperatively replacing child validation errors that belong to other rules.
 
-**Hinglish:** Password-confirmation ka validator dono controls ke common FormGroup par rakho. Mismatch group error return karo; child ke unrelated validation errors overwrite mat karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -4487,7 +4553,11 @@ export function matchPasswords(control: AbstractControl): ValidationErrors|null 
 }
 ```
 
-**Expected behavior / Samjho:** Register as a group validator; mismatch returns an error object on the group. / Group dono field values compare karta hai. See [compiled/tested registration form](examples/forms.ts).
+**Expected behavior:** Register as a group validator; mismatch returns an error object on the group. See [compiled/tested registration form](examples/forms.ts).
+
+**Hinglish:** Password-confirmation ka validator dono controls ke common FormGroup par rakho. Mismatch group error return karo; child ke unrelated validation errors overwrite mat karo.
+
+**Example samjho:** Group dono field values compare karta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -4511,8 +4581,6 @@ export function matchPasswords(control: AbstractControl): ValidationErrors|null 
 
 **English:** It replaces synchronous validators for that control. To extend existing behavior use addValidators where appropriate, then updateValueAndValidity to recalculate status.
 
-**Hinglish:** setValidators existing synchronous rules replace karta hai. Naya rule add karna ho to addValidators aur uske baad updateValueAndValidity call karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -4523,7 +4591,11 @@ name.updateValueAndValidity();
 console.log(name.hasError('minlength'));
 ```
 
-**Expected behavior / Samjho:** Output: true. / Naye validator ko recalculate karne ke baad status invalid hai. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: true. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** setValidators existing synchronous rules replace karta hai. Naya rule add karna ho to addValidators aur uske baad updateValueAndValidity call karo.
+
+**Example samjho:** Naye validator ko recalculate karne ke baad status invalid hai.
 
 [↑ Back to question index](#question-index)
 
@@ -4583,8 +4655,6 @@ console.log(name.hasError('minlength'));
 
 **English:** It updates the widget from the form model without reporting a fresh user-originated change. Calling registered onChange during writeValue can create feedback loops.
 
-**Hinglish:** writeValue form model se widget ko synchronize karta hai. Usi write par onChange trigger karoge to programmatic value ko user edit samajhkar feedback loop ban sakta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -4597,7 +4667,11 @@ class ValueAccessorSketch {
 }
 ```
 
-**Expected behavior / Samjho:** Model write does not invoke the callback; userSelect does. / Model write aur user event separate rakhe gaye. This is an illustrative subset, not a full CVA.
+**Expected behavior:** Model write does not invoke the callback; userSelect does. This is an illustrative subset, not a full CVA.
+
+**Hinglish:** writeValue form model se widget ko synchronize karta hai. Usi write par onChange trigger karoge to programmatic value ko user edit samajhkar feedback loop ban sakta hai.
+
+**Example samjho:** Model write aur user event separate rakhe gaye.
 
 [↑ Back to question index](#question-index)
 
@@ -4815,8 +4889,6 @@ class ValueAccessorSketch {
 
 **English:** Supply route definitions through provideRouter in application providers, import RouterOutlet into the shell, and use RouterLink in templates. The outlet displays the activated matched component.
 
-**Hinglish:** Standalone routing setup mein app providers par provideRouter(routes), root template mein RouterOutlet aur links ke liye RouterLink import karo. Outlet matched activated component render karta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -4828,7 +4900,11 @@ const routes: Routes = [
 export const appConfig = {providers:[provideRouter(routes)]};
 ```
 
-**Expected behavior / Samjho:** With RouterOutlet in the shell, /courses loads the lazy component. / Feature file zarurat par load hoti hai. The Courses file belongs to your app.
+**Expected behavior:** With RouterOutlet in the shell, /courses loads the lazy component. The Courses file belongs to your app.
+
+**Hinglish:** Standalone routing setup mein app providers par provideRouter(routes), root template mein RouterOutlet aur links ke liye RouterLink import karo. Outlet matched activated component render karta hai.
+
+**Example samjho:** Feature file zarurat par load hoti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -4996,8 +5072,6 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** Return a UrlTree or documented RedirectCommand when appropriate, allowing the Router to coordinate the redirect. Prefer this to imperatively navigating and returning false in the same control flow.
 
-**Hinglish:** Guard redirect ke liye UrlTree ya RedirectCommand return karo. Router ko navigation coordinate karne do; navigate() aur false ek hi branch mein mix karna avoid karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -5009,7 +5083,11 @@ export const guard: CanActivateFn = () =>
   inject(CAN_VIEW_LAB) || inject(Router).createUrlTree(['/']);
 ```
 
-**Expected behavior / Samjho:** A false capability returns a redirect tree; this is not backend authorization. / Router redirect handle karta hai. See [compiled guard](examples/routes.ts).
+**Expected behavior:** A false capability returns a redirect tree; this is not backend authorization. See [compiled guard](examples/routes.ts).
+
+**Hinglish:** Guard redirect ke liye UrlTree ya RedirectCommand return karo. Router ko navigation coordinate karne do; navigate() aur false ek hi branch mein mix karna avoid karo.
+
+**Example samjho:** Router redirect handle karta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -5117,8 +5195,6 @@ export const guard: CanActivateFn = () =>
 
 **English:** Encode meaningful filter state in query parameters and update the page parameter via Router while deliberately preserving relevant keys. Distinguish default values from absent parameters and test direct bookmarked links.
 
-**Hinglish:** Search/filter state ko URL query params mein rakho jab bookmark/share useful ho. Page change par required filter params preserve karo aur direct link test karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -5130,7 +5206,11 @@ this.router.navigate([], {
 });
 ```
 
-**Expected behavior / Samjho:** The page is updated while existing filter parameters are retained. / Bookmarkable search filters safe rehte hain.
+**Expected behavior:** The page is updated while existing filter parameters are retained.
+
+**Hinglish:** Search/filter state ko URL query params mein rakho jab bookmark/share useful ho. Page change par required filter params preserve karo aur direct link test karo.
+
+**Example samjho:** Bookmarkable search filters safe rehte hain.
 
 [↑ Back to question index](#question-index)
 
@@ -5192,8 +5272,6 @@ this.router.navigate([], {
 
 **English:** Methods add/set/delete return new instances rather than modifying the existing object. Save the returned instance or build parameters using a supported object option.
 
-**Hinglish:** HttpParams aur HttpHeaders immutable hain: set/append/delete new instance return karte hain. Returned object assign karna bhoologe to request options unchanged rahenge.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -5205,7 +5283,11 @@ params = params.set('page','2');
 console.log(params.get('page')); // '2'
 ```
 
-**Expected behavior / Samjho:** Methods return new HttpParams; assignment preserves changes. / Original object mutate nahi hota. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+**Expected behavior:** Methods return new HttpParams; assignment preserves changes. [Deterministic behavior test](examples/bilingual-snippets.test.ts).
+
+**Hinglish:** HttpParams aur HttpHeaders immutable hain: set/append/delete new instance return karte hain. Returned object assign karna bhoologe to request options unchanged rahenge.
+
+**Example samjho:** Original object mutate nahi hota.
 
 [↑ Back to question index](#question-index)
 
@@ -5241,8 +5323,6 @@ console.log(params.get('page')); // '2'
 
 **English:** Pass them through withInterceptors as a feature of provideHttpClient. Order matters because each interceptor wraps the subsequent chain and may modify the request or resulting events.
 
-**Hinglish:** Functional interceptors ko provideHttpClient(withInterceptors([...])) se configure kar sakte ho. Chain ka order matter karta hai kyunki har interceptor next request/response ko wrap karta hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -5252,7 +5332,11 @@ const demoHeader: HttpInterceptorFn = (req, next) =>
 export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 ```
 
-**Expected behavior / Samjho:** Cloned outgoing requests carry the demo header without modifying the original metadata. / Functional interceptor order configuration se clear hai. See [compiled example](examples/http-api.ts).
+**Expected behavior:** Cloned outgoing requests carry the demo header without modifying the original metadata. See [compiled example](examples/http-api.ts).
+
+**Hinglish:** Functional interceptors ko provideHttpClient(withInterceptors([...])) se configure kar sakte ho. Chain ka order matter karta hai kyunki har interceptor next request/response ko wrap karta hai.
+
+**Example samjho:** Functional interceptor order configuration se clear hai.
 
 [↑ Back to question index](#question-index)
 
@@ -5468,8 +5552,6 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **English:** Use provideHttpClient followed by provideHttpClientTesting with HttpTestingController; assert URL, method, params and headers, flush controlled outcomes, and verify no outstanding requests remain.
 
-**Hinglish:** HTTP service unit test mein provideHttpClient ke baad provideHttpClientTesting register karo. HttpTestingController se actual method/URL/params check, fake result flush aur outstanding request verify karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -5484,7 +5566,11 @@ mock.expectOne('/api/items').flush(['Angular']);
 mock.verify();
 ```
 
-**Expected behavior / Samjho:** The subscriber receives ['Angular'] from the fake backend, with no real network call. / Test controller request aur response control karta hai. Import TestBed and HTTP/testing APIs.
+**Expected behavior:** The subscriber receives ['Angular'] from the fake backend, with no real network call. Import TestBed and HTTP/testing APIs.
+
+**Hinglish:** HTTP service unit test mein provideHttpClient ke baad provideHttpClientTesting register karo. HttpTestingController se actual method/URL/params check, fake result flush aur outstanding request verify karo.
+
+**Example samjho:** Test controller request aur response control karta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -5522,8 +5608,6 @@ mock.verify();
 
 **English:** An injectable service privately owns state and exposes read-only signals/observables with intention-revealing methods. Scope the service according to its ownership and ensure consumers cannot mutate state references unexpectedly.
 
-**Hinglish:** Service store privately signal/Observable state own karta hai aur read-only state plus explicit update methods expose karta hai. Provider scope ownership ke according choose karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -5538,7 +5622,11 @@ export class FavoritesStore {
 }
 ```
 
-**Expected behavior / Samjho:** The owner updates IDs; consumers only read the exposed signal. / Store ownership clear hai aur duplicate ID add nahi hoti.
+**Expected behavior:** The owner updates IDs; consumers only read the exposed signal.
+
+**Hinglish:** Service store privately signal/Observable state own karta hai aur read-only state plus explicit update methods expose karta hai. Provider scope ownership ke according choose karo.
+
+**Example samjho:** Store ownership clear hai aur duplicate ID add nahi hoti.
 
 [↑ Back to question index](#question-index)
 
@@ -5840,8 +5928,6 @@ export class FavoritesStore {
 
 **English:** Supported triggers include combinations of idle, viewport, interaction, hover, timer, immediate or a when expression. Match triggers to user need and test keyboard/accessibility behavior.
 
-**Hinglish:** @defer idle, viewport, interaction, hover, timer, immediate ya when expression se trigger ho sakta hai. User requirement aur accessible keyboard behavior ke according trigger select karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -5856,7 +5942,11 @@ export class FavoritesStore {
 }
 ```
 
-**Expected behavior / Samjho:** An eligible deferred dependency can prefetch at idle and render after the viewport trigger. / Placeholder aur loading/error visible; actual code splitting ko build mein verify karo.
+**Expected behavior:** An eligible deferred dependency can prefetch at idle and render after the viewport trigger.
+
+**Hinglish:** @defer idle, viewport, interaction, hover, timer, immediate ya when expression se trigger ho sakta hai. User requirement aur accessible keyboard behavior ke according trigger select karo.
+
+**Example samjho:** Placeholder aur loading/error visible; actual code splitting ko build mein verify karo.
 
 [↑ Back to question index](#question-index)
 
@@ -6266,8 +6356,6 @@ export class FavoritesStore {
 
 **English:** TransferState makes selected server-side data available from the initial HTML to the browser. Angular's HTTP transfer cache normally caches eligible GET, HEAD and QUERY reads; credentials and private/no-store/no-cache policies exclude requests in documented cases. Explicitly exclude personalized endpoints (for example transferCache: false), and never embed secrets or rely on this mechanism as a CDN privacy control.
 
-**Hinglish:** TransferState server data initial HTML mein encode karke browser duplicate work kam kar sakta hai. HTTP transfer cache eligible reads ke liye hai; personalized endpoints explicitly exclude karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -6275,7 +6363,11 @@ export class FavoritesStore {
 return this.http.get('/api/profile', {transferCache: false});
 ```
 
-**Expected behavior / Samjho:** The personalized request is explicitly excluded from HTTP transfer caching. / Profile response ko initial HTML transfer cache mein reuse nahi karna.
+**Expected behavior:** The personalized request is explicitly excluded from HTTP transfer caching.
+
+**Hinglish:** TransferState server data initial HTML mein encode karke browser duplicate work kam kar sakta hai. HTTP transfer cache eligible reads ke liye hai; personalized endpoints explicitly exclude karo.
+
+**Example samjho:** Profile response ko initial HTML transfer cache mein reuse nahi karna.
 
 [↑ Back to question index](#question-index)
 
@@ -6287,15 +6379,17 @@ return this.http.get('/api/profile', {transferCache: false});
 
 **English:** A shared CDN cache could serve one user's personalized rendered content to another user. Use correct cache scope and no-store/private behavior for sensitive pages.
 
-**Hinglish:** Shared CDN cache personalized SSR HTML store kare to account A ka data account B ko mil sakta hai. Sensitive routes par private/no-store aur cache isolation enforce karo.
-
 **Practical example (illustrative excerpt)**
 
 ```text
 Cache-Control: private, no-store
 ```
 
-**Expected behavior / Samjho:** Example response policy for private SSR HTML. The application/CDN configuration must honor it and avoid storing personalized responses. / Shared cache leak rokne ke liye server aur CDN rules test karo.
+**Expected behavior:** Example response policy for private SSR HTML. The application/CDN configuration must honor it and avoid storing personalized responses.
+
+**Hinglish:** Shared CDN cache personalized SSR HTML store kare to account A ka data account B ko mil sakta hai. Sensitive routes par private/no-store aur cache isolation enforce karo.
+
+**Example samjho:** Shared cache leak rokne ke liye server aur CDN rules test karo.
 
 [↑ Back to question index](#question-index)
 
@@ -6621,8 +6715,6 @@ Cache-Control: private, no-store
 
 **English:** Change source signals and read the computed result, testing dynamic dependencies and invalidation behavior. Keep effect/component scheduler tests separate when behavior depends on Angular stabilization.
 
-**Hinglish:** Source signal update karke computed result read aur expected value compare karo. Conditional/dynamic dependencies bhi cover karo, component effect scheduling ke liye separate stabilization tests.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -6635,7 +6727,11 @@ n.set(4);
 assert.equal(square(),16);
 ```
 
-**Expected behavior / Samjho:** Both assertions pass without mounting a component. / Pure computed logic ka deterministic unit test hai.
+**Expected behavior:** Both assertions pass without mounting a component.
+
+**Hinglish:** Source signal update karke computed result read aur expected value compare karo. Conditional/dynamic dependencies bhi cover karo, component effect scheduling ke liye separate stabilization tests.
+
+**Example samjho:** Pure computed logic ka deterministic unit test hai.
 
 [↑ Back to question index](#question-index)
 
@@ -6695,8 +6791,6 @@ assert.equal(square(),16);
 
 **English:** Identify the true completion condition such as rendered state, resolved mocked request or navigation. Wait explicitly for that condition with a bounded timeout and remove wall-clock dependencies where possible.
 
-**Hinglish:** Flaky test mein sleep add karna asli completion condition hide karta hai. Rendered state ya expected navigation/request result ke liye bounded explicit wait use karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -6705,7 +6799,11 @@ await page.getByRole('button',{name:'Save'}).click();
 await page.getByRole('status').getByText('Saved').waitFor();
 ```
 
-**Expected behavior / Samjho:** The test waits for observable UI completion, not a fixed sleep. / Slow CI runner par bhi meaningful condition wait hoti hai.
+**Expected behavior:** The test waits for observable UI completion, not a fixed sleep.
+
+**Hinglish:** Flaky test mein sleep add karna asli completion condition hide karta hai. Rendered state ya expected navigation/request result ke liye bounded explicit wait use karo.
+
+**Example samjho:** Slow CI runner par bhi meaningful condition wait hoti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -6815,15 +6913,17 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **English:** Render it as ordinary escaped text by default or use a reviewed HTML sanitization policy if rich text is required. Never bypass trust checks to make arbitrary user-generated markup display.
 
-**Hinglish:** Comment mein HTML event handler aaya ho to by default escaped text show karo. Rich text requirement ho to reviewed sanitizer use karo, arbitrary HTML bypass mat karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
 <p>{{ commentFromUser }}</p>
 ```
 
-**Expected behavior / Samjho:** A string containing HTML appears as literal text instead of executable markup. / Comment ke tags ko code ki tarah execute nahi karte.
+**Expected behavior:** A string containing HTML appears as literal text instead of executable markup.
+
+**Hinglish:** Comment mein HTML event handler aaya ho to by default escaped text show karo. Rich text requirement ho to reviewed sanitizer use karo, arbitrary HTML bypass mat karo.
+
+**Example samjho:** Comment ke tags ko code ki tarah execute nahi karte.
 
 [↑ Back to question index](#question-index)
 
@@ -6883,8 +6983,6 @@ await page.getByRole('status').getByText('Saved').waitFor();
 
 **English:** Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF-TOKEN header to eligible mutating relative or same-origin requests; GET, HEAD and QUERY do not receive it. The token cookie must be readable to the client, unlike an HttpOnly session cookie. The server must issue and validate the token, and cross-origin clients require an explicit security design.
 
-**Hinglish:** Default XSRF interceptor readable XSRF-TOKEN cookie se X-XSRF-TOKEN header eligible relative/same-origin mutating requests par bhejta hai; GET/HEAD/QUERY nahi. Backend validation essential hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -6894,7 +6992,11 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 }))];
 ```
 
-**Expected behavior / Samjho:** The configured interceptor uses these names on eligible requests; the server must set and validate the corresponding token. / Frontend alone CSRF protection complete nahi karta.
+**Expected behavior:** The configured interceptor uses these names on eligible requests; the server must set and validate the corresponding token.
+
+**Hinglish:** Default XSRF interceptor readable XSRF-TOKEN cookie se X-XSRF-TOKEN header eligible relative/same-origin mutating requests par bhejta hai; GET/HEAD/QUERY nahi. Backend validation essential hai.
+
+**Example samjho:** Frontend alone CSRF protection complete nahi karta.
 
 [↑ Back to question index](#question-index)
 
@@ -6978,8 +7080,6 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** Connect a visible label through for/id or use an appropriate accessible naming technique. Placeholder text alone is not a reliable label and should not replace instructions.
 
-**Hinglish:** Input ko visible label for/id se connect kar sakte ho. Appropriate accessible naming alternative use karo; placeholder alone label ka reliable replacement nahi.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -6988,7 +7088,11 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 <p id="email-help">Use the address for your account.</p>
 ```
 
-**Expected behavior / Samjho:** The input has a visible accessible label and associated instructions. / Screen reader field ka naam aur help text identify kar sakta hai.
+**Expected behavior:** The input has a visible accessible label and associated instructions.
+
+**Hinglish:** Input ko visible label for/id se connect kar sakte ho. Appropriate accessible naming alternative use karo; placeholder alone label ka reliable replacement nahi.
+
+**Example samjho:** Screen reader field ka naam aur help text identify kar sakta hai.
 
 [↑ Back to question index](#question-index)
 
@@ -7060,15 +7164,17 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** Prefer a native button with proper type; implement custom keyboard semantics only when necessary and test focus, activation and disabled behavior across input methods.
 
-**Hinglish:** Custom button mouse se chale par Enter/Space se nahi to native button prefer karo. Custom behavior unavoidable ho to keyboard activation, focus aur disabled semantics implement/test karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
 <button type="button" (click)="addItem()">Add item</button>
 ```
 
-**Expected behavior / Samjho:** A native button supports mouse and keyboard activation by default. / Div par manually keyboard behavior banane ki zaroorat nahi.
+**Expected behavior:** A native button supports mouse and keyboard activation by default.
+
+**Hinglish:** Custom button mouse se chale par Enter/Space se nahi to native button prefer karo. Custom behavior unavoidable ho to keyboard activation, focus aur disabled semantics implement/test karo.
+
+**Example samjho:** Div par manually keyboard behavior banane ki zaroorat nahi.
 
 [↑ Back to question index](#question-index)
 
@@ -7420,8 +7526,6 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** The old name no longer describes the default selection, which is OnPush in v22. Eager explicitly opts into eager view checking; the deprecated Default alias remains for migration where supported.
 
-**Hinglish:** Angular 22 mein actual default OnPush hua, isliye purana Default naam misleading hai. Eager explicitly broad checking opt-in hai; deprecated alias transition ke liye available hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -7434,7 +7538,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 export class Example {}
 ```
 
-**Expected behavior / Samjho:** In Angular 22 this explicitly opts into eager checking; omitted strategy means OnPush. / Eager legacy need ho tab explicitly configure karo. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+**Expected behavior:** In Angular 22 this explicitly opts into eager checking; omitted strategy means OnPush. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+
+**Hinglish:** Angular 22 mein actual default OnPush hua, isliye purana Default naam misleading hai. Eager explicitly broad checking opt-in hai; deprecated alias transition ke liye available hai.
+
+**Example samjho:** Eager legacy need ho tab explicitly configure karo.
 
 [↑ Back to question index](#question-index)
 
@@ -7458,8 +7566,6 @@ export class Example {}
 
 **English:** The Service decorator introduced in Angular 22 is a concise way to declare a service that is automatically provided at the root unless configured otherwise. It is designed for dependencies resolved with inject(); use Injectable for constructor injection or specialized metadata.
 
-**Hinglish:** Angular 22 ka @Service() root auto-provided service declare karne ka concise tareeka hai aur inject() style use karta hai. Constructor injection/special metadata ke liye @Injectable rakho.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -7473,7 +7579,11 @@ export class MessageService {
 const messages = inject(MessageService);
 ```
 
-**Expected behavior / Samjho:** The service is root auto-provided by default and getMessage returns Hello. / Ordinary service ko manual root provider declare nahi karna padta. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+**Expected behavior:** The service is root auto-provided by default and getMessage returns Hello. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+
+**Hinglish:** Angular 22 ka @Service() root auto-provided service declare karne ka concise tareeka hai aur inject() style use karta hai. Constructor injection/special metadata ke liye @Injectable rakho.
+
+**Example samjho:** Ordinary service ko manual root provider declare nahi karna padta.
 
 [↑ Back to question index](#question-index)
 
@@ -7497,8 +7607,6 @@ const messages = inject(MessageService);
 
 **English:** It lets a service loader defer code loading through a dynamic import. After loading, the dependency resolves through normal Angular DI; the service needs appropriate auto-provision and callers await its availability.
 
-**Hinglish:** injectAsync rarely-used auto-provided service ka code dynamic import se lazy load karta hai. Resolve hone ke baad regular DI instance milta hai, call karne se pehle await karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -7512,7 +7620,11 @@ async exportReport() {
 }
 ```
 
-**Expected behavior / Samjho:** The auto-provided ReportExporter service loads on demand, if no eager import collapses the chunk. / Invoke aur await karne par lazy service resolve hoti hai. Import injectAsync.
+**Expected behavior:** The auto-provided ReportExporter service loads on demand, if no eager import collapses the chunk. Import injectAsync.
+
+**Hinglish:** injectAsync rarely-used auto-provided service ka code dynamic import se lazy load karta hai. Resolve hone ke baad regular DI instance milta hai, call karne se pehle await karo.
+
+**Example samjho:** Invoke aur await karne par lazy service resolve hoti hai.
 
 [↑ Back to question index](#question-index)
 
@@ -7560,8 +7672,6 @@ async exportReport() {
 
 **English:** It lets template type checking enforce exhaustiveness over suitable union discriminants. Extending that union with a missing case can then become a compile failure; follow documented restrictions for function-call expressions and nested discriminants.
 
-**Hinglish:** @default never suitable union exhaustiveness template compiler se enforce karata hai. Naya union member add karke case miss ho to compile error mil sakta hai; documented syntax use karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -7573,7 +7683,11 @@ async exportReport() {
 }
 ```
 
-**Expected behavior / Samjho:** The local currentState allows narrowing of a loading/ready union; adding an unhandled union member produces a diagnostic. A signal call directly as the switch condition cannot be narrowed this way. / @let se variable banao taaki missing case compile-time par pakda jaye. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+**Expected behavior:** The local currentState allows narrowing of a loading/ready union; adding an unhandled union member produces a diagnostic. A signal call directly as the switch condition cannot be narrowed this way. [Strict-template compiled companion](examples/bilingual-snippets.ts).
+
+**Hinglish:** @default never suitable union exhaustiveness template compiler se enforce karata hai. Naya union member add karke case miss ho to compile error mil sakta hai; documented syntax use karo.
+
+**Example samjho:** @let se variable banao taaki missing case compile-time par pakda jaye.
 
 [↑ Back to question index](#question-index)
 

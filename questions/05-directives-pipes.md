@@ -82,8 +82,6 @@ Official reading: [directives](https://angular.dev/guide/directives) · [pipes](
 
 **English:** They connect directive state to host classes, attributes and properties without imperative DOM updates. This integrates with Angular rendering and improves the declarative behavior contract.
 
-**Hinglish:** Host binding directive state ko host property, attribute ya class se connect karta hai. Imperative DOM manipulation ki jagah declarative rendering maintain hoti hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -98,7 +96,11 @@ export class Busy {
 }
 ```
 
-**Expected behavior / Samjho:** Applying [appBusy] to a host updates its accessible busy attribute. / Signal input se host attribute declaratively change hota hai. See [compiled directive](../examples/components.ts).
+**Expected behavior:** Applying [appBusy] to a host updates its accessible busy attribute. See [compiled directive](../examples/components.ts).
+
+**Hinglish:** Host binding directive state ko host property, attribute ya class se connect karta hai. Imperative DOM manipulation ki jagah declarative rendering maintain hoti hai.
+
+**Example samjho:** Signal input se host attribute declaratively change hota hai.
 
 <a name="q109"></a>
 
@@ -158,8 +160,6 @@ export class Busy {
 
 **English:** Angular calls a pure pipe when relevant primitive inputs change or object reference inputs change. Mutating an array in place may leave its output unchanged until a new reference is supplied.
 
-**Hinglish:** Pure pipe primitive value ya object reference badalne par reevaluate hoti hai. Same array mein push karne se purana output reh sakta hai; nayi reference do.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -174,7 +174,11 @@ export class Initials implements PipeTransform {
 }
 ```
 
-**Expected behavior / Samjho:** Mohit Decodes becomes MD. A pure pipe reevaluates for changed input values. / Changed input par transformation update hota hai. See [compiled pipe and tests](../examples/components.ts).
+**Expected behavior:** Mohit Decodes becomes MD. A pure pipe reevaluates for changed input values. See [compiled pipe and tests](../examples/components.ts).
+
+**Hinglish:** Pure pipe primitive value ya object reference badalne par reevaluate hoti hai. Same array mein push karne se purana output reh sakta hai; nayi reference do.
+
+**Example samjho:** Changed input par transformation update hota hai.
 
 <a name="q115"></a>
 
@@ -214,8 +218,6 @@ export class Initials implements PipeTransform {
 
 **English:** It subscribes to an asynchronous value source, updates the view on emitted/resolved values, and releases an observable subscription as appropriate when replaced or destroyed. It does not automatically share independent subscriptions.
 
-**Hinglish:** AsyncPipe Observable/Promise value template mein update karta aur replaced/destroyed Observable subscription cleanup karta hai. Alag subscriptions automatic shared request nahi banti.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -224,7 +226,11 @@ export class Initials implements PipeTransform {
 }
 ```
 
-**Expected behavior / Samjho:** Import AsyncPipe. One template subscription supplies products and is cleaned up with the view. / View destroy par subscription release ho jaati hai.
+**Expected behavior:** Import AsyncPipe. One template subscription supplies products and is cleaned up with the view.
+
+**Hinglish:** AsyncPipe Observable/Promise value template mein update karta aur replaced/destroyed Observable subscription cleanup karta hai. Alag subscriptions automatic shared request nahi banti.
+
+**Example samjho:** View destroy par subscription release ho jaati hai.
 
 <a name="q119"></a>
 

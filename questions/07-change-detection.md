@@ -242,8 +242,6 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** Bind its stream through AsyncPipe or convert to a lifecycle-managed signal, or explicitly mark when receiving manual subscriptions. Avoid passing a mutated object with the same input reference as the only notification.
 
-**Hinglish:** Service Observable emit kar raha hai lekin view stale hai to AsyncPipe, toSignal ya manual subscription mein marking use karo. Same object mutation par depend mat karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -252,7 +250,11 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 }
 ```
 
-**Expected behavior / Samjho:** OnPush can react to AsyncPipe emissions. / Manual detectChanges ke bina stream value display ho sakti hai.
+**Expected behavior:** OnPush can react to AsyncPipe emissions.
+
+**Hinglish:** Service Observable emit kar raha hai lekin view stale hai to AsyncPipe, toSignal ya manual subscription mein marking use karo. Same object mutation par depend mat karo.
+
+**Example samjho:** Manual detectChanges ke bina stream value display ho sakti hai.
 
 <a name="q175"></a>
 

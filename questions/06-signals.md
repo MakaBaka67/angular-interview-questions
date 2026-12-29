@@ -22,8 +22,6 @@ Official reading: [signals](https://angular.dev/guide/signals) · [effect](https
 
 **English:** Use signal(initialValue), read via count(), replace with count.set(newValue), or derive a replacement with count.update(old => old + 1). Calling the signal is a read, not an assignment.
 
-**Hinglish:** signal(0) se counter banao, count() se padho, count.set(5) se replace karo ya count.update(n=>n+1) se purani value ke basis par update karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -35,7 +33,11 @@ count.update(n => n + 1);
 console.log(doubled());
 ```
 
-**Expected behavior / Samjho:** Output: 4 then 6. / Source signal change par derived result automatic recalculate hota hai. See [actual signal tests](../examples/models.test.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: 4 then 6. See [actual signal tests](../examples/models.test.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** signal(0) se counter banao, count() se padho, count.set(5) se replace karo ya count.update(n=>n+1) se purani value ke basis par update karo.
+
+**Example samjho:** Source signal change par derived result automatic recalculate hota hai.
 
 <a name="q128"></a>
 
@@ -155,8 +157,6 @@ console.log(doubled());
 
 **English:** It combines a writable state value with a reactive source-dependent reset or derivation. For example a selected ID can remain user-editable while adjusting when the available items change.
 
-**Hinglish:** linkedSignal writable selection banata hai jiska default source change par recalculate ho sakta hai. User item choose kar sake, list badle aur unavailable ID adjust bhi ho sake.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -168,7 +168,11 @@ options.set(['TypeScript', 'Angular']);
 console.log(selected());
 ```
 
-**Expected behavior / Samjho:** Output: TypeScript, because the source change resets the simple linked default. / User selection writable hai, source badle to default adjust hota hai. See [tested advanced selection](../examples/cart.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: TypeScript, because the source change resets the simple linked default. See [tested advanced selection](../examples/cart.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** linkedSignal writable selection banata hai jiska default source change par recalculate ho sakta hai. User item choose kar sake, list badle aur unavailable ID adjust bhi ho sake.
+
+**Example samjho:** User selection writable hai, source badle to default adjust hota hai.
 
 <a name="q140"></a>
 
@@ -248,8 +252,6 @@ console.log(selected());
 
 **English:** The cart signal still holds the original array reference and push did not use its update API. Replace it with a new array through update, for example items.update(xs => [...xs, item]).
 
-**Hinglish:** Array par push same reference mutate karta hai; signal update notify nahi hua. items.update(xs=>[...xs,item]) se nayi list do taaki derived quantity recompute ho.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -261,7 +263,11 @@ items.update(xs => [...xs, 'course']);
 console.log(size()); // 2
 ```
 
-**Expected behavior / Samjho:** A new array reference invalidates the computed size. / push ki jagah nayi reference do.
+**Expected behavior:** A new array reference invalidates the computed size.
+
+**Hinglish:** Array par push same reference mutate karta hai; signal update notify nahi hua. items.update(xs=>[...xs,item]) se nayi list do taaki derived quantity recompute ho.
+
+**Example samjho:** push ki jagah nayi reference do.
 
 <a name="q148"></a>
 

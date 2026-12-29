@@ -124,8 +124,6 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 
 **English:** TransferState makes selected server-side data available from the initial HTML to the browser. Angular's HTTP transfer cache normally caches eligible GET, HEAD and QUERY reads; credentials and private/no-store/no-cache policies exclude requests in documented cases. Explicitly exclude personalized endpoints (for example transferCache: false), and never embed secrets or rely on this mechanism as a CDN privacy control.
 
-**Hinglish:** TransferState server data initial HTML mein encode karke browser duplicate work kam kar sakta hai. HTTP transfer cache eligible reads ke liye hai; personalized endpoints explicitly exclude karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -133,7 +131,11 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 return this.http.get('/api/profile', {transferCache: false});
 ```
 
-**Expected behavior / Samjho:** The personalized request is explicitly excluded from HTTP transfer caching. / Profile response ko initial HTML transfer cache mein reuse nahi karna.
+**Expected behavior:** The personalized request is explicitly excluded from HTTP transfer caching.
+
+**Hinglish:** TransferState server data initial HTML mein encode karke browser duplicate work kam kar sakta hai. HTTP transfer cache eligible reads ke liye hai; personalized endpoints explicitly exclude karo.
+
+**Example samjho:** Profile response ko initial HTML transfer cache mein reuse nahi karna.
 
 <a name="q413"></a>
 
@@ -143,15 +145,17 @@ return this.http.get('/api/profile', {transferCache: false});
 
 **English:** A shared CDN cache could serve one user's personalized rendered content to another user. Use correct cache scope and no-store/private behavior for sensitive pages.
 
-**Hinglish:** Shared CDN cache personalized SSR HTML store kare to account A ka data account B ko mil sakta hai. Sensitive routes par private/no-store aur cache isolation enforce karo.
-
 **Practical example (illustrative excerpt)**
 
 ```text
 Cache-Control: private, no-store
 ```
 
-**Expected behavior / Samjho:** Example response policy for private SSR HTML. The application/CDN configuration must honor it and avoid storing personalized responses. / Shared cache leak rokne ke liye server aur CDN rules test karo.
+**Expected behavior:** Example response policy for private SSR HTML. The application/CDN configuration must honor it and avoid storing personalized responses.
+
+**Hinglish:** Shared CDN cache personalized SSR HTML store kare to account A ka data account B ko mil sakta hai. Sensitive routes par private/no-store aur cache isolation enforce karo.
+
+**Example samjho:** Shared cache leak rokne ke liye server aur CDN rules test karo.
 
 <a name="q414"></a>
 

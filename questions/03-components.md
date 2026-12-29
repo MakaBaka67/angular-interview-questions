@@ -12,15 +12,17 @@ Official reading: [components](https://angular.dev/guide/components) · [lifecyc
 
 **English:** Bind its input property in the parent template. The child declares an input contract; it should treat incoming objects as owned by the parent unless the API explicitly describes mutable shared state.
 
-**Hinglish:** Parent template mein child input bind karta hai. Child ko value read karni chahiye; shared mutable contract na ho to parent ke object ko directly badalna galat hai.
-
 **Practical example (exercise excerpt)**
 
 ```html
 <app-card [title]="course.title" (picked)="selected.set($event)" />
 ```
 
-**Expected behavior / Samjho:** The parent supplies the title and reacts to the child's typed event. / Parent data bhejta hai aur picked event par selection set karta hai. See [compiled component](../examples/components.ts).
+**Expected behavior:** The parent supplies the title and reacts to the child's typed event. See [compiled component](../examples/components.ts).
+
+**Hinglish:** Parent template mein child input bind karta hai. Child ko value read karni chahiye; shared mutable contract na ho to parent ke object ko directly badalna galat hai.
+
+**Example samjho:** Parent data bhejta hai aur picked event par selection set karta hai.
 
 <a name="q052"></a>
 
@@ -40,8 +42,6 @@ Official reading: [components](https://angular.dev/guide/components) · [lifecyc
 
 **English:** The input function defines a read-only signal whose value Angular updates from a bound consumer. Read it with parentheses, and use a computed signal to transform or combine it.
 
-**Hinglish:** input() read-only signal input banata hai jise Angular parent binding se update karta hai. Value ko inputName() se padho aur combined value computed mein nikalo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -54,7 +54,11 @@ export class Label {
 }
 ```
 
-**Expected behavior / Samjho:** A bound title of Angular renders ANGULAR; a required input has to be supplied by its consumer. / Parent ka title badle to computed display update hota hai. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+**Expected behavior:** A bound title of Angular renders ANGULAR; a required input has to be supplied by its consumer. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+
+**Hinglish:** input() read-only signal input banata hai jise Angular parent binding se update karta hai. Value ko inputName() se padho aur combined value computed mein nikalo.
+
+**Example samjho:** Parent ka title badle to computed display update hota hai.
 
 <a name="q054"></a>
 
@@ -94,8 +98,6 @@ export class Label {
 
 **English:** A model input exposes writable signal state and a matching change output for two-way binding. It works well for truly controlled values; a child should not silently mutate unrelated parent state.
 
-**Hinglish:** model() writable signal input aur matching change output together deta hai. Two-way controlled component mein suitable hai, unrelated parent state modify karne ke liye nahi.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -107,7 +109,11 @@ export class Stepper { count = model(0); }
 // Parent template: <app-stepper [(count)]="quantity" />
 ```
 
-**Expected behavior / Samjho:** Clicking + changes the child's model and the parent's matching bound signal/property. / Dono taraf count sync hota hai. See [compiled rating example](../examples/components.ts). [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+**Expected behavior:** Clicking + changes the child's model and the parent's matching bound signal/property. See [compiled rating example](../examples/components.ts). [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+
+**Hinglish:** model() writable signal input aur matching change output together deta hai. Two-way controlled component mein suitable hai, unrelated parent state modify karne ke liye nahi.
+
+**Example samjho:** Dono taraf count sync hota hai.
 
 <a name="q058"></a>
 
@@ -187,8 +193,6 @@ export class Stepper { count = model(0); }
 
 **English:** It runs as Angular destroys the instance. Release non-Angular resources, timers and manual subscriptions; DestroyRef offers scope-bound cleanup registration closer to setup code.
 
-**Hinglish:** ngOnDestroy par component-owned timer, listener aur manual subscription release karo. DestroyRef setup ke paas hi teardown register karne ka option deta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -200,7 +204,11 @@ const controller = new AbortController();
 destroyRef.onDestroy(() => controller.abort());
 ```
 
-**Expected behavior / Samjho:** Destruction aborts work that observes controller.signal. / Scope khatam hone par owned resource cancel hota hai.
+**Expected behavior:** Destruction aborts work that observes controller.signal.
+
+**Hinglish:** ngOnDestroy par component-owned timer, listener aur manual subscription release karo. DestroyRef setup ke paas hi teardown register karne ka option deta hai.
+
+**Example samjho:** Scope khatam hone par owned resource cancel hota hai.
 
 <a name="q066"></a>
 

@@ -12,8 +12,6 @@ Official reading: [releases](https://angular.dev/reference/releases) · [ChangeD
 
 **English:** The old name no longer describes the default selection, which is OnPush in v22. Eager explicitly opts into eager view checking; the deprecated Default alias remains for migration where supported.
 
-**Hinglish:** Angular 22 mein actual default OnPush hua, isliye purana Default naam misleading hai. Eager explicitly broad checking opt-in hai; deprecated alias transition ke liye available hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -26,7 +24,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 export class Example {}
 ```
 
-**Expected behavior / Samjho:** In Angular 22 this explicitly opts into eager checking; omitted strategy means OnPush. / Eager legacy need ho tab explicitly configure karo. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+**Expected behavior:** In Angular 22 this explicitly opts into eager checking; omitted strategy means OnPush. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+
+**Hinglish:** Angular 22 mein actual default OnPush hua, isliye purana Default naam misleading hai. Eager explicitly broad checking opt-in hai; deprecated alias transition ke liye available hai.
+
+**Example samjho:** Eager legacy need ho tab explicitly configure karo.
 
 <a name="q502"></a>
 
@@ -46,8 +48,6 @@ export class Example {}
 
 **English:** The Service decorator introduced in Angular 22 is a concise way to declare a service that is automatically provided at the root unless configured otherwise. It is designed for dependencies resolved with inject(); use Injectable for constructor injection or specialized metadata.
 
-**Hinglish:** Angular 22 ka @Service() root auto-provided service declare karne ka concise tareeka hai aur inject() style use karta hai. Constructor injection/special metadata ke liye @Injectable rakho.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -61,7 +61,11 @@ export class MessageService {
 const messages = inject(MessageService);
 ```
 
-**Expected behavior / Samjho:** The service is root auto-provided by default and getMessage returns Hello. / Ordinary service ko manual root provider declare nahi karna padta. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+**Expected behavior:** The service is root auto-provided by default and getMessage returns Hello. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+
+**Hinglish:** Angular 22 ka @Service() root auto-provided service declare karne ka concise tareeka hai aur inject() style use karta hai. Constructor injection/special metadata ke liye @Injectable rakho.
+
+**Example samjho:** Ordinary service ko manual root provider declare nahi karna padta.
 
 <a name="q504"></a>
 
@@ -81,8 +85,6 @@ const messages = inject(MessageService);
 
 **English:** It lets a service loader defer code loading through a dynamic import. After loading, the dependency resolves through normal Angular DI; the service needs appropriate auto-provision and callers await its availability.
 
-**Hinglish:** injectAsync rarely-used auto-provided service ka code dynamic import se lazy load karta hai. Resolve hone ke baad regular DI instance milta hai, call karne se pehle await karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -96,7 +98,11 @@ async exportReport() {
 }
 ```
 
-**Expected behavior / Samjho:** The auto-provided ReportExporter service loads on demand, if no eager import collapses the chunk. / Invoke aur await karne par lazy service resolve hoti hai. Import injectAsync.
+**Expected behavior:** The auto-provided ReportExporter service loads on demand, if no eager import collapses the chunk. Import injectAsync.
+
+**Hinglish:** injectAsync rarely-used auto-provided service ka code dynamic import se lazy load karta hai. Resolve hone ke baad regular DI instance milta hai, call karne se pehle await karo.
+
+**Example samjho:** Invoke aur await karne par lazy service resolve hoti hai.
 
 <a name="q506"></a>
 
@@ -136,8 +142,6 @@ async exportReport() {
 
 **English:** It lets template type checking enforce exhaustiveness over suitable union discriminants. Extending that union with a missing case can then become a compile failure; follow documented restrictions for function-call expressions and nested discriminants.
 
-**Hinglish:** @default never suitable union exhaustiveness template compiler se enforce karata hai. Naya union member add karke case miss ho to compile error mil sakta hai; documented syntax use karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -149,7 +153,11 @@ async exportReport() {
 }
 ```
 
-**Expected behavior / Samjho:** The local currentState allows narrowing of a loading/ready union; adding an unhandled union member produces a diagnostic. A signal call directly as the switch condition cannot be narrowed this way. / @let se variable banao taaki missing case compile-time par pakda jaye. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+**Expected behavior:** The local currentState allows narrowing of a loading/ready union; adding an unhandled union member produces a diagnostic. A signal call directly as the switch condition cannot be narrowed this way. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+
+**Hinglish:** @default never suitable union exhaustiveness template compiler se enforce karata hai. Naya union member add karke case miss ho to compile error mil sakta hai; documented syntax use karo.
+
+**Example samjho:** @let se variable banao taaki missing case compile-time par pakda jaye.
 
 <a name="q510"></a>
 

@@ -34,8 +34,6 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 
 **English:** Supported triggers include combinations of idle, viewport, interaction, hover, timer, immediate or a when expression. Match triggers to user need and test keyboard/accessibility behavior.
 
-**Hinglish:** @defer idle, viewport, interaction, hover, timer, immediate ya when expression se trigger ho sakta hai. User requirement aur accessible keyboard behavior ke according trigger select karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -50,7 +48,11 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 }
 ```
 
-**Expected behavior / Samjho:** An eligible deferred dependency can prefetch at idle and render after the viewport trigger. / Placeholder aur loading/error visible; actual code splitting ko build mein verify karo.
+**Expected behavior:** An eligible deferred dependency can prefetch at idle and render after the viewport trigger.
+
+**Hinglish:** @defer idle, viewport, interaction, hover, timer, immediate ya when expression se trigger ho sakta hai. User requirement aur accessible keyboard behavior ke according trigger select karo.
+
+**Example samjho:** Placeholder aur loading/error visible; actual code splitting ko build mein verify karo.
 
 <a name="q379"></a>
 

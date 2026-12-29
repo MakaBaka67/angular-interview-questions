@@ -52,8 +52,6 @@ Official reading: [overview](https://angular.dev/overview) · [releases](https:/
 
 **English:** A standalone component declares the directives, pipes and components its template needs in `imports`. It need not belong to an NgModule; current Angular defaults to standalone declarations, while legacy declarations can opt out.
 
-**Hinglish:** Standalone component apni template dependencies imports mein batata hai. Use kisi NgModule mein declare nahi karna; purane declarations standalone mode se opt out kar sakte hain.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -67,7 +65,11 @@ import { Component } from '@angular/core';
 export class Greeting {}
 ```
 
-**Expected behavior / Samjho:** A standalone parent imports Greeting to use <app-greeting>. No NgModule declaration is needed. / Parent ke imports mein Greeting do; module declaration ki zaroorat nahi.
+**Expected behavior:** A standalone parent imports Greeting to use <app-greeting>. No NgModule declaration is needed.
+
+**Hinglish:** Standalone component apni template dependencies imports mein batata hai. Use kisi NgModule mein declare nahi karna; purane declarations standalone mode se opt out kar sakte hain.
+
+**Example samjho:** Parent ke imports mein Greeting do; module declaration ki zaroorat nahi.
 
 <a name="q006"></a>
 
@@ -76,8 +78,6 @@ export class Greeting {}
 **Intermediate**
 
 **English:** `bootstrapApplication(App, appConfig)` creates the application and its environment injector, uses config providers, and starts rendering the standalone root component. Provider setup belongs in configuration rather than the root view constructor.
-
-**Hinglish:** bootstrapApplication standalone root ko render karna shuru karta hai aur application/environment injector banata hai. Router jaise app-level providers appConfig mein dena behtar hai.
 
 **Practical example (illustrative excerpt)**
 
@@ -90,7 +90,11 @@ import { routes } from './app.routes';
 bootstrapApplication(App, {providers: [provideRouter(routes)]});
 ```
 
-**Expected behavior / Samjho:** The root starts with route providers available. / Root component ke saath router services configure ho jaati hain. App and routes are application files.
+**Expected behavior:** The root starts with route providers available. App and routes are application files.
+
+**Hinglish:** bootstrapApplication standalone root ko render karna shuru karta hai aur application/environment injector banata hai. Router jaise app-level providers appConfig mein dena behtar hai.
+
+**Example samjho:** Root component ke saath router services configure ho jaati hain.
 
 <a name="q007"></a>
 
@@ -100,8 +104,6 @@ bootstrapApplication(App, {providers: [provideRouter(routes)]});
 
 **English:** Run `npx @angular/cli@22 new my-app` using a compatible Node version and select options. Enter the directory, install from the generated lockfile when appropriate, and run `npm start` to start the configured dev server.
 
-**Hinglish:** Compatible Node install karo, phir npx @angular/cli@22 new my-app chalao. Generated folder mein jaakar lockfile ke hisaab se dependencies install karo aur npm start chalao.
-
 **Practical example (illustrative excerpt)**
 
 ```bash
@@ -110,7 +112,11 @@ cd interview-lab
 npm start
 ```
 
-**Expected behavior / Samjho:** The CLI creates the workspace, installs dependencies by default, and starts a development server. / Browser mein dev app khulti hai.
+**Expected behavior:** The CLI creates the workspace, installs dependencies by default, and starts a development server.
+
+**Hinglish:** Compatible Node install karo, phir npx @angular/cli@22 new my-app chalao. Generated folder mein jaakar lockfile ke hisaab se dependencies install karo aur npm start chalao.
+
+**Example samjho:** Browser mein dev app khulti hai.
 
 <a name="q008"></a>
 

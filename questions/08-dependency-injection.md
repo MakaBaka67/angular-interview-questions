@@ -62,8 +62,6 @@ Official reading: [di](https://angular.dev/guide/di) · [dependency-injection-pr
 
 **English:** It supplies an existing value for a token, often immutable configuration or a test double. It does not call a constructor/factory; treat shared object mutation as a deliberate policy.
 
-**Hinglish:** useValue existing value ko provider banata hai: configuration ya test double jaise. Factory/constructor call nahi hoti; mutable shared object ki policy clear rakho.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -74,7 +72,11 @@ const providers = [
 ];
 ```
 
-**Expected behavior / Samjho:** The token resolves the already-created string. / useValue ko factory invoke karne ki zaroorat nahi. See [DI exercise and tests](../examples/providers.ts).
+**Expected behavior:** The token resolves the already-created string. See [DI exercise and tests](../examples/providers.ts).
+
+**Hinglish:** useValue existing value ko provider banata hai: configuration ya test double jaise. Factory/constructor call nahi hoti; mutable shared object ki policy clear rakho.
+
+**Example samjho:** useValue ko factory invoke karne ki zaroorat nahi.
 
 <a name="q182"></a>
 
@@ -94,8 +96,6 @@ const providers = [
 
 **English:** It aliases one token to an already provided token, preserving that provider's identity. Unlike using the same class twice with useClass, aliasing avoids accidentally constructing separate instances.
 
-**Hinglish:** useExisting ek token ko already registered token ka alias banata hai. useClass separately instance create kar sakta hai; alias same identity preserve karta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -109,7 +109,11 @@ const injector = Injector.create({providers: [
 console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
 ```
 
-**Expected behavior / Samjho:** Output: true; alias preserves identity. / Dono tokens se same instance resolve hota hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: true; alias preserves identity. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** useExisting ek token ko already registered token ka alias banata hai. useClass separately instance create kar sakta hai; alias same identity preserve karta hai.
+
+**Example samjho:** Dono tokens se same instance resolve hota hai.
 
 <a name="q184"></a>
 

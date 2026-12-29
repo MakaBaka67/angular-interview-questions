@@ -42,15 +42,17 @@ Official reading: [security](https://angular.dev/best-practices/security) · [a1
 
 **English:** Render it as ordinary escaped text by default or use a reviewed HTML sanitization policy if rich text is required. Never bypass trust checks to make arbitrary user-generated markup display.
 
-**Hinglish:** Comment mein HTML event handler aaya ho to by default escaped text show karo. Rich text requirement ho to reviewed sanitizer use karo, arbitrary HTML bypass mat karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
 <p>{{ commentFromUser }}</p>
 ```
 
-**Expected behavior / Samjho:** A string containing HTML appears as literal text instead of executable markup. / Comment ke tags ko code ki tarah execute nahi karte.
+**Expected behavior:** A string containing HTML appears as literal text instead of executable markup.
+
+**Hinglish:** Comment mein HTML event handler aaya ho to by default escaped text show karo. Rich text requirement ho to reviewed sanitizer use karo, arbitrary HTML bypass mat karo.
+
+**Example samjho:** Comment ke tags ko code ki tarah execute nahi karte.
 
 <a name="q455"></a>
 
@@ -100,8 +102,6 @@ Official reading: [security](https://angular.dev/best-practices/security) · [a1
 
 **English:** Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF-TOKEN header to eligible mutating relative or same-origin requests; GET, HEAD and QUERY do not receive it. The token cookie must be readable to the client, unlike an HttpOnly session cookie. The server must issue and validate the token, and cross-origin clients require an explicit security design.
 
-**Hinglish:** Default XSRF interceptor readable XSRF-TOKEN cookie se X-XSRF-TOKEN header eligible relative/same-origin mutating requests par bhejta hai; GET/HEAD/QUERY nahi. Backend validation essential hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -111,7 +111,11 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 }))];
 ```
 
-**Expected behavior / Samjho:** The configured interceptor uses these names on eligible requests; the server must set and validate the corresponding token. / Frontend alone CSRF protection complete nahi karta.
+**Expected behavior:** The configured interceptor uses these names on eligible requests; the server must set and validate the corresponding token.
+
+**Hinglish:** Default XSRF interceptor readable XSRF-TOKEN cookie se X-XSRF-TOKEN header eligible relative/same-origin mutating requests par bhejta hai; GET/HEAD/QUERY nahi. Backend validation essential hai.
+
+**Example samjho:** Frontend alone CSRF protection complete nahi karta.
 
 <a name="q460"></a>
 
@@ -181,8 +185,6 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** Connect a visible label through for/id or use an appropriate accessible naming technique. Placeholder text alone is not a reliable label and should not replace instructions.
 
-**Hinglish:** Input ko visible label for/id se connect kar sakte ho. Appropriate accessible naming alternative use karo; placeholder alone label ka reliable replacement nahi.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -191,7 +193,11 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 <p id="email-help">Use the address for your account.</p>
 ```
 
-**Expected behavior / Samjho:** The input has a visible accessible label and associated instructions. / Screen reader field ka naam aur help text identify kar sakta hai.
+**Expected behavior:** The input has a visible accessible label and associated instructions.
+
+**Hinglish:** Input ko visible label for/id se connect kar sakte ho. Appropriate accessible naming alternative use karo; placeholder alone label ka reliable replacement nahi.
+
+**Example samjho:** Screen reader field ka naam aur help text identify kar sakta hai.
 
 <a name="q467"></a>
 
@@ -251,15 +257,17 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** Prefer a native button with proper type; implement custom keyboard semantics only when necessary and test focus, activation and disabled behavior across input methods.
 
-**Hinglish:** Custom button mouse se chale par Enter/Space se nahi to native button prefer karo. Custom behavior unavoidable ho to keyboard activation, focus aur disabled semantics implement/test karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
 <button type="button" (click)="addItem()">Add item</button>
 ```
 
-**Expected behavior / Samjho:** A native button supports mouse and keyboard activation by default. / Div par manually keyboard behavior banane ki zaroorat nahi.
+**Expected behavior:** A native button supports mouse and keyboard activation by default.
+
+**Hinglish:** Custom button mouse se chale par Enter/Space se nahi to native button prefer karo. Custom behavior unavoidable ho to keyboard activation, focus aur disabled semantics implement/test karo.
+
+**Example samjho:** Div par manually keyboard behavior banane ki zaroorat nahi.
 
 <a name="q473"></a>
 

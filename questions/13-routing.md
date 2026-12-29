@@ -12,8 +12,6 @@ Official reading: [routing](https://angular.dev/guide/routing) · [route-guards]
 
 **English:** Supply route definitions through provideRouter in application providers, import RouterOutlet into the shell, and use RouterLink in templates. The outlet displays the activated matched component.
 
-**Hinglish:** Standalone routing setup mein app providers par provideRouter(routes), root template mein RouterOutlet aur links ke liye RouterLink import karo. Outlet matched activated component render karta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -25,7 +23,11 @@ const routes: Routes = [
 export const appConfig = {providers:[provideRouter(routes)]};
 ```
 
-**Expected behavior / Samjho:** With RouterOutlet in the shell, /courses loads the lazy component. / Feature file zarurat par load hoti hai. The Courses file belongs to your app.
+**Expected behavior:** With RouterOutlet in the shell, /courses loads the lazy component. The Courses file belongs to your app.
+
+**Hinglish:** Standalone routing setup mein app providers par provideRouter(routes), root template mein RouterOutlet aur links ke liye RouterLink import karo. Outlet matched activated component render karta hai.
+
+**Example samjho:** Feature file zarurat par load hoti hai.
 
 <a name="q302"></a>
 
@@ -165,8 +167,6 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** Return a UrlTree or documented RedirectCommand when appropriate, allowing the Router to coordinate the redirect. Prefer this to imperatively navigating and returning false in the same control flow.
 
-**Hinglish:** Guard redirect ke liye UrlTree ya RedirectCommand return karo. Router ko navigation coordinate karne do; navigate() aur false ek hi branch mein mix karna avoid karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -178,7 +178,11 @@ export const guard: CanActivateFn = () =>
   inject(CAN_VIEW_LAB) || inject(Router).createUrlTree(['/']);
 ```
 
-**Expected behavior / Samjho:** A false capability returns a redirect tree; this is not backend authorization. / Router redirect handle karta hai. See [compiled guard](../examples/routes.ts).
+**Expected behavior:** A false capability returns a redirect tree; this is not backend authorization. See [compiled guard](../examples/routes.ts).
+
+**Hinglish:** Guard redirect ke liye UrlTree ya RedirectCommand return karo. Router ko navigation coordinate karne do; navigate() aur false ek hi branch mein mix karna avoid karo.
+
+**Example samjho:** Router redirect handle karta hai.
 
 <a name="q316"></a>
 
@@ -268,8 +272,6 @@ export const guard: CanActivateFn = () =>
 
 **English:** Encode meaningful filter state in query parameters and update the page parameter via Router while deliberately preserving relevant keys. Distinguish default values from absent parameters and test direct bookmarked links.
 
-**Hinglish:** Search/filter state ko URL query params mein rakho jab bookmark/share useful ho. Page change par required filter params preserve karo aur direct link test karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -281,7 +283,11 @@ this.router.navigate([], {
 });
 ```
 
-**Expected behavior / Samjho:** The page is updated while existing filter parameters are retained. / Bookmarkable search filters safe rehte hain.
+**Expected behavior:** The page is updated while existing filter parameters are retained.
+
+**Hinglish:** Search/filter state ko URL query params mein rakho jab bookmark/share useful ho. Page change par required filter params preserve karo aur direct link test karo.
+
+**Example samjho:** Bookmarkable search filters safe rehte hain.
 
 <a name="q325"></a>
 

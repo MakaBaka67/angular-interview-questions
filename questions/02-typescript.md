@@ -42,8 +42,6 @@ Official reading: [everyday-types.html](https://www.typescriptlang.org/docs/hand
 
 **English:** Interfaces are erased from JavaScript output, so an injector has no runtime token for them. Use an InjectionToken typed with that interface and configure a provider value or factory.
 
-**Hinglish:** DI ko real runtime token chahiye, lekin interface compiled JS mein nahi hota. Interface se typed InjectionToken banao aur uska value ya factory provider register karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -57,7 +55,11 @@ export const providers = [
 const origin = inject(CONFIG).apiOrigin;
 ```
 
-**Expected behavior / Samjho:** origin is the configured URL even though Config disappears at runtime. / Interface erased hai, token runtime identity deta hai.
+**Expected behavior:** origin is the configured URL even though Config disappears at runtime.
+
+**Hinglish:** DI ko real runtime token chahiye, lekin interface compiled JS mein nahi hota. Interface se typed InjectionToken banao aur uska value ya factory provider register karo.
+
+**Example samjho:** Interface erased hai, token runtime identity deta hai.
 
 <a name="q030"></a>
 
@@ -77,8 +79,6 @@ const origin = inject(CONFIG).apiOrigin;
 
 **English:** It combines variants with a shared literal property, enabling safe narrowing. Represent loading, success and failure as tagged states so the view cannot confuse missing data with a real empty value.
 
-**Hinglish:** Discriminated union mein har variant ka common literal tag hota hai. Loading, success aur failure ko alag states rakhoge to impossible UI combinations kam honge.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -94,7 +94,11 @@ function label(s: RequestState) {
 }
 ```
 
-**Expected behavior / Samjho:** Each branch narrows its fields; label({kind:'success',items:['Angular']}) returns Angular. / Success state mein compiler items ko valid samajhta hai.
+**Expected behavior:** Each branch narrows its fields; label({kind:'success',items:['Angular']}) returns Angular.
+
+**Hinglish:** Discriminated union mein har variant ka common literal tag hota hai. Loading, success aur failure ko alag states rakhoge to impossible UI combinations kam honge.
+
+**Example samjho:** Success state mein compiler items ko valid samajhta hai.
 
 <a name="q032"></a>
 
@@ -144,8 +148,6 @@ function label(s: RequestState) {
 
 **English:** It verifies a literal against a target shape while retaining narrower inferred types where possible. It is useful for configuration maps and route data to catch misspelled keys without broad assertions.
 
-**Hinglish:** satisfies kisi literal ko expected shape ke against check karta hai, par useful inferred specific types rakhta hai. Route configuration mein spelling errors pakadne mein madad milti hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -156,7 +158,11 @@ const labels = {
 } satisfies Record<Status, string>;
 ```
 
-**Expected behavior / Samjho:** Removing done produces a type error; this catches an incomplete mapping. / Missing key compile time par pakdi jaati hai.
+**Expected behavior:** Removing done produces a type error; this catches an incomplete mapping.
+
+**Hinglish:** satisfies kisi literal ko expected shape ke against check karta hai, par useful inferred specific types rakhta hai. Route configuration mein spelling errors pakadne mein madad milti hai.
+
+**Example samjho:** Missing key compile time par pakdi jaati hai.
 
 <a name="q037"></a>
 

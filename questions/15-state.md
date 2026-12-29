@@ -32,8 +32,6 @@ Official reading: [signals](https://angular.dev/guide/signals) · [hierarchical-
 
 **English:** An injectable service privately owns state and exposes read-only signals/observables with intention-revealing methods. Scope the service according to its ownership and ensure consumers cannot mutate state references unexpectedly.
 
-**Hinglish:** Service store privately signal/Observable state own karta hai aur read-only state plus explicit update methods expose karta hai. Provider scope ownership ke according choose karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -48,7 +46,11 @@ export class FavoritesStore {
 }
 ```
 
-**Expected behavior / Samjho:** The owner updates IDs; consumers only read the exposed signal. / Store ownership clear hai aur duplicate ID add nahi hoti.
+**Expected behavior:** The owner updates IDs; consumers only read the exposed signal.
+
+**Hinglish:** Service store privately signal/Observable state own karta hai aur read-only state plus explicit update methods expose karta hai. Provider scope ownership ke according choose karo.
+
+**Example samjho:** Store ownership clear hai aur duplicate ID add nahi hoti.
 
 <a name="q354"></a>
 

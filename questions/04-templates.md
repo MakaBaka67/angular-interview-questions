@@ -22,8 +22,6 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Square brackets pass an expression value to a DOM property or directive/component input. Unlike plain HTML attributes, property binding can pass booleans, objects and other typed values.
 
-**Hinglish:** Property binding [property] expression ka typed value DOM property ya component input ko deta hai. Object aur boolean plain HTML string attribute ki tarah nahi banne chahiye.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -31,7 +29,11 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 <button (click)="save()">Submit</button>
 ```
 
-**Expected behavior / Samjho:** The first button follows the boolean property; the second invokes save on activation. / Disabled ka string attribute nahi, real boolean bind hota hai.
+**Expected behavior:** The first button follows the boolean property; the second invokes save on activation.
+
+**Hinglish:** Property binding [property] expression ka typed value DOM property ya component input ko deta hai. Object aur boolean plain HTML string attribute ki tarah nahi banne chahiye.
+
+**Example samjho:** Disabled ka string attribute nahi, real boolean bind hota hai.
 
 <a name="q078"></a>
 
@@ -91,8 +93,6 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** It conditionally includes a branch of the template and can introduce an alias for a condition result. Unlike hiding with CSS, an absent branch does not maintain the rendered child view.
 
-**Hinglish:** @if condition true ho to actual embedded view render karta hai. CSS hiding se DOM preserve hota hai, par absent @if branch ka child view exist nahi karta.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -107,7 +107,11 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 }
 ```
 
-**Expected behavior / Samjho:** Loading is distinct from a legitimate empty result; stable IDs track rows. / Loading aur empty separate UI hain.
+**Expected behavior:** Loading is distinct from a legitimate empty result; stable IDs track rows.
+
+**Hinglish:** @if condition true ho to actual embedded view render karta hai. CSS hiding se DOM preserve hota hai, par absent @if branch ka child view exist nahi karta.
+
+**Example samjho:** Loading aur empty separate UI hain.
 
 <a name="q084"></a>
 
@@ -167,8 +171,6 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** It binds the result of a template expression to a local variable, reducing repetition and improving readability. The value is updated through the rendering model rather than being assignable like a normal JavaScript let.
 
-**Hinglish:** @let template expression ko local naam deta hai. Repeated expression readable banta hai, lekin JS let ki tarah us variable ko assign nahi karte.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -176,7 +178,11 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 <p>Hello, {{fullName}}</p>
 ```
 
-**Expected behavior / Samjho:** The local value stays derived from its inputs. / Template mein repetition kam hoti hai; local variable assign nahi karte.
+**Expected behavior:** The local value stays derived from its inputs.
+
+**Hinglish:** @let template expression ko local naam deta hai. Repeated expression readable banta hai, lekin JS let ki tarah us variable ko assign nahi karte.
+
+**Example samjho:** Template mein repetition kam hoti hai; local variable assign nahi karte.
 
 <a name="q090"></a>
 
@@ -236,8 +242,6 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** It renders a TemplateRef with a supplied context at another location. Import the directive and document context keys so reusable rows or slots receive well-defined values.
 
-**Hinglish:** NgTemplateOutlet ek TemplateRef ko dusri jagah provided context ke saath instantiate karta hai. Directive import karo aur context keys ka contract clear rakho.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -249,7 +253,11 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
   [ngTemplateOutletContext]="{ $implicit: query() }" />
 ```
 
-**Expected behavior / Samjho:** Import NgTemplateOutlet in the host. The displayed name comes from the outlet context. / Consumer context se reusable template data leta hai. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+**Expected behavior:** Import NgTemplateOutlet in the host. The displayed name comes from the outlet context. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
+
+**Hinglish:** NgTemplateOutlet ek TemplateRef ko dusri jagah provided context ke saath instantiate karta hai. Directive import karo aur context keys ka contract clear rakho.
+
+**Example samjho:** Consumer context se reusable template data leta hai.
 
 <a name="q096"></a>
 
@@ -299,8 +307,6 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Boolean HTML attributes are true by presence, even when their text is false. Use property binding [disabled]="isBusy" so the button's boolean property changes correctly.
 
-**Hinglish:** disabled boolean HTML attribute ki presence hi true hoti hai, disabled="false" bhi disabled karega. [disabled]="isBusy" se real boolean DOM property bind karo.
-
 **Practical example (illustrative excerpt)**
 
 ```html
@@ -308,4 +314,8 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 <button [disabled]="false">Enabled button</button>
 ```
 
-**Expected behavior / Samjho:** First: disabled; second: enabled. / Boolean HTML attribute ki presence aur DOM property binding alag hain.
+**Expected behavior:** First: disabled; second: enabled.
+
+**Hinglish:** disabled boolean HTML attribute ki presence hi true hoti hai, disabled="false" bhi disabled karega. [disabled]="isBusy" se real boolean DOM property bind karo.
+
+**Example samjho:** Boolean HTML attribute ki presence aur DOM property binding alag hain.

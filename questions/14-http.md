@@ -42,8 +42,6 @@ Official reading: [http](https://angular.dev/guide/http) · [making-requests](ht
 
 **English:** Methods add/set/delete return new instances rather than modifying the existing object. Save the returned instance or build parameters using a supported object option.
 
-**Hinglish:** HttpParams aur HttpHeaders immutable hain: set/append/delete new instance return karte hain. Returned object assign karna bhoologe to request options unchanged rahenge.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -55,7 +53,11 @@ params = params.set('page','2');
 console.log(params.get('page')); // '2'
 ```
 
-**Expected behavior / Samjho:** Methods return new HttpParams; assignment preserves changes. / Original object mutate nahi hota. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Methods return new HttpParams; assignment preserves changes. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** HttpParams aur HttpHeaders immutable hain: set/append/delete new instance return karte hain. Returned object assign karna bhoologe to request options unchanged rahenge.
+
+**Example samjho:** Original object mutate nahi hota.
 
 <a name="q330"></a>
 
@@ -85,8 +87,6 @@ console.log(params.get('page')); // '2'
 
 **English:** Pass them through withInterceptors as a feature of provideHttpClient. Order matters because each interceptor wraps the subsequent chain and may modify the request or resulting events.
 
-**Hinglish:** Functional interceptors ko provideHttpClient(withInterceptors([...])) se configure kar sakte ho. Chain ka order matter karta hai kyunki har interceptor next request/response ko wrap karta hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -96,7 +96,11 @@ const demoHeader: HttpInterceptorFn = (req, next) =>
 export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 ```
 
-**Expected behavior / Samjho:** Cloned outgoing requests carry the demo header without modifying the original metadata. / Functional interceptor order configuration se clear hai. See [compiled example](../examples/http-api.ts).
+**Expected behavior:** Cloned outgoing requests carry the demo header without modifying the original metadata. See [compiled example](../examples/http-api.ts).
+
+**Hinglish:** Functional interceptors ko provideHttpClient(withInterceptors([...])) se configure kar sakte ho. Chain ka order matter karta hai kyunki har interceptor next request/response ko wrap karta hai.
+
+**Example samjho:** Functional interceptor order configuration se clear hai.
 
 <a name="q333"></a>
 
@@ -276,8 +280,6 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **English:** Use provideHttpClient followed by provideHttpClientTesting with HttpTestingController; assert URL, method, params and headers, flush controlled outcomes, and verify no outstanding requests remain.
 
-**Hinglish:** HTTP service unit test mein provideHttpClient ke baad provideHttpClientTesting register karo. HttpTestingController se actual method/URL/params check, fake result flush aur outstanding request verify karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -292,4 +294,8 @@ mock.expectOne('/api/items').flush(['Angular']);
 mock.verify();
 ```
 
-**Expected behavior / Samjho:** The subscriber receives ['Angular'] from the fake backend, with no real network call. / Test controller request aur response control karta hai. Import TestBed and HTTP/testing APIs.
+**Expected behavior:** The subscriber receives ['Angular'] from the fake backend, with no real network call. Import TestBed and HTTP/testing APIs.
+
+**Hinglish:** HTTP service unit test mein provideHttpClient ke baad provideHttpClientTesting register karo. HttpTestingController se actual method/URL/params check, fake result flush aur outstanding request verify karo.
+
+**Example samjho:** Test controller request aur response control karta hai.

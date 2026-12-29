@@ -12,8 +12,6 @@ Official reading: [operators](https://rxjs.dev/guide/operators) · [shareReplay]
 
 **English:** It subscribes to the newest inner observable and unsubscribes the previous one. This matches type-ahead results where old queries are irrelevant; it may be inappropriate for writes that must all finish.
 
-**Hinglish:** switchMap newer query par previous inner subscription cancel karta hai. Type-ahead mein latest result chahiye; har write complete karni ho to ye wrong choice ho sakta hai.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -25,7 +23,11 @@ query$.next('old');
 query$.next('new');
 ```
 
-**Expected behavior / Samjho:** Only new is emitted after the delay. / Purani inner subscription cancel hoti hai. See [virtual-time cancellation test](../examples/search.test.ts).
+**Expected behavior:** Only new is emitted after the delay. See [virtual-time cancellation test](../examples/search.test.ts).
+
+**Hinglish:** switchMap newer query par previous inner subscription cancel karta hai. Type-ahead mein latest result chahiye; har write complete karni ho to ye wrong choice ho sakta hai.
+
+**Example samjho:** Purani inner subscription cancel hoti hai.
 
 <a name="q227"></a>
 
@@ -65,8 +67,6 @@ query$.next('new');
 
 **English:** It emits tuples when any source changes after each source has emitted at least once. Add meaningful initial values where a source may otherwise never produce a value.
 
-**Hinglish:** combineLatest sab sources ke at least ek value emit karne ke baad kisi bhi source change par latest combined tuple deta hai. Missing initial value se UI ruk sakti hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -77,7 +77,11 @@ combineLatest([term$, page$]).subscribe(console.log);
 page$.next(2);
 ```
 
-**Expected behavior / Samjho:** Output: ['angular',1], then ['angular',2]. / Dono sources initialize hone ke baad latest combination milta hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: ['angular',1], then ['angular',2]. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** combineLatest sab sources ke at least ek value emit karne ke baad kisi bhi source change par latest combined tuple deta hai. Missing initial value se UI ruk sakti hai.
+
+**Example samjho:** Dono sources initialize hone ke baad latest combination milta hai.
 
 <a name="q231"></a>
 
@@ -217,8 +221,6 @@ page$.next(2);
 
 **English:** It can ignore multiple clicks while one stream is active, but payments require server-side idempotency and a clear pending state. A refresh or network retry can still submit again.
 
-**Hinglish:** exhaustMap active payment request ke dauran clicks ignore kar sakta hai, par refresh/retry se duplicate charge ka risk rehta hai. Backend idempotency aur pending UI required hain.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -230,7 +232,11 @@ clicks$.next();
 clicks$.next();
 ```
 
-**Expected behavior / Samjho:** One simulated result is emitted; the second rapid event is ignored while active. / Real payment safety ke liye backend idempotency bhi chahiye.
+**Expected behavior:** One simulated result is emitted; the second rapid event is ignored while active.
+
+**Hinglish:** exhaustMap active payment request ke dauran clicks ignore kar sakta hai, par refresh/retry se duplicate charge ka risk rehta hai. Backend idempotency aur pending UI required hain.
+
+**Example samjho:** Real payment safety ke liye backend idempotency bhi chahiye.
 
 <a name="q245"></a>
 

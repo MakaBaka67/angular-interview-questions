@@ -12,8 +12,6 @@ Official reading: [form-validation](https://angular.dev/guide/forms/form-validat
 
 **English:** Attach it to the group containing both controls so it can compare current values and report a mismatch error on the group. Avoid imperatively replacing child validation errors that belong to other rules.
 
-**Hinglish:** Password-confirmation ka validator dono controls ke common FormGroup par rakho. Mismatch group error return karo; child ke unrelated validation errors overwrite mat karo.
-
 **Practical example (exercise excerpt)**
 
 ```typescript
@@ -25,7 +23,11 @@ export function matchPasswords(control: AbstractControl): ValidationErrors|null 
 }
 ```
 
-**Expected behavior / Samjho:** Register as a group validator; mismatch returns an error object on the group. / Group dono field values compare karta hai. See [compiled/tested registration form](../examples/forms.ts).
+**Expected behavior:** Register as a group validator; mismatch returns an error object on the group. See [compiled/tested registration form](../examples/forms.ts).
+
+**Hinglish:** Password-confirmation ka validator dono controls ke common FormGroup par rakho. Mismatch group error return karo; child ke unrelated validation errors overwrite mat karo.
+
+**Example samjho:** Group dono field values compare karta hai.
 
 <a name="q277"></a>
 
@@ -45,8 +47,6 @@ export function matchPasswords(control: AbstractControl): ValidationErrors|null 
 
 **English:** It replaces synchronous validators for that control. To extend existing behavior use addValidators where appropriate, then updateValueAndValidity to recalculate status.
 
-**Hinglish:** setValidators existing synchronous rules replace karta hai. Naya rule add karna ho to addValidators aur uske baad updateValueAndValidity call karo.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -57,7 +57,11 @@ name.updateValueAndValidity();
 console.log(name.hasError('minlength'));
 ```
 
-**Expected behavior / Samjho:** Output: true. / Naye validator ko recalculate karne ke baad status invalid hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+**Expected behavior:** Output: true. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
+
+**Hinglish:** setValidators existing synchronous rules replace karta hai. Naya rule add karna ho to addValidators aur uske baad updateValueAndValidity call karo.
+
+**Example samjho:** Naye validator ko recalculate karne ke baad status invalid hai.
 
 <a name="q279"></a>
 
@@ -107,8 +111,6 @@ console.log(name.hasError('minlength'));
 
 **English:** It updates the widget from the form model without reporting a fresh user-originated change. Calling registered onChange during writeValue can create feedback loops.
 
-**Hinglish:** writeValue form model se widget ko synchronize karta hai. Usi write par onChange trigger karoge to programmatic value ko user edit samajhkar feedback loop ban sakta hai.
-
 **Practical example (illustrative excerpt)**
 
 ```typescript
@@ -121,7 +123,11 @@ class ValueAccessorSketch {
 }
 ```
 
-**Expected behavior / Samjho:** Model write does not invoke the callback; userSelect does. / Model write aur user event separate rakhe gaye. This is an illustrative subset, not a full CVA.
+**Expected behavior:** Model write does not invoke the callback; userSelect does. This is an illustrative subset, not a full CVA.
+
+**Hinglish:** writeValue form model se widget ko synchronize karta hai. Usi write par onChange trigger karoge to programmatic value ko user edit samajhkar feedback loop ban sakta hai.
+
+**Example samjho:** Model write aur user event separate rakhe gaye.
 
 <a name="q284"></a>
 
