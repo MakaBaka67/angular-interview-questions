@@ -12,7 +12,17 @@ Official reading: [http](https://angular.dev/guide/http) · [making-requests](ht
 
 **English:** HttpClient is available for injection by default from Angular 21 onward. Call provideHttpClient in application providers when configuring features such as interceptors or XSRF; Angular 22 defaults to fetch. Older Angular setups often require explicit provider registration. Use a service to own request contracts.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+bootstrapApplication(App,{providers:[provideHttpClient()]});
+```
+
+**Expected behavior:** HttpClient becomes available from application DI.
+
 **Hinglish:** Angular 21 se HttpClient default injectable hai. Feature configure karni ho to provideHttpClient use karo; Angular 22 default fetch backend use karta hai.
+
+**Example samjho:** provideHttpClient se service injectable hoti hai.
 
 <a name="q327"></a>
 
@@ -22,7 +32,18 @@ Official reading: [http](https://angular.dev/guide/http) · [making-requests](ht
 
 **English:** It returns an observable of the configured response representation, usually the parsed body. Subscribing executes the request; passing a generic type does not validate the response payload.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const courses$=this.http.get<Course[]>('/api/courses');
+courses$.subscribe(courses=>console.log(courses.length));
+```
+
+**Expected behavior:** The subscribed request emits the typed response, without runtime schema validation.
+
 **Hinglish:** HttpClient.get configured Observable return karta hai, usually parsed body. Subscribe par request execute hoti hai; typed generic payload ka runtime check nahi.
+
+**Example samjho:** GET Observable subscribe par request karta hai; type runtime verify nahi hota.
 
 <a name="q328"></a>
 
@@ -32,7 +53,17 @@ Official reading: [http](https://angular.dev/guide/http) · [making-requests](ht
 
 **English:** responseType controls representation such as JSON, text, blob or ArrayBuffer. observe selects the body, full response or event stream; literal option typing helps TypeScript select the correct return type.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+this.http.get('/health',{responseType:'text',observe:'response'}).subscribe(r=>console.log(r.status,r.body));
+```
+
+**Expected behavior:** The full HTTP response includes status and a string body.
+
 **Hinglish:** responseType body ka representation select karta hai, jaise blob/text/JSON. observe decide karta hai body, full response ya events milenge; literal option types use karo.
+
+**Example samjho:** observe response se status, body dono milte hain.
 
 <a name="q329"></a>
 
@@ -67,7 +98,17 @@ console.log(params.get('page')); // '2'
 
 **English:** Use multiple parameter append operations or an approved query representation; configure server decoding explicitly. Avoid inventing a delimiter that conflicts with the backend's documented API contract.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const params=new HttpParams().append('tag','angular').append('tag','rxjs');
+```
+
+**Expected behavior:** Serializes as tag=angular&tag=rxjs.
+
 **Hinglish:** Repeated query keys ke liye append multiple values ya documented query representation use karo. Server decoding contract match karo; invented delimiter problems create kar sakta hai.
+
+**Example samjho:** append repeated query keys preserve karta hai.
 
 <a name="q331"></a>
 
@@ -110,7 +151,17 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **English:** HttpRequest and headers/params are immutable by design. Clone with specific changes to preserve the original and allow predictable retries; request body objects are not automatically deeply immutable.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+export const trace: HttpInterceptorFn = (req,next)=>next(req.clone({setHeaders:{'X-Client':'web'}}));
+```
+
+**Expected behavior:** The cloned request contains the header without mutating the original.
+
 **Hinglish:** HttpRequest metadata immutable hai, isliye req.clone se intended header/param update karo. Request body object automatically deep-immutable nahi, mutation se retries inconsistent ho sakti hain.
+
+**Example samjho:** Interceptor original immutable request clone karta hai.
 
 <a name="q334"></a>
 
@@ -120,7 +171,19 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **English:** It carries per-request metadata through the interceptor chain without necessarily transmitting it to the server. Define typed context tokens for policies such as deliberate cache bypass or retry choices.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const SKIP_CACHE = new HttpContextToken(()=>false);
+const context=new HttpContext().set(SKIP_CACHE,true);
+this.http.get('/api/items',{context});
+```
+
+**Expected behavior:** Interceptors can read the request-local option without adding an HTTP header.
+
 **Hinglish:** HttpContext typed request-local metadata carry karta hai jo necessarily server ko transmit nahi hota. Cache bypass/retry policy jaise interceptor options ke liye useful hai.
+
+**Example samjho:** Context sirf Angular request metadata hai; server header nahi.
 
 <a name="q335"></a>
 
@@ -160,7 +223,17 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **English:** Unsubscribing from an active request usually aborts the browser-side transport. Server-side processing may already have started, so cancellation is not equivalent to rolling back a mutation.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+query$.pipe(switchMap(q=>this.http.get('/api/search',{params:{q}}))).subscribe();
+```
+
+**Expected behavior:** A newer query unsubscribes the previous request.
+
 **Hinglish:** Active HTTP Observable unsubscribe hone par browser transport generally abort hota hai. Server mutation already process kar chuka ho sakta hai; cancellation rollback nahi.
+
+**Example samjho:** switchMap purani pending request cancel karta hai.
 
 <a name="q339"></a>
 
@@ -180,7 +253,19 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **English:** Create FormData with files and required metadata, then POST it to an authorized endpoint. Let the browser establish the multipart boundary rather than manually setting an incompatible content-type header.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const body=new FormData();
+body.append('resume',file);
+this.http.post('/api/upload',body).subscribe();
+```
+
+**Expected behavior:** The browser supplies the multipart boundary; the server validates the file.
+
 **Hinglish:** Upload ke liye file aur fields FormData mein add karke authorized endpoint POST karo. Multipart boundary browser ko set karne do, incompatible Content-Type manually mat set karo.
+
+**Example samjho:** FormData mein file bhejo, Content-Type boundary manually mat set karo.
 
 <a name="q341"></a>
 
@@ -260,7 +345,18 @@ export const providers = [provideHttpClient(withInterceptors([demoHeader]))];
 
 **English:** Conditional requests can ask whether a cached representation changed, reducing transfer when content is identical. Handle cache keys, validators and authenticated-data partitioning correctly; the server defines the policy.
 
+**Practical example (conceptual diagram)**
+
+```text
+GET /profile → ETag: "v1"
+GET /profile + If-None-Match: "v1" → 304 Not Modified
+```
+
+**Expected behavior:** A matching validator lets the client reuse a valid cached representation.
+
 **Hinglish:** ETag conditional request se unchanged content dobara transfer nahi karna pad sakta. Cache key, validator aur authorized user-specific partitioning server policy ke mutabik ho.
+
+**Example samjho:** ETag match ho to server body dobara send nahi karta; freshness policy zaroori.
 
 <a name="q349"></a>
 

@@ -22,7 +22,18 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** They associate non-standalone component/directive/pipe definitions with a module. Standalone definitions are imported rather than declared; declarations belong to an appropriate owner.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+@NgModule({declarations:[LegacyCard],exports:[LegacyCard]})
+export class LegacyUiModule {}
+```
+
+**Expected behavior:** A non-standalone LegacyCard is declared in and exported from its module.
+
 **Hinglish:** NgModule declarations non-standalone components/directives/pipes ka ownership define karti hain. Standalone declarables ko declarations nahi, imports mein include karo.
+
+**Example samjho:** Legacy non-standalone component module mein declare/export hota hai.
 
 <a name="q478"></a>
 
@@ -62,7 +73,17 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** It extracts providers from compatible NgModule-based configurations into an environment provider context. It does not make all module template declarables visible; use proper imports separately.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+bootstrapApplication(App,{providers:[importProvidersFrom(LegacyCoreModule)]});
+```
+
+**Expected behavior:** Existing NgModule providers can be collected during standalone migration.
+
 **Hinglish:** importProvidersFrom compatible NgModule providers ko environment injector context mein extract karta hai. Module ki template directives/pipes automatic visible nahi hoti, imports separate karo.
+
+**Example samjho:** Legacy module providers standalone bootstrap mein reuse hote hain.
 
 <a name="q482"></a>
 
@@ -82,7 +103,18 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** Use the official control-flow migration where supported, inspect tracking expressions, alias scopes and template references, and verify behavior. Follow each installed version's deprecation/removal policy rather than applying a blanket claim to every release.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<!-- Modern replacement for legacy *ngIf -->
+@if (ready) { <p>Ready</p> }
+```
+
+**Expected behavior:** The block renders Ready only when the condition is truthy.
+
 **Hinglish:** Legacy structural directives ko official control-flow migration se convert karo aur tracking expressions, alias/context inspect karo. Installed version ki removal/deprecation policy check karo.
+
+**Example samjho:** Modern control flow legacy structural directive ko replace karta hai.
 
 <a name="q484"></a>
 
@@ -92,7 +124,19 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** Use migration tools where appropriate, change consumers to read signal values, and inspect any code that wrote to input properties directly. Preserve public aliases/transforms and template compatibility during rollout.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Modern component input replacing @Input() name
+name = input.required<string>();
+// Template reads name()
+```
+
+**Expected behavior:** The input is a read-only signal; its consumer must supply a value.
+
 **Hinglish:** Decorator input se signal input migrate karte waqt reads ko value() banaana aur direct assignments inspect karna zaroori hai. Existing aliases/transforms aur public template API preserve karo.
+
+**Example samjho:** Decorator input se signal input migration mein read syntax name() hota hai.
 
 <a name="q485"></a>
 
@@ -102,7 +146,18 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** Use the official Update Guide and step through individual major versions with compatible dependency ranges, migrations and tests. Do not simply overwrite package versions or resolve incompatible peers by forcing install.
 
+**Practical example (illustrative excerpt)**
+
+```bash
+ng update @angular/core@20 @angular/cli@20
+# Test and commit, then repeat for 21, then 22.
+```
+
+**Expected behavior:** Major upgrades are applied sequentially with tests at each step.
+
 **Hinglish:** Angular 19 se 22 upgrade ek-ek major version official guide ke according karo. Compatible deps aur migrations/tests ke bina force install ya package.json overwrite risky hai.
+
+**Example samjho:** Ek major upgrade karke test karo, phir agla.
 
 <a name="q486"></a>
 
@@ -142,7 +197,17 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** It defines intended public exports that consumers can import and rely upon. Avoid coupling customers to deep internal paths; changing or removing a published API may require versioned migration.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+export { CourseCard } from './lib/course-card';
+```
+
+**Expected behavior:** Consumers import the public symbol rather than an internal path.
+
 **Hinglish:** Library public API entry file intended supported exports define karti hai. Deep internal import consumers ko implementation se tightly couple karta hai; breaking export change versioned migration maang sakta hai.
+
+**Example samjho:** Public API file supported library exports define karti hai.
 
 <a name="q490"></a>
 
@@ -152,7 +217,17 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** A reusable library should normally use the host application's compatible Angular instance rather than bundle a conflicting framework copy. Peer constraints communicate supported ranges and should be tested.
 
+**Practical example (illustrative excerpt)**
+
+```json
+{"peerDependencies":{"@angular/core":"^22.0.0","@angular/common":"^22.0.0"}}
+```
+
+**Expected behavior:** The application supplies compatible Angular packages rather than the library bundling its own copy.
+
 **Hinglish:** Angular peer dependency host app ke framework instance ke saath reuse enable karti hai. Second incompatible Angular copy bundle karne se version/runtime issues aa sakte hain.
+
+**Example samjho:** Peer dependencies shared Angular copy ensure karne mein help karti hain.
 
 <a name="q491"></a>
 
@@ -172,7 +247,20 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** Group related views, state, services, types and tests around feature boundaries rather than spreading every file into global component/service directories. Add shared infrastructure only after clear reuse needs emerge.
 
+**Practical example (conceptual diagram)**
+
+```text
+features/
+  orders/  (routes, pages, data-access, ui)
+  courses/ (routes, pages, data-access, ui)
+shared/   (reusable UI and utilities)
+```
+
+**Expected behavior:** Related code stays together by business capability.
+
 **Hinglish:** Feature-first folders related components, state, services aur tests ek saath rakhte hain. Har file type ko giant global folder mein scatter mat karo; shared code clear reuse par extract karo.
+
+**Example samjho:** Feature-first mein ek business feature ka code nearby rehta hai.
 
 <a name="q493"></a>
 
@@ -182,7 +270,17 @@ Official reading: [releases](https://angular.dev/reference/releases) · [update-
 
 **English:** Expose domain-oriented data and operations with explicit state/error contracts. Components render and initiate actions without depending on implementation details such as raw transport or storage decisions.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+interface CourseRepository { list(): Observable<Course[]>; }
+```
+
+**Expected behavior:** Components can depend on a narrow contract; Angular injection needs a runtime token.
+
 **Hinglish:** Typed service boundary domain data, operations aur error contracts expose karta hai. View implementation-specific fetch/storage details se independent ho sakti hai.
+
+**Example samjho:** Typed interface service boundary clear karta hai, DI token alag chahiye.
 
 <a name="q494"></a>
 

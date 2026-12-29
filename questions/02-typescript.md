@@ -22,7 +22,17 @@ Official reading: [everyday-types.html](https://www.typescriptlang.org/docs/hand
 
 **English:** It requires code to handle the possibility of null and undefined, preventing accidental dereferences. In Angular templates, optional chaining or conditional branches can narrow unavailable data before display.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+function label(name: string | null) { return name ?? 'Guest'; }
+```
+
+**Expected behavior:** label(null) returns Guest rather than accessing null.
+
 **Hinglish:** strictNullChecks compiler ko null aur undefined ignore nahi karne deta. Template mein guarded branch ya optional chaining se missing data safely handle karo.
+
+**Example samjho:** Null case handle karne se runtime crash nahi hota.
 
 <a name="q028"></a>
 
@@ -32,7 +42,18 @@ Official reading: [everyday-types.html](https://www.typescriptlang.org/docs/hand
 
 **English:** Interfaces describe object contracts and can merge declarations, while type aliases can express unions, tuples and conditional types. Both disappear at runtime, unlike classes and runtime values.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+interface Course { title: string }
+type Status = 'draft' | 'published';
+```
+
+**Expected behavior:** An interface models object shape; a type alias can model a union.
+
 **Hinglish:** Interface object contract batata hai aur declaration merging kar sakta hai. Type alias unions, tuples aur conditional types bhi express karta hai; dono runtime se erase hote hain.
+
+**Example samjho:** Object shape interface se, possible status values union se define karo.
 
 <a name="q029"></a>
 
@@ -69,7 +90,18 @@ const origin = inject(CONFIG).apiOrigin;
 
 **English:** They keep relationships between input and output types while enabling reuse. A generic data service can return a typed observable rather than casting every response to any.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+type Page<T> = { items: T[]; total: number };
+const page: Page<string> = {items:['Angular'],total:1};
+```
+
+**Expected behavior:** Page retains the item's concrete type rather than any.
+
 **Hinglish:** Generics input-output types ka relation preserve karte hain. Generic service typed Observable de sakti hai bina har response ko any cast kiye.
+
+**Example samjho:** Generic Page mein item ka type preserve hota hai.
 
 <a name="q031"></a>
 
@@ -108,7 +140,17 @@ function label(s: RequestState) {
 
 **English:** Use a predicate or schema parser at the API boundary to validate unknown data, then expose a properly narrowed domain object. HttpClient generic parameters describe expected data but do not change incoming JSON.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+function isName(x: unknown): x is string { return typeof x === 'string'; }
+```
+
+**Expected behavior:** A response field can be narrowed after a runtime check.
+
 **Hinglish:** HTTP generic expected shape batata hai, guarantee nahi deta. Pehle unknown response ko predicate/schema se verify karo, phir domain type ke saath use karo.
+
+**Example samjho:** API se aaya unknown data check hone ke baad string maana ja sakta hai.
 
 <a name="q033"></a>
 
@@ -118,7 +160,17 @@ function label(s: RequestState) {
 
 **English:** any suppresses type checking; unknown permits storage but requires narrowing before unsafe operations. Use unknown for untrusted responses, errors and external values before validating their shape.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+function format(x: unknown) { return typeof x === 'number' ? x.toFixed(2) : 'Invalid'; }
+```
+
+**Expected behavior:** format(4) returns 4.00; unsupported values are handled.
+
 **Hinglish:** any type checking bypass karta hai, unknown ke saath operation karne se pehle narrowing karni padti hai. External input aur error ke liye unknown safer starting point hai.
+
+**Example samjho:** Unknown ko directly method call nahi kar sakte; type guard lagao.
 
 <a name="q034"></a>
 
@@ -172,7 +224,19 @@ const labels = {
 
 **English:** Partial makes all top-level properties optional; Required removes their optional markers. Neither performs runtime validation nor applies recursively to nested objects by default.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+type Profile = { name: string; city?: string };
+type Edit = Partial<Profile>;
+type Complete = Required<Profile>;
+```
+
+**Expected behavior:** Edit allows both fields to be absent; Complete requires city too.
+
 **Hinglish:** Partial top-level properties optional karta hai, Required optional markers hatata hai. Nested object par automatic recursive rule nahi lagta aur runtime validation bhi nahi hoti.
+
+**Example samjho:** Partial optional banata hai, Required required.
 
 <a name="q038"></a>
 
@@ -182,7 +246,18 @@ const labels = {
 
 **English:** Pick creates a subset of properties at the type level, documenting the minimum data a view needs. This reduces coupling and accidental access, although it does not remove actual extra runtime properties by itself.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+type Account = { name: string; id: number; secret: string };
+type PublicCard = Pick<Account,'name'|'id'>;
+```
+
+**Expected behavior:** The public view contract only contains the chosen fields; type alone does not redact runtime data.
+
 **Hinglish:** Pick domain type se required fields ka contract banata hai. View ko poore model se couple karne ki zaroorat nahi; actual JS object ke extra fields khud nahi hatte.
+
+**Example samjho:** Pick se narrow contract milta hai, runtime secret remove alag se karo.
 
 <a name="q039"></a>
 
@@ -192,7 +267,17 @@ const labels = {
 
 **English:** An index signature describes values for general keys of a given type. Record creates a mapped shape over a specified key set, useful for exhaustive status-to-label mappings.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const scores: Record<'math'|'english', number> = {math:90,english:88};
+```
+
+**Expected behavior:** Both keys must be present with numeric values.
+
 **Hinglish:** Index signature general key type ke values describe karti hai. Record fixed key union ko mapped type bana sakta hai, jaise har status ka display label.
+
+**Example samjho:** Record known keys par values ka type enforce karta hai.
 
 <a name="q040"></a>
 
@@ -202,7 +287,18 @@ const labels = {
 
 **English:** It produces a union of allowed property keys for a type. A helper using a key constrained by keyof can access typed fields without arbitrary string assumptions.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+type Book = { title: string; pages: number };
+type BookKey = keyof Book; // 'title' | 'pages'
+```
+
+**Expected behavior:** Only the two declared keys belong to BookKey.
+
 **Hinglish:** keyof type ke possible property keys ka union deta hai. Generic helper ko K extends keyof T se constrain karke valid key access kar sakte ho.
+
+**Example samjho:** keyof properties ke names ka union deta hai.
 
 <a name="q041"></a>
 
@@ -212,7 +308,18 @@ const labels = {
 
 **English:** A type-level branch selects one result depending on whether a type extends another. It is useful for helper signatures but can make code harder to read; introduce it only when it clarifies the relationship.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+type Item<T> = T extends (infer U)[] ? U : T;
+type Example = Item<number[]>; // number
+```
+
+**Expected behavior:** The conditional type extracts an array element type.
+
 **Hinglish:** Conditional type extends ke result par type-level branch choose karta hai. Powerful hai, par simple contract ko unnecessary complex mat banao.
+
+**Example samjho:** Conditional type array ho to item type nikalta hai.
 
 <a name="q042"></a>
 
@@ -262,7 +369,18 @@ const labels = {
 
 **English:** TS types are erased and the generic HTTP type is an assertion about server data. Validate it at the boundary, report invalid responses and avoid rendering assumptions on unchecked payloads.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const raw: unknown = 42;
+if (typeof raw !== 'string') throw new TypeError('Expected text');
+```
+
+**Expected behavior:** An incorrect network field is rejected at runtime.
+
 **Hinglish:** Server ne number bheja ho aur TS type string likha ho to browser JSON ko reject nahi karega. Type erasure ke kaaran runtime shape validation explicitly karni hogi.
+
+**Example samjho:** Generic HTTP type validation nahi karta; runtime check lagana padega.
 
 <a name="q047"></a>
 
@@ -272,7 +390,17 @@ const labels = {
 
 **English:** Model the possible absence explicitly and guard the view with an appropriate conditional branch. Inside the branch the compiler can narrow the value; forcing a non-null assertion may hide a real rendering race.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@if (course; as c) { <h2>{{ c.title }}</h2> }
+```
+
+**Expected behavior:** The guarded branch only renders when course is truthy.
+
 **Hinglish:** Optional item ka template error missing state ki sachchi possibility dikha sakta hai. @if se existence check karo; bina check non-null assertion mat lagao.
+
+**Example samjho:** @if ke andar optional course ka valid value available hai.
 
 <a name="q048"></a>
 
@@ -302,4 +430,15 @@ const labels = {
 
 **English:** No. JSON does not create Date instances. Parse and validate the timestamp using an explicit timezone policy, handle invalid values and expose a Date or normalized representation only after conversion.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const date = new Date('2027-01-15T10:00:00Z');
+if (Number.isNaN(date.valueOf())) throw new Error('Invalid date');
+```
+
+**Expected behavior:** Explicit parsing produces a Date object and rejects invalid input.
+
 **Hinglish:** JSON date string ko Date object mein convert nahi karta. Timezone clear rakho, string parse aur validate karo, phir valid Date ya standardized format use karo.
+
+**Example samjho:** String type annotate karne se Date nahi banta; parse aur validate karo.

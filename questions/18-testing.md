@@ -42,7 +42,18 @@ Official reading: [testing](https://angular.dev/guide/testing) · [components-ba
 
 **English:** It configures an Angular testing environment with template imports, providers and overrides. It can instantiate tested services or components using Angular DI mechanisms instead of hand-constructing a complex dependency tree.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+TestBed.configureTestingModule({providers:[{provide:Api,useValue:fakeApi}]});
+const service = TestBed.inject(Api);
+```
+
+**Expected behavior:** The injected API resolves to the test double.
+
 **Hinglish:** TestBed Angular testing injector/template environment configure karta hai. Imports, providers aur overrides use karke actual DI behavior ke saath service/component instantiate karo.
+
+**Example samjho:** TestBed DI se real dependency replace kar sakte ho.
 
 <a name="q430"></a>
 
@@ -72,7 +83,18 @@ Official reading: [testing](https://angular.dev/guide/testing) · [components-ba
 
 **English:** Include the component in imports and provide required services or test doubles; configure overrides before creating its fixture. Use a focused test setup representative of actual ownership.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+await TestBed.configureTestingModule({imports:[CourseCard]}).compileComponents();
+const fixture=TestBed.createComponent(CourseCard);
+```
+
+**Expected behavior:** The standalone component is imported and instantiated for testing.
+
 **Hinglish:** Standalone component ko TestBed imports mein do aur dependencies ke compatible fakes/providers configure karo. Fixture create hone se pehle overrides apply karo.
+
+**Example samjho:** Standalone component declarations ke bajay imports mein jata hai.
 
 <a name="q433"></a>
 
@@ -132,7 +154,20 @@ Official reading: [testing](https://angular.dev/guide/testing) · [components-ba
 
 **English:** Create its typed form controls or invoke a pure form factory, set values and check group/field errors and status. Add component tests for displayed messages and submission interactions.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const field=new FormControl('',Validators.required);
+console.assert(field.invalid);
+field.setValue('Angular');
+console.assert(field.valid);
+```
+
+**Expected behavior:** Required validation is testable without a DOM.
+
 **Hinglish:** Reactive form class/control factory create karke values set aur group/field errors/status assert kar sakte ho. Actual displayed messages/submission ke liye separate component test chahiye.
+
+**Example samjho:** Reactive forms ka validation direct model test se ho jata hai.
 
 <a name="q439"></a>
 

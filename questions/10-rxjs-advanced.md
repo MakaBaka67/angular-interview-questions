@@ -37,7 +37,17 @@ query$.next('new');
 
 **English:** It processes inner observables sequentially in input order, providing a controlled queue. A long-lived or non-completing inner stream can block subsequent items, so bound work appropriately.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of(1,2).pipe(concatMap(n=>of(n*10).pipe(delay(10)))).subscribe(console.log);
+```
+
+**Expected behavior:** Outputs 10 then 20; inner streams are queued in order.
+
 **Hinglish:** concatMap inner operations input order mein sequentially process karta hai. Ek non-completing request poori queue block kar sakti hai, time/size bounds define karo.
+
+**Example samjho:** concatMap har inner complete hone ke baad next start karta hai.
 
 <a name="q228"></a>
 
@@ -47,7 +57,17 @@ query$.next('new');
 
 **English:** It runs multiple inner subscriptions concurrently, with optional concurrency limiting. Results can arrive out of order; use it for independent work rather than order-sensitive writes.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of(1,2).pipe(mergeMap(n=>of(n).pipe(delay(n===1?30:5)))).subscribe(console.log);
+```
+
+**Expected behavior:** Likely emits 2 before 1 because both run concurrently.
+
 **Hinglish:** mergeMap multiple inner tasks parallel concurrency mein subscribe karta hai. Completion out of order ho sakti hai; independent work mein useful, strict order writes mein nahi.
+
+**Example samjho:** mergeMap parallel work allow karta hai; order guaranteed nahi.
 
 <a name="q229"></a>
 
@@ -57,7 +77,20 @@ query$.next('new');
 
 **English:** It ignores new source emissions while an active inner observable runs. It can suppress repeated form submits during a request, but ignored actions should be intentional and visible to users.
 
+**Practical example (conceptual diagram)**
+
+```text
+clicks:    a b c      d
+inner a:   |---------|
+inner d:             |----|
+accepted:  a          d
+```
+
+**Expected behavior:** Clicks b and c are ignored while the first inner operation is active.
+
 **Hinglish:** exhaustMap active request ke dauran naye emissions ignore karta hai. Repeated submit click rok sakta hai, par ignored user action ka UX clear hona chahiye.
+
+**Example samjho:** Active operation ke beech exhaustMap new trigger ignore karta hai.
 
 <a name="q230"></a>
 
@@ -91,7 +124,17 @@ page$.next(2);
 
 **English:** It waits for every source to complete and emits one result with each source's latest value, provided each emitted at least once. In RxJS 7 an empty-completing input prevents a combined emission; a non-completing stream prevents the result, and an error normally terminates the combined operation.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+forkJoin({user:of('Asha'), count:of(1,2)}).subscribe(console.log);
+```
+
+**Expected behavior:** Emits once with user Asha and count 2, after completion.
+
 **Hinglish:** forkJoin sab sources complete hone ke baad latest values ek baar emit karta hai. RxJS 7 mein empty completion result rok sakti hai, infinite stream bhi wait karwati hai.
+
+**Example samjho:** forkJoin completed sources ki last values combine karta hai.
 
 <a name="q232"></a>
 
@@ -101,7 +144,17 @@ page$.next(2);
 
 **English:** zip matches corresponding emissions by index, potentially buffering faster inputs. combineLatest combines the latest available value per input whenever one changes; select based on domain semantics.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+zip(of(1,2),of('a','b','c')).subscribe(console.log);
+```
+
+**Expected behavior:** Emits [1,'a'] and [2,'b']; the unpaired c is unused.
+
 **Hinglish:** zip corresponding emission numbers match karta hai aur fast stream values buffer kar sakta hai. combineLatest har change par latest values combine karta hai.
+
+**Example samjho:** zip emission pairs position ke hisaab se banata hai.
 
 <a name="q233"></a>
 
@@ -111,7 +164,18 @@ page$.next(2);
 
 **English:** Only the primary source triggers new combined emissions, using the latest companion values after they have initialized. An example is a submit action paired with current filter state.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const settings$=new BehaviorSubject('dark');
+of('save').pipe(withLatestFrom(settings$)).subscribe(console.log);
+```
+
+**Expected behavior:** Emits ['save','dark'] when save fires.
+
 **Hinglish:** withLatestFrom mein primary stream emission hi trigger hoti hai. Companion streams initialize ho chuki hon to submit ke waqt latest filters combine kar sakte ho.
+
+**Example samjho:** Source event par latest settings attach hoti hain.
 
 <a name="q234"></a>
 
@@ -121,7 +185,17 @@ page$.next(2);
 
 **English:** merge subscribes to sources concurrently and interleaves notifications; concat subscribes sequentially after each previous source completes. Both preserve each individual source's emission order.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+concat(of('a','b'),of('c')).subscribe(console.log);
+```
+
+**Expected behavior:** The next source starts only after the first completes; output a,b,c.
+
 **Hinglish:** merge concurrent source notifications interleave karta hai; concat source completion ke baad agle source ko subscribe karta hai. Individual source order preserve hota hai.
+
+**Example samjho:** concat sequential subscribe karta hai, merge concurrent.
 
 <a name="q235"></a>
 
@@ -141,7 +215,17 @@ page$.next(2);
 
 **English:** Specify buffer size and refCount deliberately; sharing can prevent duplicate requests and replay latest values, but retained values or long-lived sources may consume memory. Define invalidation and reset policy for caches.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const cached$ = this.http.get('/api/catalog').pipe(shareReplay({bufferSize:1,refCount:true}));
+```
+
+**Expected behavior:** Subscribers to the same instance share a request and replay the latest result; expiration needs explicit policy.
+
 **Hinglish:** shareReplay cache latest values ko new subscriber tak la sakta hai. Buffer/refCount aur invalidation deliberately set karo, warna retained data ya long-lived work memory use karega.
+
+**Example samjho:** Same shared instance request reuse karta hai; cache expiry alag handle karo.
 
 <a name="q237"></a>
 
@@ -161,7 +245,17 @@ page$.next(2);
 
 **English:** Retry a bounded number of transient failures with suitable delay or backoff, and only repeat unsafe operations if idempotency is guaranteed. Authentication and validation failures generally require a different response.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+this.http.get('/api/catalog').pipe(retry({count:2,delay:1000}));
+```
+
+**Expected behavior:** At most two retries occur after failure; retry only appropriate transient failures.
+
 **Hinglish:** Retry transient failure par bounded attempts aur delay/backoff ke saath karo. Payment/order mutation server idempotency ke bina repeat mat karo; validation/auth errors alag handle karo.
+
+**Example samjho:** Retry limited rakho aur transient safe request par use karo.
 
 <a name="q239"></a>
 
@@ -171,7 +265,17 @@ page$.next(2);
 
 **English:** It reports a timeout or switches to a configured fallback when specified timing limits are missed. Combine it with user-friendly error states and cancel obsolete work; it does not fix the underlying server.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+NEVER.pipe(timeout(3000)).subscribe({error:e=>console.log(e.name)});
+```
+
+**Expected behavior:** A non-emitting stream reports TimeoutError after the limit.
+
 **Hinglish:** timeout timing condition exceed hone par error ya configured fallback deta hai. User-friendly failure aur cancellation manage karo; server ki actual problem automatic solve nahi hoti.
+
+**Example samjho:** Emission na aaye to timeout wait end karta hai.
 
 <a name="q240"></a>
 
@@ -266,7 +370,20 @@ clicks$.next();
 
 **English:** Use RxJS TestScheduler marble tests or controllable fake observables and assert subscription/unsubscription. For HTTP integration, test outstanding requests and cancellation behavior separately.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// TestScheduler.run callback helpers
+const source = hot('a-b----|');
+const inner = cold('---x|');
+expectObservable(source.pipe(switchMap(()=>inner))).toBe('-----x-|');
+```
+
+**Expected behavior:** The first inner emission is canceled by b; only the second x appears.
+
 **Hinglish:** Cancellation test network timing ke bina controllable Observable ya TestScheduler marbles se karo. Subscription/unsubscription assert karo aur HTTP cancellation integration separately test karo.
+
+**Example samjho:** Virtual marble time mein cancellation deterministic check hoti hai.
 
 <a name="q248"></a>
 

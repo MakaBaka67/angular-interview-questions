@@ -14,7 +14,17 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 
 **English:** The browser loads scripts and builds the application view using client execution. It works well for many interactive screens but initial meaningful content may depend on script/network timing.
 
+**Practical example (conceptual diagram)**
+
+```text
+Browser requests shell → downloads JS → Angular renders content
+```
+
+**Expected behavior:** In client rendering, application content appears after client execution.
+
 **Hinglish:** CSR mein browser JavaScript load karke application view build karta hai. Interactive app ke liye useful, par first meaningful content network/execution timing par depend kar sakta hai.
+
+**Example samjho:** CSR mein browser JavaScript run karke content banata hai.
 
 <a name="q402"></a>
 
@@ -24,7 +34,17 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 
 **English:** A server renders HTML for a request so initial content can arrive before browser initialization. SSR needs environment-appropriate code, data/privacy policy, and client integration for subsequent interaction.
 
+**Practical example (conceptual diagram)**
+
+```text
+Browser → server renders route HTML → HTML displayed → client bootstraps/hydrates
+```
+
+**Expected behavior:** Server-rendered content can appear before Angular finishes client startup.
+
 **Hinglish:** SSR mein server request ke liye initial HTML render karta hai. Client startup se pehle content mil sakta hai; server-compatible code, data privacy aur later interaction plan karo.
+
+**Example samjho:** SSR server se rendered HTML deta hai; interactivity client boot par aati hai.
 
 <a name="q403"></a>
 
@@ -34,7 +54,17 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 
 **English:** It builds HTML for chosen routes ahead of time, often at build or generation time. It is effective for fixed public pages but cannot generate a live per-user state for later unknown requests.
 
+**Practical example (conceptual diagram)**
+
+```text
+Build → render known route /about → static about/index.html → CDN
+```
+
+**Expected behavior:** The generated snapshot does not execute a server render per request.
+
 **Hinglish:** Prerender build/generation ke waqt chosen routes ka HTML bana deta hai. Public fixed content ke liye fit, future unknown personalized user state ke liye nahi.
+
+**Example samjho:** Prerender build time pe static page banata hai.
 
 <a name="q404"></a>
 
@@ -54,7 +84,19 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 
 **English:** It lets client Angular reuse existing server-rendered DOM and connect its interactive state rather than discarding and recreating everything. Consistency between initial server and client rendering is essential.
 
+**Practical example (conceptual diagram)**
+
+```text
+Server DOM: <h1>Course</h1>
+               ↓ reuse matching nodes
+Client Angular attaches bindings and event listeners
+```
+
+**Expected behavior:** Hydration reuses matching server-rendered markup instead of discarding it.
+
 **Hinglish:** Hydration server-rendered existing DOM ko reuse karti aur Angular interaction attach karti hai. Server/client initial structure consistent nahi hua to mismatch aa sakta hai.
+
+**Example samjho:** Hydration existing DOM reuse karke interactive banata hai.
 
 <a name="q406"></a>
 
@@ -94,7 +136,18 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 
 **English:** Server execution may not provide browser globals or equivalent behavior. Use platform-appropriate dependencies and browser-only render callbacks for actual DOM tasks.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Browser-only DOM work in a component constructor
+afterNextRender(()=> this.widget.initialize());
+```
+
+**Expected behavior:** The render callback does not run during SSR.
+
 **Hinglish:** SSR environment mein window/local browser document available hone ki guarantee nahi. Platform-appropriate dependency aur browser-only render callback use karke DOM access karo.
+
+**Example samjho:** Browser dependent widget SSR mein initialize nahi hota.
 
 <a name="q410"></a>
 
@@ -165,7 +218,17 @@ Cache-Control: private, no-store
 
 **English:** Server and client first-rendered structure should match. Random IDs and local timestamps can produce mismatches; pass explicit stable data or defer browser-dependent output until an appropriate point.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const itemId = 'course-' + course.id;
+```
+
+**Expected behavior:** The stable data ID remains equal on server and client.
+
 **Hinglish:** Random ID/timestamp server aur client par alag ho sakte hain, hydration structure mismatch create karenge. Stable input pass karo ya browser-specific output appropriate stage tak defer karo.
+
+**Example samjho:** Random IDs ke bajay stable data ID hydration match rakhta hai.
 
 <a name="q415"></a>
 
@@ -185,7 +248,18 @@ Cache-Control: private, no-store
 
 **English:** Set them using suitable Angular Router/Title/Meta mechanisms and ensure SSR outputs correct page-specific metadata. Provide genuine descriptive text, not keyword stuffing.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+this.title.setTitle('Angular Interview Questions');
+this.meta.updateTag({name:'description',content:'Practice Angular interview topics.'});
+```
+
+**Expected behavior:** The current page title and description are updated through Angular services.
+
 **Hinglish:** Route-specific Title/Meta APIs se actual page title aur description update karo. SSR page-specific metadata emit kare, keyword stuffing se avoid karo.
+
+**Example samjho:** Route-specific meta tags page context define karte hain.
 
 <a name="q417"></a>
 

@@ -32,7 +32,19 @@ Official reading: [components](https://angular.dev/guide/components) · [lifecyc
 
 **English:** Declare an output, emit a meaningful value and let the parent choose how to react. Output events are component API contracts, not native DOM events that bubble automatically.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Child class member
+selected = output<number>();
+pick(id: number) { this.selected.emit(id); }
+```
+
+**Expected behavior:** The parent can handle (selected) with the emitted ID.
+
 **Hinglish:** Child output declare karke event emit karta hai, parent uska handler decide karta hai. Angular output automatically native DOM event ki tarah bubble nahi karta.
+
+**Example samjho:** Child output se ID bhejta hai; parent handler decide karta hai.
 
 <a name="q053"></a>
 
@@ -68,7 +80,19 @@ export class Label {
 
 **English:** It requires a consumer to supply a binding, enabling template diagnostics and a nonoptional inferred signal type. Do not read it prematurely during class construction before Angular has set the value.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Component members
+name = input.required<string>();
+city = input('Delhi');
+```
+
+**Expected behavior:** Name must be bound; city has a default.
+
 **Hinglish:** input.required binding mandatory karta hai aur nonoptional inferred signal deta hai. Initial constructor mein input padhne se pehle Angular ne value set ki hai ya nahi, dhyaan rakho.
+
+**Example samjho:** name binding mandatory hai, city optional default Delhi.
 
 <a name="q055"></a>
 
@@ -78,7 +102,18 @@ export class Label {
 
 **English:** A transform normalizes incoming values when Angular writes the input. Keep it pure and statically analyzable, for instance coercing a boolean or parsing an accepted value shape.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Component member; import booleanAttribute from @angular/core
+active = input(false, {transform: booleanAttribute});
+```
+
+**Expected behavior:** An empty active attribute becomes true; the string false becomes false.
+
 **Hinglish:** Input transform binding se aayi value normalize karta hai, jaise boolean coercion. Transform pure aur statically analyzable ho; usmein side effect mat rakho.
+
+**Example samjho:** Transform input ko boolean mein normalize karta hai.
 
 <a name="q056"></a>
 
@@ -133,7 +168,19 @@ export class Stepper { count = model(0); }
 
 **English:** It receives SimpleChanges for changed inputs with previous/current values and firstChange information. It does not automatically observe mutation inside an object when its bound reference stays the same.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+ngOnChanges(changes: SimpleChanges) {
+  if (changes['title']) console.log(changes['title'].previousValue);
+}
+```
+
+**Expected behavior:** A changed title records its earlier value in the lifecycle hook.
+
 **Hinglish:** ngOnChanges changed input ka previous/current value aur firstChange deta hai. Same reference ke nested object ko mutate karne par automatic deep comparison nahi hota.
+
+**Example samjho:** ngOnChanges mein previous aur current value milti hai.
 
 <a name="q060"></a>
 
@@ -153,7 +200,18 @@ export class Stepper { count = model(0); }
 
 **English:** It finds elements, directives or components declared in the component's own template. Modern signal queries update when matching views change; decorator queries have lifecycle timing that must be respected.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Query member in a component with #search template reference
+search = viewChild<ElementRef<HTMLInputElement>>('search');
+```
+
+**Expected behavior:** The query is undefined until the matching view element is available.
+
 **Hinglish:** View query apne component template ke element, directive ya child ko locate karti hai. Signal queries matching view badalne par update hoti hain; decorator query ki timing samjho.
+
+**Example samjho:** View query apne template ke element ko find karti hai.
 
 <a name="q062"></a>
 
@@ -163,7 +221,18 @@ export class Stepper { count = model(0); }
 
 **English:** A content query searches projected content supplied by a consumer, whereas a view query searches within the declaring component's view. Encapsulation prevents arbitrary searching across nested component views.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Child component content query
+heading = contentChild(HeadingComponent);
+```
+
+**Expected behavior:** The query finds projected heading content, not a heading inside the child's own view.
+
 **Hinglish:** Content query consumer se projected content mein search karti hai. View query component ke apne template mein search karti hai; nested component boundaries arbitrarily cross nahi hoti.
+
+**Example samjho:** Projected content ka query contentChild se hota hai.
 
 <a name="q063"></a>
 
@@ -238,7 +307,18 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** ng-content selectors assign supplied nodes to specific projection slots, such as header and body. Angular processes projection at compile time; it is not the same as dynamically inserting an arbitrary template.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<header><ng-content select="[card-title]" /></header>
+<main><ng-content /></main>
+```
+
+**Expected behavior:** Nodes marked card-title enter the header; the rest enter the default slot.
+
 **Hinglish:** ng-content ke selectors projected header/body jaise alag slots mein nodes baant sakte hain. Projection compile-time mechanism hai, arbitrary runtime template insertion nahi.
+
+**Example samjho:** Selected content header mein, baki default slot mein jata hai.
 
 <a name="q069"></a>
 
@@ -248,7 +328,18 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** Accept or query a TemplateRef and render it through NgTemplateOutlet with a documented context. This lets consumers provide a view while the wrapper owns list layout and behavior.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<ng-container [ngTemplateOutlet]="rowTemplate"
+  [ngTemplateOutletContext]="{$implicit: item}" />
+```
+
+**Expected behavior:** The consumer's TemplateRef renders with item as its implicit context.
+
 **Hinglish:** TemplateRef accept ya query karo, phir NgTemplateOutlet se typed/documented context do. Wrapper layout manage karega aur consumer custom row/slot markup dega.
+
+**Example samjho:** Custom row template item context ke saath render hota hai.
 
 <a name="q070"></a>
 
@@ -258,7 +349,19 @@ destroyRef.onDestroy(() => controller.abort());
 
 **English:** A dashboard may need a different component for each approved widget type. Use the public dynamic creation API with an injector and explicit input updates; avoid dynamically evaluating arbitrary component code.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Inside a component; outlet is a ViewContainerRef
+const ref = this.outlet.createComponent(NoticeComponent);
+ref.setInput('message', 'Saved');
+```
+
+**Expected behavior:** Angular creates a dynamic component and sets its declared input.
+
 **Hinglish:** Dashboard mein approved widget type ke hisaab se dynamic component create karna useful hai. Public creation API, injector aur explicit input use karo; arbitrary supplied code run mat karo.
+
+**Example samjho:** Container mein component create karke input set karte hain.
 
 <a name="q071"></a>
 

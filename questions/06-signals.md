@@ -12,7 +12,18 @@ Official reading: [signals](https://angular.dev/guide/signals) · [effect](https
 
 **English:** It is a reactive container with a read function that can track consumers. When its value is changed through supported APIs affected consumers can be notified, allowing Angular to schedule targeted rendering work.
 
+**Practical example (conceptual diagram)**
+
+```text
+writable signal → computed total → template consumer
+                     ↑ changes are tracked
+```
+
+**Expected behavior:** Updating a tracked signal invalidates its dependent computation.
+
 **Hinglish:** Signal reactive value container hai: read karne wale consumers track ho sakte hain. set/update se value badalne par affected consumers ko notification milti hai.
+
+**Example samjho:** Signal update par dependent computed invalidate hota hai.
 
 <a name="q127"></a>
 
@@ -47,7 +58,20 @@ console.log(doubled());
 
 **English:** It derives a value from tracked dependencies; Angular evaluates and caches it lazily and invalidates it when dependencies change. It is read-only, so do not set it directly.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const price = signal(99);
+const quantity = signal(2);
+const total = computed(()=>price()*quantity());
+quantity.set(3); // total() === 297
+```
+
+**Expected behavior:** The computed total is recalculated when read after the change.
+
 **Hinglish:** computed signal tracked inputs se derived result banata hai. Lazily calculate aur cache hota hai, dependency badle tab invalidate hota hai; isko direct set nahi kar sakte.
+
+**Example samjho:** Derived total manually store karne ki zarurat nahi.
 
 <a name="q129"></a>
 
@@ -57,7 +81,19 @@ console.log(doubled());
 
 **English:** A computed or effect tracks only signals read during the most recent execution. If a condition prevents reading a signal, changes to that signal need not invalidate the derived result until the branch is active.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const show = signal(false), name = signal('Mohit');
+const label = computed(()=>show() ? name() : 'Hidden');
+label(); // name is not tracked yet
+```
+
+**Expected behavior:** When show becomes true, name becomes a tracked dependency.
+
 **Hinglish:** Computed/effect sirf latest execution mein actually read hue signals ko track karta hai. Inactive conditional branch ka signal change hone par unnecessary reevaluation nahi hoti.
+
+**Example samjho:** Conditional read se dependencies runtime par change hoti hain.
 
 <a name="q130"></a>
 
@@ -77,7 +113,19 @@ console.log(doubled());
 
 **English:** Signals use referential equality through Object.is by default. Producing a new object or list when contents change is the common safe update pattern.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const state = signal({count:0});
+const original = state();
+state.set(original);
+```
+
+**Expected behavior:** Object.is compares the same object reference as equal.
+
 **Hinglish:** Signal default mein Object.is comparison use karta hai. Array/object ke contents badle hon to nayi reference se update karna aam taur par safe choice hai.
+
+**Example samjho:** Same reference dobara set karne se signal invalidation nahi hota.
 
 <a name="q132"></a>
 
@@ -97,7 +145,19 @@ console.log(doubled());
 
 **English:** It exposes reactive reads without exposing set/update methods to consumers, helping enforce ownership. This does not deep-freeze the contained object; use immutable value contracts when mutations matter.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const writable = signal(0);
+const publicCount = writable.asReadonly();
+writable.set(2); // publicCount() === 2
+```
+
+**Expected behavior:** Consumers cannot call set on publicCount.
+
 **Hinglish:** asReadonly se consumer signal read kar sakta hai lekin set/update nahi. Andar ka object freeze nahi hota, isliye immutable value contract bhi zaroori hai.
+
+**Example samjho:** Read-only signal update dekh sakta hai, khud set nahi kar sakta.
 
 <a name="q134"></a>
 
@@ -127,7 +187,21 @@ console.log(doubled());
 
 **English:** Register the cleanup callback to cancel work before a rerun or destruction. An effect handling a timer or listener should remove the prior resource rather than accumulating a new one each run.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Inside an injection context
+effect(onCleanup => {
+  const id = setInterval(()=>console.log('tick'),1000);
+  onCleanup(()=>clearInterval(id));
+});
+```
+
+**Expected behavior:** The timer stops before rerun or destruction.
+
 **Hinglish:** Effect cleanup purana timer/listener ya request cancel karne ke liye hota hai. Rerun ya destroy se pehle resource release karo, warna duplicate work accumulate hoga.
+
+**Example samjho:** Effect cleanup interval leak rokta hai.
 
 <a name="q137"></a>
 
@@ -137,7 +211,17 @@ console.log(doubled());
 
 **English:** It runs a read without making the active reactive computation depend on that read. Use it for incidental information such as diagnostic context, not to conceal true dependencies of a derived value.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+effect(()=>{ console.log(userId(), untracked(theme)); });
+```
+
+**Expected behavior:** Theme is read without making the effect depend on it.
+
 **Hinglish:** untracked() signal value padhne deta hai bina active computation ki dependency banaye. Logging jaise incidental read ke liye useful hai, actual derived dependency chhupane ke liye nahi.
+
+**Example samjho:** untracked se theme change effect ko trigger nahi karega.
 
 <a name="q138"></a>
 
@@ -202,7 +286,18 @@ console.log(selected());
 
 **English:** Not automatically. Reading its nested properties does not install a separate proxy for every field; mutating the object in place without notifying the signal can leave observers stale.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const value = signal({done:false});
+value.update(v=>({...v,done:true}));
+```
+
+**Expected behavior:** Replacing the object notifies consumers of the new reference.
+
 **Hinglish:** Signal object ke har nested field ka automatic proxy nahi banata. Bina notification nested property mutate karne se consumers ka output stale reh sakta hai.
+
+**Example samjho:** Object ke andar direct mutation tracked nahi; new object set karo.
 
 <a name="q143"></a>
 
@@ -232,7 +327,18 @@ console.log(selected());
 
 **English:** It subscribes to an observable and exposes the latest value via a signal, optionally supplying an initial value or requiring synchronous emission. It typically needs an injection context for teardown; avoid repeatedly converting the same stream.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Component member; import toSignal from @angular/core/rxjs-interop
+count = toSignal(this.count$, {initialValue:0});
+```
+
+**Expected behavior:** The signal starts at zero and follows Observable emissions.
+
 **Hinglish:** toSignal Observable subscribe karke latest value ko signal mein expose karta hai. Initial value/synchronous emission aur injection-context cleanup samjho; ek stream ko baar-baar convert mat karo.
+
+**Example samjho:** Observable values signal se read kar sakte ho, initial value zero.
 
 <a name="q146"></a>
 
@@ -242,7 +348,18 @@ console.log(selected());
 
 **English:** It exposes the signal through an observable using an effect. Subsequent emitted values follow stabilization timing, so it may not emit every transient write made synchronously in the same turn.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// In an injection context
+const updates$ = toObservable(count);
+```
+
+**Expected behavior:** Subscribers observe the signal value after stabilization; synchronous writes may coalesce.
+
 **Hinglish:** toObservable signal updates ko effect ke through Observable banata hai. Ek synchronous turn ke multiple writes stabilize ho sakte hain, har intermediate value emit hona required nahi.
+
+**Example samjho:** toObservable stabilized signal changes stream mein deta hai.
 
 <a name="q147"></a>
 
@@ -287,7 +404,19 @@ console.log(size()); // 2
 
 **English:** Create source signals and the computed within a plain test, read the initial value, change one dependency and assert the result. Effect scheduling and component rendering need different test boundaries.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const n = signal(2), doubled = computed(()=>n()*2);
+n.set(5);
+console.assert(doubled()===10);
+```
+
+**Expected behavior:** The computed value updates without a mounted component.
+
 **Hinglish:** Plain test mein source signal aur computed banao, initial result read karo, dependency update karke naya result assert karo. Render scheduling ka test alag rakho.
+
+**Example samjho:** Computed ko plain test mein bhi check kar sakte ho.
 
 <a name="q150"></a>
 

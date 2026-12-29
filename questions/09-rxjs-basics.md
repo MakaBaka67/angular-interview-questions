@@ -12,7 +12,18 @@ Official reading: [observable](https://rxjs.dev/guide/observable) · [operators]
 
 **English:** It models a source of values and terminal notifications over time. Subscription starts observation and may start work depending on the producer; teardown can release resources when unsubscribed.
 
+**Practical example (conceptual diagram)**
+
+```text
+Observable → subscribe → next(value)* → complete OR error
+                        unsubscribe cancels observation
+```
+
+**Expected behavior:** An observable may deliver multiple values before termination.
+
 **Hinglish:** Observable values aur terminal error/complete notifications ka source model karta hai. Subscription work start kar sakti hai aur unsubscribe teardown enable karta hai.
+
+**Example samjho:** Observable multiple emissions aur terminal event support karta hai.
 
 <a name="q202"></a>
 
@@ -67,7 +78,19 @@ console.log(executions);
 
 **English:** A Subject is both observer and observable, allowing explicit next/error/complete and multicasting to subscribed observers. Keep writable subjects private when exposing feature state.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const event$ = new Subject<string>();
+event$.subscribe(console.log);
+event$.next('saved');
+```
+
+**Expected behavior:** The existing subscriber receives saved.
+
 **Hinglish:** Subject observer bhi hai aur Observable bhi: next/error/complete se subscribers ko notify karta hai. Feature ka writable Subject private rakhna achcha contract hai.
+
+**Example samjho:** Subject current subscribers ko value broadcast karta hai.
 
 <a name="q206"></a>
 
@@ -100,7 +123,19 @@ status.subscribe(value => console.log(value));
 
 **English:** It retains previously emitted values within a configured buffer size and time window and replays them to late subscribers, without requiring an initial value. Configure bounded retention rather than accepting an indefinitely growing buffer.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const history = new ReplaySubject<number>(2);
+history.next(1); history.next(2); history.next(3);
+history.subscribe(console.log);
+```
+
+**Expected behavior:** The late subscriber receives 2 and 3.
+
 **Hinglish:** ReplaySubject configured count aur time window tak previous emitted values replay karta hai; initial value required nahi. Buffer bound karo taaki memory grow na ho.
+
+**Example samjho:** ReplaySubject last buffered values late subscriber ko deta hai.
 
 <a name="q208"></a>
 
@@ -110,7 +145,19 @@ status.subscribe(value => console.log(value));
 
 **English:** It emits the most recent value only when the source completes, if a value exists. It models completion-dependent final results differently from continuously updating state.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const result = new AsyncSubject<number>();
+result.subscribe(console.log);
+result.next(1); result.next(2); result.complete();
+```
+
+**Expected behavior:** Only 2 is emitted, on completion.
+
 **Hinglish:** AsyncSubject source complete hone par last emitted value deta hai, agar value exist karti hai. Continuous UI state ke bajay final completed result ke liye useful.
+
+**Example samjho:** AsyncSubject complete hone par last value deta hai.
 
 <a name="q209"></a>
 
@@ -120,7 +167,17 @@ status.subscribe(value => console.log(value));
 
 **English:** It composes operators into a new observable without mutating the original source. Each operator transforms or manages notifications and subscription lifecycles.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of(1,2,3).pipe(map(n=>n*10)).subscribe(console.log);
+```
+
+**Expected behavior:** The output is 10, 20, 30.
+
 **Hinglish:** pipe operators compose karke naya Observable banata hai. Source mutate nahi hota; transformations aur subscription lifecycle operators decide karte hain.
+
+**Example samjho:** pipe operators chain karke source transform karta hai.
 
 <a name="q210"></a>
 
@@ -130,7 +187,17 @@ status.subscribe(value => console.log(value));
 
 **English:** map transforms each value into a new output value; tap performs intended side effects while leaving the stream's values unchanged. Avoid mutation inside tap when consumers expect immutable objects.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of(2).pipe(tap(n=>console.log('before',n)),map(n=>n*3)).subscribe(console.log);
+```
+
+**Expected behavior:** Logs before 2 and then 6; tap does not transform the value.
+
 **Hinglish:** map value transform karta hai, tap side effect ke liye hai aur stream value pass through karta hai. tap ke andar shared object mutate mat karo.
+
+**Example samjho:** tap logging karta hai, map value transform karta hai.
 
 <a name="q211"></a>
 
@@ -140,7 +207,17 @@ status.subscribe(value => console.log(value));
 
 **English:** It passes only values accepted by a predicate. A type-guard predicate can narrow output types, useful before mapping optional values.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of(1,2,3,4).pipe(filter(n=>n%2===0)).subscribe(console.log);
+```
+
+**Expected behavior:** Only 2 and 4 are emitted.
+
 **Hinglish:** filter predicate true hone wali values hi pass karta hai. Type guard predicate se result type bhi narrow ho sakta hai, jaise undefined values hataana.
+
+**Example samjho:** filter condition true wali values pass karta hai.
 
 <a name="q212"></a>
 
@@ -150,7 +227,18 @@ status.subscribe(value => console.log(value));
 
 **English:** take(n) completes after at most n values; first selects the first matching value and may error if the source completes without one unless a default is supplied.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+EMPTY.pipe(take(1)).subscribe({complete:()=>console.log('done')});
+EMPTY.pipe(first()).subscribe({error:e=>console.log(e.name)});
+```
+
+**Expected behavior:** take completes without value; first reports EmptyError.
+
 **Hinglish:** take(n) maximum n emissions ke baad complete karta hai. first matching value leta hai aur empty completion par default na ho to error de sakta hai.
+
+**Example samjho:** Empty stream par take complete, first default na ho to error.
 
 <a name="q213"></a>
 
@@ -160,7 +248,17 @@ status.subscribe(value => console.log(value));
 
 **English:** It suppresses adjacent equal emissions, commonly reducing duplicated search queries. It does not remove all historical duplicates; customize comparison carefully for object values.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of(1,1,2,2,1).pipe(distinctUntilChanged()).subscribe(console.log);
+```
+
+**Expected behavior:** Output is 1, 2, 1; only adjacent duplicates are suppressed.
+
 **Hinglish:** distinctUntilChanged sirf consecutive equal emissions suppress karta hai, history ke sab duplicates nahi. Object equality comparator carefully define karo.
+
+**Example samjho:** Same consecutive value skip hoti hai, nonconsecutive nahi.
 
 <a name="q214"></a>
 
@@ -194,7 +292,17 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
 
 **English:** It prepends specified initial emissions per subscription, allowing a view to show an initial state or a combineLatest group to emit after all sources provide values.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of('loaded').pipe(startWith('loading')).subscribe(console.log);
+```
+
+**Expected behavior:** Outputs loading before loaded.
+
 **Hinglish:** startWith har subscription mein specified initial emissions prepend karta hai. Loading state ya combineLatest ko required starting value dene ke liye useful.
+
+**Example samjho:** startWith initial emission deta hai.
 
 <a name="q216"></a>
 
@@ -204,7 +312,19 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
 
 **English:** It waits for a quiet period and emits the latest value in a burst. It suits type-ahead input; use another timing operator if periodic updates are needed during uninterrupted activity.
 
+**Practical example (conceptual diagram)**
+
+```text
+time(ms):   0    100    200                   500
+keystrokes: a     ab     abc
+debounce 300:                                  abc
+```
+
+**Expected behavior:** Only the final value emits after 300 ms of silence.
+
 **Hinglish:** debounceTime quiet duration ke baad latest value emit karta hai. Type-ahead ke liye fit, par continuously moving events mein periodic update chahiye to different timing operator choose karo.
+
+**Example samjho:** Typing rukne ke 300 ms baad last query emit hoti hai.
 
 <a name="q217"></a>
 
@@ -214,7 +334,19 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
 
 **English:** Throttle limits emissions during windows according to leading/trailing settings; debounce waits for silence. Choose based on interaction requirements, not simply reducing event counts.
 
+**Practical example (conceptual diagram)**
+
+```text
+events:       a  b  c    d
+throttle:     a          d  (default leading window)
+debounce:           c        d  (after quiet periods)
+```
+
+**Expected behavior:** Throttle limits leading emissions; debounce waits for silence.
+
 **Hinglish:** throttleTime window ke andar leading/trailing rules se emissions limit karta hai. debounce silence ka wait karta hai; UX ke hisaab se selection karo.
+
+**Example samjho:** Throttle interval mein limit karta hai; debounce typing rukne ka wait.
 
 <a name="q218"></a>
 
@@ -234,7 +366,17 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
 
 **English:** It invokes cleanup when an observable completes, errors or is unsubscribed. Use it for lifecycle-bound bookkeeping; be careful with independent requests sharing a single loading flag.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+of(1).pipe(finalize(()=>console.log('cleanup'))).subscribe(console.log);
+```
+
+**Expected behavior:** Logs 1 and then cleanup on termination.
+
 **Hinglish:** finalize completion, error aur unsubscription par cleanup chalata hai. Independent requests shared loading flag use kar rahe hon to counter/ownership carefully manage karo.
+
+**Example samjho:** finalize termination ya unsubscribe par cleanup karta hai.
 
 <a name="q220"></a>
 
@@ -244,7 +386,17 @@ of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
 
 **English:** It transforms an error into a replacement observable or rethrows it. Placement determines how much of a larger composed stream ends; inner handling can let future user events continue.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+throwError(()=>new Error('offline')).pipe(catchError(()=>of('fallback'))).subscribe(console.log);
+```
+
+**Expected behavior:** The error is replaced with fallback.
+
 **Hinglish:** catchError failing stream ko replacement Observable mein map ya error rethrow karta hai. Outer/inner placement determine karti hai ki future actions continue honge ya nahi.
+
+**Example samjho:** catchError alternate Observable return karta hai.
 
 <a name="q221"></a>
 
@@ -294,7 +446,18 @@ input$.next('Angular');
 
 **English:** Angular's RxJS interop operator completes observation when the relevant DestroyRef is destroyed. Use it for manual component-owned subscriptions and pass a DestroyRef explicitly outside an active injection context.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Inside a component injection context
+this.events$.pipe(takeUntilDestroyed()).subscribe(event=>this.handle(event));
+```
+
+**Expected behavior:** The subscription completes when its context is destroyed.
+
 **Hinglish:** takeUntilDestroyed relevant DestroyRef destruction par observation complete karta hai. Injection context na ho to DestroyRef explicitly pass karo, manual component subscription ke liye useful hai.
+
+**Example samjho:** Component destroy par subscription automatically end hoti hai.
 
 <a name="q224"></a>
 

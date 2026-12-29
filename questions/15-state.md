@@ -60,7 +60,19 @@ export class FavoritesStore {
 
 **English:** It stores entities by stable IDs with explicit ordering/relationships elsewhere. It simplifies updates and reduces inconsistent duplicate copies, but may be overkill for small view models.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const entities={42:{id:42,title:'Angular'}};
+const ids=[42];
+const rows=ids.map(id=>entities[id as keyof typeof entities]);
+```
+
+**Expected behavior:** The data is stored by ID and selected in an ordered list.
+
 **Hinglish:** Normalized state entities ko ID se map karti hai, ordering/relations separate rakh sakte hain. Duplicate data aur inconsistent updates kam hote hain, small view ke liye overkill bhi ho sakta hai.
+
+**Example samjho:** Normalized state duplicate entity copies avoid karta hai.
 
 <a name="q355"></a>
 
@@ -70,7 +82,18 @@ export class FavoritesStore {
 
 **English:** Derived state can be recomputed from authoritative values, reducing duplicate updates and synchronization mistakes. Persist only independent facts or intentional user choices.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const cart=signal([{price:99,qty:2}]);
+const total=computed(()=>cart().reduce((sum,item)=>sum+item.price*item.qty,0));
+```
+
+**Expected behavior:** Total is derived as 198 and follows cart changes.
+
 **Hinglish:** Derived state authoritative values se calculate ho sakti hai. Use separately store karne se two sources sync karne padenge; independent facts hi store karo.
+
+**Example samjho:** Derived total ka extra source of truth mat banao.
 
 <a name="q356"></a>
 
@@ -80,7 +103,18 @@ export class FavoritesStore {
 
 **English:** They describe valid changes from one state to another in response to actions or events. Explicit transition rules make loading, success, failure and cancellation behavior easier to test.
 
+**Practical example (conceptual diagram)**
+
+```text
+idle → loading → success
+           └──→ error → retry → loading
+```
+
+**Expected behavior:** A feature's UI can express explicit valid transitions.
+
 **Hinglish:** State transitions specify karte hain action/event ke response mein kaunsa next state valid hai. Loading, success, failure aur cancellation tests clear ho jaate hain.
+
+**Example samjho:** State transition se loading/error/success flow predictably manage hota hai.
 
 <a name="q357"></a>
 
@@ -90,7 +124,17 @@ export class FavoritesStore {
 
 **English:** It represents deterministic state updates as pure functions given previous state and actions. This suits complex inspectable workflows; simply changing a single input might not warrant reducer infrastructure.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+function reducer(count:number, action:'increment'|'reset') { return action==='reset'?0:count+1; }
+```
+
+**Expected behavior:** reducer(2,'increment') returns 3 without mutating input.
+
 **Hinglish:** Reducer previous state aur action se deterministic nayi state return karne wala pure function hai. Complex inspectable workflows ke liye useful, simple flag ke liye unnecessary.
+
+**Example samjho:** Reducer pure state transition calculate karta hai.
 
 <a name="q358"></a>
 
@@ -180,7 +224,18 @@ export class FavoritesStore {
 
 **English:** Presentation components focus on view rendering and user interaction through inputs/outputs; containers coordinate data and feature state. The distinction is a guideline, not a mandatory component hierarchy.
 
+**Practical example (conceptual diagram)**
+
+```text
+Container (loads data, saves) → input → Presentation component
+                               ← output ← user action
+```
+
+**Expected behavior:** The presentational view remains independent of the data-loading service.
+
 **Hinglish:** Presentation component view aur inputs/outputs par focus karta hai, container fetch/orchestration/state own karta hai. Ye design guideline hai, forced hierarchy nahi.
+
+**Example samjho:** Container data manage karta hai; presentation UI aur events handle karta hai.
 
 <a name="q367"></a>
 

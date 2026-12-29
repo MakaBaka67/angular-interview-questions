@@ -32,7 +32,18 @@ Official reading: [overview](https://angular.dev/overview) · [releases](https:/
 
 **English:** A class holds state and behavior, a template describes its view, styles control presentation, and component metadata connects those resources to the compiler and supplies selector/import information.
 
+**Practical example (conceptual diagram)**
+
+```text
+Component class → template → rendered view
+       metadata selects it; styles scope its appearance
+```
+
+**Expected behavior:** A selector identifies the component while the template renders its state.
+
 **Hinglish:** Component ko chaar hisson mein samjho: class data/behavior sambhalti hai, template UI banata hai, styles appearance set karti hain aur metadata Angular ko selector aur imports batata hai.
+
+**Example samjho:** Class data, template aur metadata ka role alag hai; styles appearance define karte hain.
 
 <a name="q004"></a>
 
@@ -136,7 +147,17 @@ npm start
 
 **English:** It defines project targets and builder configuration, including build, serve and test options. A project's TypeScript config handles language and Angular compiler options separately.
 
+**Practical example (illustrative excerpt)**
+
+```json
+{"projects":{"shop":{"architect":{"build":{"options":{"outputPath":"dist/shop"}}}}}}
+```
+
+**Expected behavior:** The build target configures the output location (excerpt).
+
 **Hinglish:** angular.json batata hai build, serve aur test kis builder aur options ke saath chalenge. Language aur compiler checks ke liye tsconfig alag hota hai.
+
+**Example samjho:** Workspace ke build target mein dist ka path configure hota hai.
 
 <a name="q010"></a>
 
@@ -156,7 +177,17 @@ npm start
 
 **English:** AOT translates Angular templates and metadata during build, reducing runtime compiler work and catching template errors early. Modern CLI builds use AOT by default; avoid JIT in production without a specific need.
 
+**Practical example (conceptual diagram)**
+
+```text
+TypeScript + HTML template → Angular AOT compiler → JS instructions → browser
+```
+
+**Expected behavior:** Template compilation happens before browser execution.
+
 **Hinglish:** AOT build ke waqt Angular templates aur decorators compile karta hai. Template ki galti jaldi pakad mein aati hai aur browser ko runtime compiler par depend nahi rehna padta.
+
+**Example samjho:** AOT mein template compile build time par hota hai.
 
 <a name="q012"></a>
 
@@ -226,7 +257,17 @@ npm start
 
 **English:** It is the compiler's pattern for matching a component in a template. A project-specific prefix avoids conflicts with native elements and other libraries.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<app-course-card />
+```
+
+**Expected behavior:** Angular matches the registered component selector in the template.
+
 **Hinglish:** app-course-card selector Angular ko batata hai template ka kaunsa element component se match karega. Project-specific prefix native elements aur libraries se naming clash bachata hai.
+
+**Example samjho:** Selector app-course-card se Angular child view banata hai.
 
 <a name="q019"></a>
 
@@ -246,7 +287,18 @@ npm start
 
 **English:** Use the repository's scripts and local CLI after `npm ci`, check `ng version` through it, and align Node with the compatibility matrix. Avoid upgrading the app just to match a global binary.
 
+**Practical example (illustrative excerpt)**
+
+```bash
+npx ng version
+npm ci
+```
+
+**Expected behavior:** The local workspace CLI and locked dependency versions are used.
+
 **Hinglish:** Global CLI version ke peeche project upgrade mat karo. npm ci ke baad local scripts aur local ng version check karo; Node compatibility matrix bhi match honi chahiye.
+
+**Example samjho:** Global CLI ke bajay local version aur lockfile check karo.
 
 <a name="q021"></a>
 

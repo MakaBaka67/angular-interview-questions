@@ -71,7 +71,18 @@ console.log(name.hasError('minlength'));
 
 **English:** Changing the rule set does not automatically guarantee immediate recalculation for every path. Invoke the public method with intentional propagation/emit settings so parent and visible status are refreshed.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+control.addValidators(Validators.required);
+control.updateValueAndValidity();
+```
+
+**Expected behavior:** The new validation rule is evaluated immediately.
+
 **Hinglish:** Validator rules runtime par modify karne ke baad current value ka status immediately recalculate karna pad sakta hai. updateValueAndValidity se propagation/emit options consciously select karo.
+
+**Example samjho:** Validator change ke baad validity recalculate karni hoti hai.
 
 <a name="q280"></a>
 
@@ -81,7 +92,17 @@ console.log(name.hasError('minlength'));
 
 **English:** It suppresses configured form change/status emissions during a programmatic update. Use it when synchronizing state to avoid feedback loops, and explicitly verify needed downstream derived state still updates.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+control.setValue('Draft',{emitEvent:false});
+```
+
+**Expected behavior:** The control value changes without emitting valueChanges/statusChanges for that update.
+
 **Hinglish:** emitEvent:false programmatic update ke configured observables suppress karta hai. Synchronization loop avoid kar sakte ho, lekin dependent state ki required update miss na ho.
+
+**Example samjho:** Silent update loop avoid karta hai, value phir bhi change hoti hai.
 
 <a name="q281"></a>
 
@@ -167,7 +188,18 @@ class ValueAccessorSketch {
 
 **English:** Register the custom widget as a multi-provider for the token. Use a reference pattern compatible with class declaration timing and avoid creating a separate instance that is not the rendered control.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// In custom CVA component metadata
+providers:[{provide:NG_VALUE_ACCESSOR,useExisting:forwardRef(()=>RatingComponent),multi:true}]
+```
+
+**Expected behavior:** The form discovers the existing component's value accessor.
+
 **Hinglish:** NG_VALUE_ACCESSOR token par custom widget ko multi-provider register karo. useExisting jaisa identity-preserving provider rakho, rendered widget se alag instance create mat karo.
+
+**Example samjho:** CVA ko multi token ke through form se connect karte hain.
 
 <a name="q288"></a>
 
@@ -207,7 +239,18 @@ class ValueAccessorSketch {
 
 **English:** Verify that the observable or promise yields a validation result and terminates according to the form contract. Mock offline or timeout cases and show an appropriate retry/error message.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Async validator excerpt
+return api.checkName(control.value).pipe(take(1),map(taken=>taken?{taken:true}:null));
+```
+
+**Expected behavior:** A response yields one validation result and completes; also handle network errors.
+
 **Hinglish:** Pending forever ho to async validator actual validation result emit/resolve aur complete kar raha hai ya nahi test karo. Offline/timeout behavior bhi meaningful message de.
+
+**Example samjho:** Async validator se final result aur completion dono chahiye.
 
 <a name="q292"></a>
 
@@ -297,4 +340,14 @@ class ValueAccessorSketch {
 
 **English:** Track a meaningful saved-versus-current state and integrate a CanDeactivate confirmation where useful. Include browser-leave considerations and persist safe drafts where appropriate; do not rely on dirty alone for complex editing histories.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const canLeave: CanDeactivateFn<Editor> = editor => !editor.form.dirty || editor.confirmDiscard();
+```
+
+**Expected behavior:** Navigation is allowed when the form is clean or the user confirms discarding.
+
 **Hinglish:** Saved/current state comparison se unsaved edits identify karo aur CanDeactivate confirmation use kar sakte ho. Browser leave aur safe draft restore consider karo, dirty flag alone enough nahi.
+
+**Example samjho:** Unsaved edits par user confirmation ke bina navigation rok sakte ho.

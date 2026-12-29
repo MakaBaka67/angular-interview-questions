@@ -37,7 +37,17 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** It is a dynamic path segment declared in a route pattern, for example :id. Read it from ActivatedRoute or component input binding as configured, validate it and obtain corresponding data.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const id = this.route.snapshot.paramMap.get('id');
+```
+
+**Expected behavior:** For /orders/42 with path orders/:id, id is '42'.
+
 **Hinglish:** Path mein :id jaise dynamic segment route parameter hai. ActivatedRoute ya configured component input binding se read karo, validate karke domain data fetch karo.
+
+**Example samjho:** Path parameter string ke roop mein milta hai.
 
 <a name="q303"></a>
 
@@ -47,7 +57,17 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** Path parameters identify positions in the matched path, while query parameters provide additional navigational state such as sorting and filters. Both are untrusted strings and should be validated.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<a [routerLink]="['/orders',42]" [queryParams]="{tab:'history'}">Order</a>
+```
+
+**Expected behavior:** The URL is /orders/42?tab=history.
+
 **Hinglish:** Path parameter matched URL ka segment hai; query parameter sorting/filter jaise optional navigational state batata hai. Dono URL strings external input hain, validation zaroori hai.
+
+**Example samjho:** Path resource identify karta hai, query view filter preserve karti hai.
 
 <a name="q304"></a>
 
@@ -57,7 +77,17 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** A snapshot represents route information at one point; observables support updates when the component is reused for different parameter values. Use a reactive path if the route may change without component recreation.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const id$ = this.route.paramMap.pipe(map(params=>params.get('id')));
+```
+
+**Expected behavior:** A reused component can observe parameter changes.
+
 **Hinglish:** Snapshot ek moment ka route state deta hai. Component reuse ho aur param change ho sakta hai to paramMap/Observable se reactive latest value handle karo.
+
+**Example samjho:** Snapshot ek time ka value; stream next route value bhi pakadti hai.
 
 <a name="q305"></a>
 
@@ -67,7 +97,17 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** Angular selects appropriate matches in declared order, following its recognition rules. Put specific routes before broad parameter/wildcard patterns; redirects and empty paths need intentional matching options.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const routes: Routes = [{path:'new',component:NewOrder},{path:':id',component:Order},{path:'**',component:NotFound}];
+```
+
+**Expected behavior:** Specific new route wins before the parameterized and wildcard routes.
+
 **Hinglish:** Route matching declared order follow karti hai. Specific patterns pehle, broad/wildcard routes baad mein rakho; empty path aur redirects ki matching deliberately configure karo.
+
+**Example samjho:** Specific paths pehle, wildcard last.
 
 <a name="q306"></a>
 
@@ -87,7 +127,19 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** It nests routing under a parent route, often rendering another outlet within the parent layout. Nested route scopes can have distinct guards, providers and data.
 
+**Practical example (conceptual diagram)**
+
+```text
+/orders (OrdersLayout with router-outlet)
+ ├─ /orders/list (List)
+ └─ /orders/:id (Detail)
+```
+
+**Expected behavior:** The child view renders inside the layout's outlet.
+
 **Hinglish:** Child routes parent ke andar nested layout navigation banate hain. Parent/child outlets, guards, providers aur data separately scope ho sakte hain.
+
+**Example samjho:** Parent layout ka router-outlet child display karta hai.
 
 <a name="q308"></a>
 
@@ -107,7 +159,17 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** It loads a standalone route component via a dynamic import when needed. This defers code for unopened features; avoid unintentionally importing the same feature eagerly elsewhere.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const routes: Routes = [{path:'reports',loadComponent:()=>import('./reports').then(m=>m.Reports)}];
+```
+
+**Expected behavior:** The standalone component chunk loads when the route is visited.
+
 **Hinglish:** loadComponent dynamic import se standalone component code zarurat padne par load karta hai. Same code kahin eagerly import kiya to split ka benefit kam ho sakta hai.
+
+**Example samjho:** loadComponent lazy component import karta hai.
 
 <a name="q310"></a>
 
@@ -117,7 +179,17 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** It lazy-loads child route definitions or a compatible module arrangement. Feature-level route groups can expose smaller bundles and feature provider boundaries.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const routes: Routes = [{path:'admin',loadChildren:()=>import('./admin.routes').then(m=>m.ADMIN_ROUTES)}];
+```
+
+**Expected behavior:** The admin route configuration is lazy-loaded.
+
 **Hinglish:** loadChildren lazy route definitions ya compatible module configuration load karta hai. Related feature routes ek group mein code splitting aur provider scope pa sakte hain.
+
+**Example samjho:** loadChildren feature routes lazy load karta hai.
 
 <a name="q311"></a>
 
@@ -137,7 +209,17 @@ export const appConfig = {providers:[provideRouter(routes)]};
 
 **English:** It decides whether a route activation should proceed under client-side rules and may redirect through the documented return contract. Browser guards improve navigation UX but are not sufficient server authorization.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const guard: CanActivateFn = () => inject(Auth).signedIn() || inject(Router).createUrlTree(['/login']);
+```
+
+**Expected behavior:** Signed-out users are redirected; the API must enforce authorization independently.
+
 **Hinglish:** CanActivate client navigation allow ya redirect decide karta hai. Backend endpoint ke authentication/authorization ko guard ke bharose mat chhodo.
+
+**Example samjho:** Guard navigation UX control karta hai, backend security alag hai.
 
 <a name="q313"></a>
 
@@ -212,7 +294,18 @@ export const guard: CanActivateFn = () =>
 
 **English:** It allows configured router data, parameters and related route state to bind to activated component inputs. Define typed inputs carefully, including defaults for missing values, and test navigations between parameter values.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+provideRouter(routes,withComponentInputBinding());
+// Routed component field: id = input.required<string>();
+```
+
+**Expected behavior:** A route parameter named id can bind to the component input.
+
 **Hinglish:** withComponentInputBinding configured route params, data aur query values component inputs se link karta hai. Missing values ke defaults aur reused component navigation test karo.
+
+**Example samjho:** Route data direct signal input se receive hota hai.
 
 <a name="q319"></a>
 
@@ -222,7 +315,17 @@ export const guard: CanActivateFn = () =>
 
 **English:** Use RouterLink relative to its route context or Router.navigate with an explicit relativeTo route. Compose segments rather than concatenating untrusted strings or bypassing the router.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+this.router.navigate(['../',nextId],{relativeTo:this.route});
+```
+
+**Expected behavior:** Navigation resolves relative to the active route segment.
+
 **Hinglish:** Relative navigation ke liye RouterLink ya Router.navigate commands aur relativeTo route use karo. Untrusted string concatenate karke URL build mat karo.
+
+**Example samjho:** relativeTo current route base specify karta hai.
 
 <a name="q320"></a>
 

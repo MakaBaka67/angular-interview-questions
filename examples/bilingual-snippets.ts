@@ -1,4 +1,4 @@
-import { Component, computed, input, model, Service, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, input, model, Service, signal, output, booleanAttribute, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 
 // Standalone versions of inline examples Q053, Q057, Q095, Q501, Q503, Q509.
@@ -47,4 +47,32 @@ export class MessageService {
 })
 export class ExhaustiveState {
   state=signal<'loading'|'ready'>('loading');
+}
+
+
+// Strict-template companions to Q052, Q055, Q085, Q086, Q508 and Q510.
+@Component({selector:'app-interview-item', template:`<button (click)="picked.emit(id())">{{ options().label }}</button>`})
+export class InterviewItem {
+  id = input.required<number>();
+  options = input.required<{label: string; compact: boolean}>();
+  active = input(false,{transform:booleanAttribute});
+  picked = output<number>();
+}
+@Component({
+  selector:'app-interview-list',
+  imports:[InterviewItem],
+  template:`@for (item of items(); track item.id) {
+    <app-interview-item [id]="item.id" [options]="{...defaults,label:item.title,compact:true}" active (picked)="selected.set($event)" />
+  } @empty { <p>No items</p> }
+  @switch (status()) {
+    @case ('ready')
+    @case ('cached') { <p>Available</p> }
+    @default { <p>Waiting</p> }
+  }`
+})
+export class InterviewList {
+  items = signal([{id:1,title:'Angular'}]);
+  selected = signal<number | null>(null);
+  defaults = {label:'Course',compact:false};
+  status = signal<'ready'|'cached'|'loading'>('ready');
 }

@@ -12,7 +12,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Double braces evaluate a template expression and render its string representation in text. Angular escapes normal text interpolation so untrusted strings are not executed as markup.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<h2>{{ course.title }}</h2>
+```
+
+**Expected behavior:** A title containing markup is displayed as text through interpolation.
+
 **Hinglish:** Interpolation {{ value }} expression ko text mein dikhata hai. Normal text interpolation untrusted string ko executable HTML ki tarah treat nahi karta.
+
+**Example samjho:** Interpolation text safely render karta hai.
 
 <a name="q077"></a>
 
@@ -43,7 +53,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Use attr bindings for attributes without matching DOM properties, such as some ARIA attributes. Setting an attribute to null removes it; setting a property updates the live element property.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<button [attr.aria-label]="label">Save</button>
+```
+
+**Expected behavior:** ARIA label is written as an attribute and removed when bound to null.
+
 **Hinglish:** attr binding un HTML attributes ke liye achchi hai jinka corresponding DOM property nahi hai. Null se attribute remove hota hai, property binding live element state badalti hai.
+
+**Example samjho:** ARIA property nahi, attribute binding se SET ya remove hota hai.
 
 <a name="q079"></a>
 
@@ -53,7 +73,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Parentheses subscribe a handler to a DOM or component event. The expression can receive the event value via the event variable; keep complex logic in the class rather than inside a long template statement.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<button (click)="save()">Save</button>
+```
+
+**Expected behavior:** Click invokes the component's save method.
+
 **Hinglish:** Event binding (click) handler ko DOM ya component event ke saath connect karti hai. Event value $event se milti hai; complex rule class function mein rakho.
+
+**Example samjho:** click event par component ka method call hota hai.
 
 <a name="q080"></a>
 
@@ -63,7 +93,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Two-way binding combines property and matching change-event bindings. It can target ngModel or a model input, but it does not make every arbitrary property automatically two-way.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<input [(ngModel)]="name" name="name" />
+```
+
+**Expected behavior:** With FormsModule imported, editing and model updates synchronize.
+
 **Hinglish:** [(...)] property binding aur matching change event ka combination hai. ngModel ya model input two-way ho sakta hai; arbitrary property automatic two-way nahi banti.
+
+**Example samjho:** FormsModule mein ngModel two-way bind karta hai.
 
 <a name="q081"></a>
 
@@ -73,7 +113,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** A class binding clearly expresses a condition and lets Angular manage the chosen classes. Reserve style interpolation for values that genuinely depend on model data and avoid generating unchecked CSS.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<p [class.error]="hasError">Status</p>
+```
+
+**Expected behavior:** The error class follows the boolean expression.
+
 **Hinglish:** Conditional class binding directly batati hai kis condition mein class active hai. Manually long strings concatenate karne se readability aur unchecked CSS ka risk badhta hai.
+
+**Example samjho:** Boolean true par class add, false par remove.
 
 <a name="q082"></a>
 
@@ -83,7 +133,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** A binding such as [style.width.px] appends the unit to a numeric value. It is more explicit than repeatedly building strings and makes null removal behavior clearer.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<div [style.width.px]="width">Preview</div>
+```
+
+**Expected behavior:** For width 150, Angular applies width: 150px.
+
 **Hinglish:** [style.width.px] number ke saath px unit lagata hai. Har baar number ko string mein convert karna zaroori nahi, aur null se style remove ho sakti hai.
+
+**Example samjho:** Unit suffix se numeric value px style banti hai.
 
 <a name="q083"></a>
 
@@ -121,7 +181,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** It chooses one branch among ordered conditions. Use it for distinct display states such as loading, error and ready; avoid overlapping flags that can represent impossible UI states.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@if (busy()) { Loading } @else if (failed()) { Error } @else { Ready }
+```
+
+**Expected behavior:** Exactly the first matching branch renders.
+
 **Hinglish:** @else if conditions ko order mein evaluate karta hai aur ek suitable branch render hoti hai. Loading/error/ready jaise mutually exclusive states rakho.
+
+**Example samjho:** Pehli matching branch hi render hoti hai.
 
 <a name="q085"></a>
 
@@ -131,7 +201,19 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** A track expression identifies each item so Angular can reuse views across updates. Prefer a stable unique domain identifier for reorderable collections instead of object identity or array index.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@for (student of students(); track student.id) {
+  <p>{{ student.name }}</p>
+}
+```
+
+**Expected behavior:** Stable IDs preserve row identity across reordering.
+
 **Hinglish:** @for track expression row identity batata hai, jisse Angular views reuse kar sake. Sort/reorder list mein stable unique ID index se behtar hoti hai.
+
+**Example samjho:** ID track karne se existing row reuse hoti hai.
 
 <a name="q086"></a>
 
@@ -141,7 +223,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** It supplies markup when an @for iterable has no items. It does not distinguish loading from a legitimate empty list, so render loading/error states separately when needed.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@for (item of items(); track item.id) { {{ item.name }} } @empty { No items }
+```
+
+**Expected behavior:** An empty iterable renders the empty branch.
+
 **Hinglish:** @empty tab render hota hai jab iterable mein koi item nahi ho. Request abhi loading hai ya sach mein empty, ye state alag check karo.
+
+**Example samjho:** List empty ho to fallback message dikhta hai.
 
 <a name="q087"></a>
 
@@ -161,7 +253,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** It renders cases for a discriminant value and can include a default branch. It works well with tagged state unions; current Angular also supports exhaustive-check features per release documentation.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@switch (state()) { @case ('loading') { Loading } @case ('ready') { Ready } @default { Failed } }
+```
+
+**Expected behavior:** One matching case or the default is rendered.
+
 **Hinglish:** @switch discriminant ke matching case ko render karta hai aur default fallback de sakta hai. Tagged union ke liye useful; latest version exhaustiveness check bhi support karta hai.
+
+**Example samjho:** Status ke hisaab se ek branch render hoti hai.
 
 <a name="q089"></a>
 
@@ -192,7 +294,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** A reference variable names an element, exported directive or template instance for use in its view. It is not general component state and its scope depends on where it is declared.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<input #search /> <button (click)="find(search.value)">Find</button>
+```
+
+**Expected behavior:** The reference exposes the input value to the template.
+
 **Hinglish:** Template reference variable kisi element, exported directive ya TemplateRef ko view mein naam deta hai. Ye component ki general state nahi aur iska scope declaration par depend karta hai.
+
+**Example samjho:** Template reference se input value read kar sakte ho.
 
 <a name="q091"></a>
 
@@ -222,7 +334,17 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Optional chaining avoids dereferencing an absent receiver. In Angular 22, ordinary template optional chaining follows JavaScript and returns undefined for a nullish receiver. Older Angular templates returned null; the legacy compatibility mechanism may preserve that behavior during migration. Check values that flow into strict inputs or pipes.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<p>{{ student?.address?.city ?? 'Unknown' }}</p>
+```
+
+**Expected behavior:** Absent student or address displays Unknown.
+
 **Hinglish:** Angular 22 mein ordinary template optional chaining JavaScript jaisi hai: nullish receiver par undefined milta hai. Purane Angular templates null return karte the; migration mein purani semantics preserve ho sakti hain, isliye strict inputs/pipes par value check karo.
+
+**Example samjho:** Safe navigation missing object par crash se bachata hai.
 
 <a name="q094"></a>
 
@@ -267,7 +389,20 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **English:** Each subscription to a cold observable can start its own work. Bind once into a local template value when possible, or deliberately share the stream and define its lifecycle.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@if (courses$ | async; as courses) {
+  <p>{{ courses.length }}</p>
+  @for (c of courses; track c.id) { {{ c.title }} }
+}
+```
+
+**Expected behavior:** One async binding supplies both the count and list.
+
 **Hinglish:** Cold Observable par har AsyncPipe subscription naya request start kar sakta hai. Ek local view value reuse karo ya deliberately share karke lifecycle define karo.
+
+**Example samjho:** Single async binding duplicate cold HTTP subscription se bachata hai.
 
 <a name="q097"></a>
 

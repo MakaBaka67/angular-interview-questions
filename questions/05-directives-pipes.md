@@ -42,7 +42,18 @@ Official reading: [directives](https://angular.dev/guide/directives) · [pipes](
 
 **English:** Angular desugars the shorthand into an ng-template with the relevant directive and bindings. Multiple shorthand structural directives cannot share the same host because one shorthand introduces one template.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<!-- Legacy shorthand desugaring -->
+<ng-template [ngIf]="visible"><p>Hello</p></ng-template>
+```
+
+**Expected behavior:** NgIf creates the embedded view only when visible is truthy; modern apps use @if.
+
 **Hinglish:** Asterisk shorthand Angular internally ng-template aur directive bindings mein badalta hai. Ek host par multiple structural shorthands se ambiguous template nesting hoti hai; wrapper use karo.
+
+**Example samjho:** Legacy asterisk syntax ng-template mein expand hota hai.
 
 <a name="q105"></a>
 
@@ -72,7 +83,17 @@ Official reading: [directives](https://angular.dev/guide/directives) · [pipes](
 
 **English:** It groups template constructs without adding an ordinary DOM wrapper. It is useful around template-only control flow, outlets or directives where an extra layout element would be undesirable.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<ng-container><p>First</p><p>Second</p></ng-container>
+```
+
+**Expected behavior:** Both paragraphs render without an extra wrapper element.
+
 **Hinglish:** ng-container template constructs group karta hai bina ordinary DOM wrapper add kiye. Outlet aur control-flow ke liye useful jab extra layout element nahi chahiye.
+
+**Example samjho:** ng-container extra DOM element nahi banata.
 
 <a name="q108"></a>
 
@@ -110,7 +131,18 @@ export class Busy {
 
 **English:** A host listener reacts to a relevant event on the directive/component host and may support documented global event targets. Keep handlers short and ensure cleanup for any independent browser listener.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+@Directive({selector:'[appEscape]', host:{'(keydown.escape)':'close()'}})
+export class EscapeDirective { close() { console.log('escape'); } }
+```
+
+**Expected behavior:** The directive responds to Escape on its host.
+
 **Hinglish:** Host listener host event ya documented global event par react karta hai. Short handler rakho aur independent browser listener ka teardown bhi implement karo.
+
+**Example samjho:** Host event listener Escape key handle karta hai.
 
 <a name="q110"></a>
 
@@ -140,7 +172,19 @@ export class Busy {
 
 **English:** It exposes rendering operations such as setting properties and listeners. It is not automatic sanitization and does not make all DOM manipulation safe for SSR or hydration; use declarative templates when possible.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// In a directive with injected Renderer2 and host ElementRef
+const stop = this.renderer.listen(this.host.nativeElement,'click',()=> this.select());
+this.destroyRef.onDestroy(stop);
+```
+
+**Expected behavior:** The listener is removed when the directive is destroyed.
+
 **Hinglish:** Renderer2 property set karna aur listener attach karna jaise rendering operations deta hai. Automatic sanitization ya hydration safety ki guarantee nahi, isliye declarative templates better default hain.
+
+**Example samjho:** Renderer2 listen cleanup callback deta hai, destroy par chalao.
 
 <a name="q113"></a>
 
@@ -198,7 +242,17 @@ export class Initials implements PipeTransform {
 
 **English:** It accepts a format, timezone and locale options. It changes display representation, not underlying domain state; use explicit timezone policies for cross-region dates.
 
+**Practical example (illustrative excerpt)**
+
+```html
+{{ timestamp | date:'yyyy-MM-dd':'UTC' }}
+```
+
+**Expected behavior:** The date is formatted with an explicit UTC timezone.
+
 **Hinglish:** DatePipe date ko format, timezone aur locale ke mutabik display karta hai. Original timestamp change nahi hota; cross-region data ka timezone rule explicit rakho.
+
+**Example samjho:** Date pipe mein timezone specify karne se consistent display milta hai.
 
 <a name="q117"></a>
 
@@ -208,7 +262,17 @@ export class Initials implements PipeTransform {
 
 **English:** Pass the currency code INR and configure the appropriate locale for display conventions. Currency formatting is presentation; use integer minor units or a decimal strategy for financial calculation.
 
+**Practical example (illustrative excerpt)**
+
+```html
+{{ 499 | currency:'INR':'symbol':'1.0-0' }}
+```
+
+**Expected behavior:** With an appropriate locale, the formatted currency includes ₹ and no decimal places.
+
 **Hinglish:** CurrencyPipe mein INR code aur suitable locale pass karo. Ye display formatting hai; actual financial calculation ke liye integer paise ya reliable decimal representation use karo.
+
+**Example samjho:** INR code rupee symbol aur digit format control karta hai.
 
 <a name="q118"></a>
 
@@ -240,7 +304,17 @@ export class Initials implements PipeTransform {
 
 **English:** Apply small composable transformations when their intermediate types make sense. Avoid complicated chains that hide business logic or duplicate expensive work; derive a view model instead.
 
+**Practical example (illustrative excerpt)**
+
+```html
+{{ name | lowercase | slice:0:5 }}
+```
+
+**Expected behavior:** ANGULAR becomes angul.
+
 **Hinglish:** Chhote composable pipes chain karna readable hai agar intermediate types match karein. Complicated business rules aur repeated expensive transformations derived model mein better hain.
+
+**Example samjho:** Pipes left to right transformation lagate hain.
 
 <a name="q120"></a>
 
@@ -250,7 +324,17 @@ export class Initials implements PipeTransform {
 
 **English:** Mutations make rendering behavior depend on evaluation order and can corrupt shared state. Return a new result or use an immutable algorithm, especially under OnPush and signal-based updates.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const sorted = [...courses].sort((a,b)=>a.title.localeCompare(b.title));
+```
+
+**Expected behavior:** Sorting changes the copy, not the caller's array.
+
 **Hinglish:** Sort/filter pipe caller-owned array mutate kare to shared state corrupt ho sakti hai. Nayi result array banao, khaaskar OnPush ya signal consumers ke liye.
+
+**Example samjho:** Spread se copy banakar sort karo; source mutate nahi hoga.
 
 <a name="q121"></a>
 

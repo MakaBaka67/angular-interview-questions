@@ -12,7 +12,18 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** It models inputs and validation as explicit control objects in component/service code. The model provides state and change streams independently of template structure, supporting predictable testing.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const form = new FormGroup({name:new FormControl('',{nonNullable:true})});
+form.controls.name.setValue('Asha');
+```
+
+**Expected behavior:** form.value contains the entered name.
+
 **Hinglish:** Reactive form mein controls ke explicit objects class/code mein define karte hain. Value, status aur validation template se independent access kar sakte ho, testing predictable hoti hai.
+
+**Example samjho:** Reactive form model TypeScript mein explicit define hota hai.
 
 <a name="q252"></a>
 
@@ -22,7 +33,19 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** It builds form control behavior through template directives and two-way binding. It suits simple forms where little custom orchestration is needed; import FormsModule in the consuming scope.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<form #f="ngForm" (ngSubmit)="save(f.value)">
+  <input name="email" [(ngModel)]="email" required />
+</form>
+```
+
+**Expected behavior:** With FormsModule, the template creates and validates a named control.
+
 **Hinglish:** Template-driven form template directives aur ngModel se control behavior define karti hai. Simple form ke liye convenient, consuming scope mein FormsModule import karna hoga.
+
+**Example samjho:** Template-driven form mein directive controls register karti hai.
 
 <a name="q253"></a>
 
@@ -32,7 +55,18 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** It represents an individual input value and related validation/status state. It provides changes, reset and update operations without requiring an actual DOM element in a unit test.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const name = new FormControl('', {nonNullable:true,validators:Validators.required});
+name.setValue('Asha'); // name.valid === true
+```
+
+**Expected behavior:** The control owns value, validity and interaction state.
+
 **Hinglish:** FormControl ek field ki value, validation aur interaction state manage karta hai. Set/reset aur change streams ko DOM mount kiye bina test kar sakte ho.
+
+**Example samjho:** FormControl ek input ki state own karta hai.
 
 <a name="q254"></a>
 
@@ -42,7 +76,18 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** It aggregates named child controls into an object-shaped form and calculates their overall status. Group validators can express rules involving multiple fields.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const address=new FormGroup({city:new FormControl('Delhi'),pin:new FormControl('110001')});
+console.log(address.value.city);
+```
+
+**Expected behavior:** The group combines related control values.
+
 **Hinglish:** FormGroup named child controls ko object-shaped form mein aggregate karta hai. Multiple fields ke beech relation check karne ke liye group validator use karo.
+
+**Example samjho:** FormGroup related fields ka object banata hai.
 
 <a name="q255"></a>
 
@@ -52,7 +97,18 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** It represents an ordered dynamic collection of controls or groups, such as editable line items. Insert/remove through its supported methods rather than mutating the internal controls array.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const phones = new FormArray([new FormControl('123')]);
+phones.push(new FormControl('456'));
+```
+
+**Expected behavior:** The array now contains two controls.
+
 **Hinglish:** FormArray ordered dynamic list of controls/groups rakhta hai jaise order items. Direct controls array mutate mat karo, supported push/insert/remove methods use karo.
+
+**Example samjho:** FormArray variable-length control list manage karta hai.
 
 <a name="q256"></a>
 
@@ -62,7 +118,18 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** It supports dynamically named controls of a consistent control type. It is appropriate when keys are unknown at compile time and fields share a type; FormGroup fits a fixed typed structure.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const flags = new FormRecord<FormControl<boolean>>({});
+flags.addControl('email',new FormControl(true,{nonNullable:true}));
+```
+
+**Expected behavior:** A runtime key maps to a consistently typed boolean control.
+
 **Hinglish:** FormRecord dynamic keys ke saath same control type sambhalta hai. Fixed known fields ke liye typed FormGroup better fit hai.
+
+**Example samjho:** Dynamic keys ke same control type ke liye FormRecord useful hai.
 
 <a name="q257"></a>
 
@@ -72,7 +139,18 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **English:** It provides shorthand methods for creating control structures. NonNullableFormBuilder is useful for intentional non-null control values, though disabled group fields can still be omitted from group values.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Injected FormBuilder as fb
+const form = this.fb.nonNullable.group({name:'',age:18});
+```
+
+**Expected behavior:** The builder creates non-nullable typed controls.
+
 **Hinglish:** FormBuilder control tree banane ka shorthand deta hai. NonNullableFormBuilder initial value restore karne mein help karta hai; disabled group fields phir bhi value se omit ho sakte hain.
+
+**Example samjho:** FormBuilder concise group creation karta hai.
 
 <a name="q258"></a>
 
@@ -164,7 +242,17 @@ console.log(form.value);
 
 **English:** The control can update according to change, blur or submit behavior. Choose based on UX and request cost, particularly for server-side validation; confirm when displayed errors become visible.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const email = new FormControl('',{updateOn:'blur',validators:Validators.email});
+```
+
+**Expected behavior:** View-originated updates and validation wait for blur.
+
 **Hinglish:** updateOn determine karta hai field kab change/blur/submit ke according update hogi. Remote validator ka request cost aur visible errors ki timing dono consider karo.
+
+**Example samjho:** Input edit ke baad blur par validation update hoti hai.
 
 <a name="q264"></a>
 
@@ -174,7 +262,18 @@ console.log(form.value);
 
 **English:** valueChanges publishes control values after user or programmatic updates; enabling/disabling may also emit unless emitEvent is false. statusChanges reports status recalculation, not necessarily distinct statuses. Subscribe to the parent when reading aggregate values; manage the subscription lifetime.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+name.valueChanges.subscribe(v=>console.log(v));
+name.statusChanges.subscribe(s=>console.log(s));
+```
+
+**Expected behavior:** Listeners observe value and validity status updates separately.
+
 **Hinglish:** valueChanges UI/programmatic updates aur enable/disable par emit ho sakta hai; statusChanges status recalculation par. Aggregate form value chahiye to parent subscription better hai.
+
+**Example samjho:** Value aur status ki streams alag hain.
 
 <a name="q265"></a>
 
@@ -231,7 +330,17 @@ console.log(form.getRawValue());
 
 **English:** It examines a control and returns null for success or a ValidationErrors object with named keys describing problems. Keep it pure and avoid altering unrelated control values.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const positive: ValidatorFn = control => control.value>0 ? null : {positive:true};
+```
+
+**Expected behavior:** A valid number returns null; invalid input returns an error map.
+
 **Hinglish:** Synchronous validator control inspect karke valid ho to null, invalid ho to ValidationErrors object return karta hai. Side effects se unrelated field ki value mat badlo.
+
+**Example samjho:** Validator null success, object failure deta hai.
 
 <a name="q269"></a>
 
@@ -251,7 +360,18 @@ console.log(form.getRawValue());
 
 **English:** required checks that a value is present according to its semantics. requiredTrue specifically expects a boolean true, useful for a required agreement checkbox.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const accepted = new FormControl(false,Validators.requiredTrue);
+console.assert(accepted.invalid);
+```
+
+**Expected behavior:** False is invalid for the requiredTrue checkbox validator.
+
 **Hinglish:** required field mein present value check karta hai. requiredTrue exactly boolean true expect karta hai, jaise mandatory agreement checkbox.
+
+**Example samjho:** Consent checkbox ko true hona padega.
 
 <a name="q271"></a>
 
@@ -261,7 +381,17 @@ console.log(form.getRawValue());
 
 **English:** Supply an array of validators or a composition function; errors are collected by key. Keep keys distinct where needed to present specific messages rather than relying on error order.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const password = new FormControl('',[Validators.required,Validators.minLength(8)]);
+```
+
+**Expected behavior:** Both required and minimum length constraints apply.
+
 **Hinglish:** Field validators array ya composition se combine karo. Error object keys distinct rakho, taaki message correct rule ke against display ho.
+
+**Example samjho:** Array mein validators combine hote hain.
 
 <a name="q272"></a>
 
@@ -291,7 +421,19 @@ console.log(form.getRawValue());
 
 **English:** The parent does not receive the expected registration and change lifecycle notifications. Use FormArray.push/insert/removeAt and test value/status propagation for dynamic rows.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Prefer the public API
+items.push(new FormControl('New'));
+items.removeAt(0);
+```
+
+**Expected behavior:** FormArray APIs keep the control tree synchronized.
+
 **Hinglish:** FormArray.controls ko directly push karne par parent registration aur change propagation miss ho sakti hai. push/insert/removeAt use karke aggregate value/status test karo.
+
+**Example samjho:** controls array direct mutate mat karo; public methods use karo.
 
 <a name="q275"></a>
 

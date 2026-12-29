@@ -14,7 +14,18 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 
 **English:** It divides code into separately loadable chunks based on dynamic boundaries such as lazy routes. Users can fetch needed code first without loading every feature at startup.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+const module = await import('./report-export');
+await module.exportReport();
+```
+
+**Expected behavior:** The feature module is loaded on demand if the bundler preserves the split.
+
 **Hinglish:** Code splitting application code ko separate chunks banata hai. Lazy routes jaise dynamic boundaries se user initial screen ke required assets pehle download kar sakta hai.
+
+**Example samjho:** Dynamic import se optional feature chunk lazy load ho sakta hai.
 
 <a name="q377"></a>
 
@@ -62,7 +73,17 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 
 **English:** It renders while the deferred main content has not loaded. Use lightweight, stable-layout and accessible placeholder content that does not unexpectedly jump or hide essential text.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@defer (on viewport) { <app-chart /> } @placeholder { <p>Chart preview</p> }
+```
+
+**Expected behavior:** Placeholder participates in layout before the chart is loaded.
+
 **Hinglish:** Deferred main content ready na ho tab placeholder lightweight markup dikhata hai. Stable layout rakho taaki content shift aur confusing blank UI na ho.
+
+**Example samjho:** Chart load se pehle placeholder space occupy karta hai.
 
 <a name="q380"></a>
 
@@ -72,7 +93,17 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 
 **English:** Loading communicates pending deferred dependency retrieval; error provides a fallback if loading fails. Choose meaningful messages and retries according to the feature, not a blank layout.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@defer { <app-report /> } @loading { Loading report } @error { Could not load report }
+```
+
+**Expected behavior:** Loading and dependency-load failure have distinct fallback UI.
+
 **Hinglish:** @loading dependencies fetch hone ka feedback deta hai; @error fallback error state show karta hai. Blank screen ki jagah understandable status aur suitable recovery provide karo.
+
+**Example samjho:** Deferred dependency loading/error ke liye alag UI milti hai.
 
 <a name="q381"></a>
 
@@ -102,7 +133,17 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 
 **English:** It supplies image-loading and sizing guidance optimized for web performance, including priority/LCP handling and responsive configuration. Use explicit dimensions and appropriate loading settings rather than marking every image as priority.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<img ngSrc="hero.webp" width="1200" height="600" priority alt="Course">
+```
+
+**Expected behavior:** With NgOptimizedImage imported, the primary image has explicit dimensions and loading priority.
+
 **Hinglish:** NgOptimizedImage image loading, dimensions aur priority/LCP optimization mein help karta hai. Har image priority mat karo; responsive sizing aur appropriate loading set karo.
+
+**Example samjho:** Image sizing layout shift reduce karta hai aur hero ko priority milti hai.
 
 <a name="q384"></a>
 
@@ -142,7 +183,17 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 
 **English:** Build budgets can warn or fail based on configured asset sizes. They prevent unnoticed growth when monitored alongside user-centric measures; choose targets appropriate to the application and device audience.
 
+**Practical example (illustrative excerpt)**
+
+```json
+{"budgets":[{"type":"initial","maximumWarning":"500kb","maximumError":"1mb"}]}
+```
+
+**Expected behavior:** The configured build target warns or fails above specified initial bundle thresholds.
+
 **Hinglish:** CLI budgets build asset size limit par warning/error de sakti hain. App/audience ke hisaab se targets define karo aur user performance metrics ke saath monitor karo.
+
+**Example samjho:** Bundle threshold exceed ho to build warning/error deta hai.
 
 <a name="q388"></a>
 
@@ -192,7 +243,18 @@ Official reading: [defer](https://angular.dev/guide/templates/defer) · [image-o
 
 **English:** It offloads expensive CPU work such as parsing or transformations from the main thread. Transfer and serialization have costs; workers cannot access ordinary DOM directly, and support SSR fallbacks where needed.
 
+**Practical example (conceptual diagram)**
+
+```text
+Main thread → worker.postMessage(input) → worker computation
+Main thread ← message event ← result
+```
+
+**Expected behavior:** CPU-heavy pure work can run off the UI thread; messaging overhead still matters.
+
 **Hinglish:** Web Worker heavy computation main thread se bahar chala sakta hai. DOM direct accessible nahi; serialization cost aur SSR fallback consider karke offload karo.
+
+**Example samjho:** Worker UI thread se calculation offload karta hai.
 
 <a name="q393"></a>
 

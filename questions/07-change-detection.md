@@ -12,7 +12,18 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** It synchronizes view expressions and DOM with component/application state. Angular evaluates bindings as needed and updates outputs when values differ; the rendering process is not a wholesale recreation of every DOM element.
 
+**Practical example (conceptual diagram)**
+
+```text
+State notification → Angular view check → changed binding → DOM update
+                                                      → browser paint
+```
+
+**Expected behavior:** Only DOM differences are applied; painting is a separate browser operation.
+
 **Hinglish:** Change detection state ke according view bindings aur DOM synchronize karti hai. Har check par complete DOM recreate nahi hota; Angular required updates karta hai.
+
+**Example samjho:** Angular binding check karta hai; actual pixels browser paint karta hai.
 
 <a name="q152"></a>
 
@@ -42,7 +53,19 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** Angular must consider the event's view and ancestor path during checking, including OnPush ancestors when relevant. Unrelated OnPush subtrees can still be skipped.
 
+**Practical example (conceptual diagram)**
+
+```text
+App
+├─ Sidebar (clean OnPush subtree: may skip)
+└─ Panel → Child (event handled; ancestors eligible for checking)
+```
+
+**Expected behavior:** An event in Child can mark its path for checking without checking unrelated clean OnPush subtrees.
+
 **Hinglish:** OnPush child event par Angular relevant ancestor path ko bhi check mein consider karta hai. Unrelated OnPush subtree ko bina zaroorat check karna required nahi.
+
+**Example samjho:** Child event se ancestor path check ho sakta hai, unrelated clean view skip ho sakti hai.
 
 <a name="q155"></a>
 
@@ -52,7 +75,19 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** It marks a view as needing a future scheduled check. It does not immediately execute a local synchronous check; use it when integrating a source that Angular would otherwise not recognize.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Callback in a component with injected ChangeDetectorRef
+this.status = 'ready';
+this.cdr.markForCheck();
+```
+
+**Expected behavior:** Angular is notified that this view requires checking.
+
 **Hinglish:** markForCheck view ko future detection ke liye mark karta hai; turant synchronous check nahi chalata. External integration ki missing notification bridge karne mein use karo.
+
+**Example samjho:** Ordinary field change ke baad markForCheck Angular ko notify karta hai.
 
 <a name="q156"></a>
 
@@ -62,7 +97,18 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** It checks a specific view and its descendants synchronously. Avoid calling it throughout ordinary components; prefer normal notifications and reserve manual checks for tightly controlled integrations.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// In a component using ChangeDetectorRef
+this.cdr.detectChanges();
+```
+
+**Expected behavior:** Runs a local change detection check immediately.
+
 **Hinglish:** detectChanges specific view aur uske descendants ko synchronous check karta hai. Routine components mein explicit notifications prefer karo; manual check niche integration ke liye rakho.
+
+**Example samjho:** detectChanges local check turant run karta hai.
 
 <a name="q157"></a>
 
@@ -72,7 +118,20 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** Detachment excludes a view from ordinary checks so specialized high-volume rendering can be driven manually. Reattach or explicitly check it when desired, and test lifecycle and accessibility freshness.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// ChangeDetectorRef in a component
+this.cdr.detach();
+this.cdr.detectChanges(); // explicit local check
+this.cdr.reattach();
+```
+
+**Expected behavior:** The detached view is excluded from ordinary checks until reattached.
+
 **Hinglish:** Detached view normal checks se exclude ho jata hai. High-volume rendering mein manual checking useful hai, par reattach/cleanup aur fresh accessible state test karni hogi.
+
+**Example samjho:** Detach se routine checks skip, manual check possible.
 
 <a name="q158"></a>
 
@@ -82,7 +141,17 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** Zoneless Angular schedules rendering from recognized notifications, including tracked template signals, input updates, bound listeners and markForCheck, instead of relying on ZoneJS to patch asynchronous APIs. It became stable in v20.2 and is the default since v21; v20 apps must enable it explicitly.
 
+**Practical example (conceptual diagram)**
+
+```text
+Signal update / template event / markForCheck → scheduler → view check
+```
+
+**Expected behavior:** Zoneless Angular uses explicit notifications rather than blanket ZoneJS async interception.
+
 **Hinglish:** Zoneless Angular ZoneJS ke patched async APIs ki jagah explicit notifications use karta hai. v20.2 mein stable hua, v21 se default hai; v20 mein manually enable karo.
+
+**Example samjho:** Zoneless mode explicit Angular notifications par schedule karta hai.
 
 <a name="q159"></a>
 
@@ -112,7 +181,20 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** In zoneless apps an arbitrary async callback may not notify Angular. Updating a template-read signal or marking the view can schedule work. Programmatic reactive-form changes (such as setValue or FormArray.push) also do not themselves schedule rendering; bridge relevant form events into signals or mark the view when needed.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Component field
+status = signal('waiting');
+// External callback
+this.status.set('ready');
+```
+
+**Expected behavior:** A signal read by the template supplies a change notification.
+
 **Hinglish:** Zoneless callback ordinary field change kare to view schedule zaroori nahi. Reactive forms ka setValue bhi automatic render schedule nahi karta; signal/markForCheck se bridge karo.
+
+**Example samjho:** Signal set se template refresh schedule ho sakta hai.
 
 <a name="q162"></a>
 
@@ -152,7 +234,17 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **English:** Reference-aware checks and reactive consumers can recognize replacements. Mutation can hide state transitions or change data owned by another feature, making rendering and tests unpredictable.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+this.user = {...this.user, name:'Asha'};
+```
+
+**Expected behavior:** A new object reference can be detected at the input boundary.
+
 **Hinglish:** Nayi object reference reactive aur reference-aware consumers ko transition detect karne mein help karti hai. Mutation shared parent state ko bhi unexpectedly badal sakti hai.
+
+**Example samjho:** New reference OnPush input change ko visible banata hai.
 
 <a name="q166"></a>
 

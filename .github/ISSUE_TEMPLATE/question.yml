@@ -12,6 +12,6 @@ body:
     id: question
     attributes:
       label: Original question and proposed answer
-      description: Explain how it differs from existing questions and link official technical references.
+      description: Explain how it differs from existing Q IDs. Write original English explanation, relevant example and expected result, then separate Roman-script Hinglish. Link official references.
     validations:
       required: true

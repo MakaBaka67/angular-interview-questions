@@ -132,7 +132,21 @@ async exportReport() {
 
 **English:** Adjacent @case labels can represent several matching values that render one block, reducing repeated branch markup. Keep branch meaning clear and ensure an explicit fallback if external state can be unknown.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@switch (status()) {
+  @case ('ready')
+  @case ('cached') { <p>Available</p> }
+  @default { <p>Waiting</p> }
+}
+```
+
+**Expected behavior:** Both case labels share the same rendered block in modern Angular 22.
+
 **Hinglish:** Angular 22 @switch adjacent @case labels ko common output block share karne deta hai. Repeated markup kam karo aur unknown external state ke liye intentional fallback do.
+
+**Example samjho:** Dono matching labels same content render karte hain.
 
 <a name="q509"></a>
 
@@ -167,7 +181,17 @@ async exportReport() {
 
 **English:** An expression can construct an array or object from existing entries inline or spread arguments. Avoid repeatedly allocating large new structures in hot templates; derive or memoize expensive transformations.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<app-card [options]="{...defaults, compact: true}" />
+```
+
+**Expected behavior:** The merged object overrides compact without changing defaults.
+
 **Hinglish:** Angular template spread se existing array/object entries include ya arguments spread kar sakte ho. Large fresh structure hot template mein repeatedly create karna avoid karo.
+
+**Example samjho:** Template spread se defaults copy karke override karte hain.
 
 <a name="q511"></a>
 
@@ -197,7 +221,20 @@ async exportReport() {
 
 **English:** It exposes a field structure corresponding to the writable signal model. Field state supports typed values and validation/interaction information; templates bind appropriate fields with the FormField directive.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Component members; import form from @angular/forms/signals
+model = signal({name:''});
+profileForm = form(this.model);
+// Template (import FormField): <input [formField]="profileForm.name">
+```
+
+**Expected behavior:** The field tree exposes the name field linked to the model signal.
+
 **Hinglish:** Signal Forms FieldTree writable signal model ke fields ka typed structure deta hai. Field value/status/interaction state expose hoti hai aur FormField se template bind hota hai.
+
+**Example samjho:** FieldTree model signal ke field ko form directive se bind karta hai.
 
 <a name="q514"></a>
 
@@ -207,7 +244,20 @@ async exportReport() {
 
 **English:** The signal form is centered on the application-owned writable signal and a validation schema, while reactive forms maintain a control tree with value/status methods. Pick according to integration and lifecycle needs.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Signal form model
+profile = signal({name:'Asha'});
+profileForm = form(this.profile);
+// profile() owns the current value
+```
+
+**Expected behavior:** The writable model signal is the source of truth for signal forms.
+
 **Hinglish:** Signal Forms ki authority application-owned writable signal aur schema hai; Reactive Forms control tree value/status own karta hai. Existing integration aur lifecycle se selection karo.
+
+**Example samjho:** FormGroup ke control tree ki jagah model signal source of truth hai.
 
 <a name="q515"></a>
 
@@ -237,7 +287,18 @@ async exportReport() {
 
 **English:** HttpResource uses tracked request inputs to expose response, loading and error as signals through the resource model. Ordinary HttpClient returns an observable whose subscription/lifecycle the caller controls.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Component member; import httpResource from @angular/common/http
+results = httpResource<Course[]>(()=>'/api/courses?q='+encodeURIComponent(this.query()));
+```
+
+**Expected behavior:** Changing query reacts by requesting the new data; handle loading and error states.
+
 **Hinglish:** httpResource reactive request inputs se result/loading/error signals expose karta hai. HttpClient ordinary Observable deta hai jiska subscription aur lifecycle caller control karta hai.
+
+**Example samjho:** query signal change par httpResource naya GET handle karta hai.
 
 <a name="q518"></a>
 
@@ -247,7 +308,18 @@ async exportReport() {
 
 **English:** Its cancellation lifecycle may abort obsolete work when inputs change or ownership is destroyed. That suits changing queries, but a mutation with required completion should use deliberate write orchestration and backend consistency controls.
 
+**Practical example (conceptual diagram)**
+
+```text
+Query signal → resource loader (read) → value / loading / error
+User click → explicit mutation command → invalidate/refetch
+```
+
+**Expected behavior:** Read loading is reactive; a write should be an explicit action.
+
 **Hinglish:** resource obsolete request ya destroyed owner ka work cancel kar sakta hai, isliye reads ke liye suitable hai. Required mutation completion ke liye explicit write workflow use karo.
+
+**Example samjho:** Read resource reactive rakho; write explicit action se karo.
 
 <a name="q519"></a>
 
@@ -267,7 +339,19 @@ async exportReport() {
 
 **English:** Check error and value availability through the resource's public status/hasValue APIs before reading the value in a template or computed expression. Render an intentional recovery branch rather than assuming a result exists after every completion.
 
+**Practical example (illustrative excerpt)**
+
+```html
+@if (courses.error()) { <p>Could not load</p> }
+@else if (courses.hasValue()) { <p>{{ courses.value().length }}</p> }
+@else { <p>Loading...</p> }
+```
+
+**Expected behavior:** The template reads value only when the resource has one.
+
 **Hinglish:** Resource failed state mein value read throw kar sakti hai. Public hasValue/status/error APIs check karke fallback/retry state render karo, completion ko always success mat mano.
+
+**Example samjho:** Error/initial state mein value direct access mat karo.
 
 <a name="q521"></a>
 
@@ -297,7 +381,18 @@ async exportReport() {
 
 **English:** Use the documented destroyDetachedRouteHandle utility when disposing cached handles rather than relying on private casts to retrieve component references. Track cache policies and provider teardown explicitly.
 
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Discarding a detached route handle
+destroyDetachedRouteHandle(handle);
+```
+
+**Expected behavior:** The framework helper disposes a detached route that will no longer be reused.
+
 **Hinglish:** Opaque detached route handle discard karte waqt public destroyDetachedRouteHandle use karo. Private component casts avoid karke cache eviction aur provider teardown track karo.
+
+**Example samjho:** Cached route handle discard karte waqt public destroy API use karo.
 
 <a name="q524"></a>
 

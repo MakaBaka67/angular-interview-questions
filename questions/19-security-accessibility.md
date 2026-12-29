@@ -22,7 +22,17 @@ Official reading: [security](https://angular.dev/best-practices/security) · [a1
 
 **English:** It treats interpolation as text and sanitizes supported security contexts in template bindings. That does not make every URL, DOM operation, direct third-party library or backend endpoint automatically safe.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<p>{{ userComment }}</p>
+```
+
+**Expected behavior:** A user-entered HTML tag is rendered as text, not executed.
+
 **Hinglish:** Angular interpolation text escape karti aur supported sensitive binding contexts sanitize karti hai. Direct DOM, unsafe third-party library ya backend endpoints automatic secure nahi.
+
+**Example samjho:** Interpolation untrusted comment ko text banata hai.
 
 <a name="q453"></a>
 
@@ -165,7 +175,18 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** Native buttons, headings, landmarks and labeled controls supply well-tested keyboard and assistive semantics. Prefer them before creating div-based equivalents with custom ARIA and event handlers.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<nav aria-label="Main"><a routerLink="/courses">Courses</a></nav>
+<main><h1>Courses</h1></main>
+```
+
+**Expected behavior:** Navigation, main region and heading provide meaningful structure.
+
 **Hinglish:** Semantic HTML buttons, headings, landmarks aur labels native keyboard/assistive semantics dete hain. Div-based custom control banane se pehle native option use karo.
+
+**Example samjho:** Semantic tags assistive technology ko context dete hain.
 
 <a name="q465"></a>
 
@@ -207,7 +228,17 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** It announces meaningful status changes that might otherwise be missed by assistive technology. Keep announcements concise and rate-limited, especially for frequent updates such as search results.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<p role="status">{{ uploadState }}</p>
+```
+
+**Expected behavior:** A status message can be announced without moving focus.
+
 **Hinglish:** aria-live meaningful status updates screen reader ko announce kar sakta hai. Har keystroke par repeated long announcement avoid karo, concise aur relevant update do.
+
+**Example samjho:** Status region screen reader ko nonurgent update batata hai.
 
 <a name="q468"></a>
 
@@ -217,7 +248,17 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** They show keyboard users where actions occur and support orientation. Style them with adequate contrast rather than removing outlines without an equivalent accessible replacement.
 
+**Practical example (illustrative excerpt)**
+
+```css
+button:focus-visible { outline: 3px solid #245bd0; outline-offset: 3px; }
+```
+
+**Expected behavior:** Keyboard focus remains visible.
+
 **Hinglish:** Focus indicator keyboard user ko current control locate karne mein help karta hai. Adequate contrast ke saath visible equivalent rakho, outline remove karke user hide mat karo.
+
+**Example samjho:** Focus-visible keyboard user ko current control dikhata hai.
 
 <a name="q469"></a>
 
@@ -227,7 +268,17 @@ export const providers = [provideHttpClient(withXsrfConfiguration({
 
 **English:** It prepares text and locale-sensitive formatting to support multiple languages and regions. Use the documented i18n tooling, extraction and locale data rather than joining translated fragments manually.
 
+**Practical example (illustrative excerpt)**
+
+```html
+<h1 i18n>Interview practice</h1>
+```
+
+**Expected behavior:** The marked text is available for Angular's translation extraction.
+
 **Hinglish:** Internationalization mein text/formatting ko locales ke hisaab se ready karte hain. Angular i18n extraction aur locale data use karo, translated fragments manually concatenate mat karo.
+
+**Example samjho:** i18n marker translation workflow mein text include karta hai.
 
 <a name="q470"></a>
 
