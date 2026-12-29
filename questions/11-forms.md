@@ -10,7 +10,9 @@ Official reading: [forms](https://angular.dev/guide/forms) · [reactive-forms](h
 
 **Beginner**
 
-It models inputs and validation as explicit control objects in component/service code. The model provides state and change streams independently of template structure, supporting predictable testing.
+**English:** It models inputs and validation as explicit control objects in component/service code. The model provides state and change streams independently of template structure, supporting predictable testing.
+
+**Hinglish:** Reactive form mein controls ke explicit objects class/code mein define karte hain. Value, status aur validation template se independent access kar sakte ho, testing predictable hoti hai.
 
 <a name="q252"></a>
 
@@ -18,7 +20,9 @@ It models inputs and validation as explicit control objects in component/service
 
 **Beginner**
 
-It builds form control behavior through template directives and two-way binding. It suits simple forms where little custom orchestration is needed; import FormsModule in the consuming scope.
+**English:** It builds form control behavior through template directives and two-way binding. It suits simple forms where little custom orchestration is needed; import FormsModule in the consuming scope.
+
+**Hinglish:** Template-driven form template directives aur ngModel se control behavior define karti hai. Simple form ke liye convenient, consuming scope mein FormsModule import karna hoga.
 
 <a name="q253"></a>
 
@@ -26,7 +30,9 @@ It builds form control behavior through template directives and two-way binding.
 
 **Beginner**
 
-It represents an individual input value and related validation/status state. It provides changes, reset and update operations without requiring an actual DOM element in a unit test.
+**English:** It represents an individual input value and related validation/status state. It provides changes, reset and update operations without requiring an actual DOM element in a unit test.
+
+**Hinglish:** FormControl ek field ki value, validation aur interaction state manage karta hai. Set/reset aur change streams ko DOM mount kiye bina test kar sakte ho.
 
 <a name="q254"></a>
 
@@ -34,7 +40,9 @@ It represents an individual input value and related validation/status state. It 
 
 **Beginner**
 
-It aggregates named child controls into an object-shaped form and calculates their overall status. Group validators can express rules involving multiple fields.
+**English:** It aggregates named child controls into an object-shaped form and calculates their overall status. Group validators can express rules involving multiple fields.
+
+**Hinglish:** FormGroup named child controls ko object-shaped form mein aggregate karta hai. Multiple fields ke beech relation check karne ke liye group validator use karo.
 
 <a name="q255"></a>
 
@@ -42,7 +50,9 @@ It aggregates named child controls into an object-shaped form and calculates the
 
 **Beginner**
 
-It represents an ordered dynamic collection of controls or groups, such as editable line items. Insert/remove through its supported methods rather than mutating the internal controls array.
+**English:** It represents an ordered dynamic collection of controls or groups, such as editable line items. Insert/remove through its supported methods rather than mutating the internal controls array.
+
+**Hinglish:** FormArray ordered dynamic list of controls/groups rakhta hai jaise order items. Direct controls array mutate mat karo, supported push/insert/remove methods use karo.
 
 <a name="q256"></a>
 
@@ -50,7 +60,9 @@ It represents an ordered dynamic collection of controls or groups, such as edita
 
 **Intermediate**
 
-It supports dynamically named controls of a consistent control type. It is appropriate when keys are unknown at compile time and fields share a type; FormGroup fits a fixed typed structure.
+**English:** It supports dynamically named controls of a consistent control type. It is appropriate when keys are unknown at compile time and fields share a type; FormGroup fits a fixed typed structure.
+
+**Hinglish:** FormRecord dynamic keys ke saath same control type sambhalta hai. Fixed known fields ke liye typed FormGroup better fit hai.
 
 <a name="q257"></a>
 
@@ -58,7 +70,9 @@ It supports dynamically named controls of a consistent control type. It is appro
 
 **Intermediate**
 
-It provides shorthand methods for creating control structures. NonNullableFormBuilder is useful for intentional non-null control values, though disabled group fields can still be omitted from group values.
+**English:** It provides shorthand methods for creating control structures. NonNullableFormBuilder is useful for intentional non-null control values, though disabled group fields can still be omitted from group values.
+
+**Hinglish:** FormBuilder control tree banane ka shorthand deta hai. NonNullableFormBuilder initial value restore karne mein help karta hai; disabled group fields phir bhi value se omit ho sakte hain.
 
 <a name="q258"></a>
 
@@ -66,7 +80,22 @@ It provides shorthand methods for creating control structures. NonNullableFormBu
 
 **Intermediate**
 
-A normal control may reset to null, so its inferred type often includes null. Configure nonNullable when reset should restore the initial value and make that behavior explicit.
+**English:** A normal control may reset to null, so its inferred type often includes null. Configure nonNullable when reset should restore the initial value and make that behavior explicit.
+
+**Hinglish:** Default FormControl reset par null ho sakta hai, isliye inferred type mein null aata hai. nonNullable option se initial value restore karne ka contract define karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { FormControl } from '@angular/forms';
+const nullable = new FormControl('Angular');
+const nonNullable = new FormControl('Angular', {nonNullable:true});
+nullable.reset();
+nonNullable.reset();
+console.log(nullable.value, nonNullable.value);
+```
+
+**Expected behavior / Samjho:** Output: null Angular. / nonNullable reset original value restore karta hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q259"></a>
 
@@ -74,7 +103,24 @@ A normal control may reset to null, so its inferred type often includes null. Co
 
 **Intermediate**
 
-setValue expects an exact compatible structure; patchValue accepts partial compatible updates for groups/arrays. Use exact updates when loading complete documents and partial updates deliberately for independent fields.
+**English:** setValue expects an exact compatible structure; patchValue accepts partial compatible updates for groups/arrays. Use exact updates when loading complete documents and partial updates deliberately for independent fields.
+
+**Hinglish:** setValue poora matching form structure demand karta hai; patchValue partial updates allow karta hai. Complete record load karna ho to exact shape validate karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { FormGroup, FormControl } from '@angular/forms';
+const form = new FormGroup({
+  name: new FormControl('', {nonNullable:true}),
+  city: new FormControl('', {nonNullable:true})
+});
+form.setValue({name:'Mohit',city:'Delhi'});
+form.patchValue({city:'Ghaziabad'});
+console.log(form.value);
+```
+
+**Expected behavior / Samjho:** The name stays Mohit and city becomes Ghaziabad. / Partial update mein other control preserve hota hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q260"></a>
 
@@ -82,7 +128,9 @@ setValue expects an exact compatible structure; patchValue accepts partial compa
 
 **Intermediate**
 
-Pristine indicates the control has not been changed through the UI by normal interaction; dirty indicates a change. Programmatic value changes do not automatically imply the user edited a field.
+**English:** Pristine indicates the control has not been changed through the UI by normal interaction; dirty indicates a change. Programmatic value changes do not automatically imply the user edited a field.
+
+**Hinglish:** Pristine ka matlab normal UI interaction se value edit nahi hui. User edit par dirty hota hai; programmatic setValue automatically dirty mark nahi karta.
 
 <a name="q261"></a>
 
@@ -90,7 +138,9 @@ Pristine indicates the control has not been changed through the UI by normal int
 
 **Intermediate**
 
-It commonly tracks whether the input has experienced blur/focus-leaving interaction. It is useful for showing errors after the user has visited a field; programmatic methods can mark it explicitly.
+**English:** It commonly tracks whether the input has experienced blur/focus-leaving interaction. It is useful for showing errors after the user has visited a field; programmatic methods can mark it explicitly.
+
+**Hinglish:** Touched usually input blur hone ko represent karta hai. User field visit kar chuka ho to validation message dikhana useful hai; manually mark bhi kar sakte ho.
 
 <a name="q262"></a>
 
@@ -98,7 +148,9 @@ It commonly tracks whether the input has experienced blur/focus-leaving interact
 
 **Intermediate**
 
-Invalid means validation produced errors, while pending indicates asynchronous validation is unresolved. Do not submit merely because invalid is false if a pending state also needs blocking.
+**English:** Invalid means validation produced errors, while pending indicates asynchronous validation is unresolved. Do not submit merely because invalid is false if a pending state also needs blocking.
+
+**Hinglish:** Invalid validation error batata hai, pending asynchronous validation abhi unresolved hai. pending mein invalid false ho sakta hai, submit se pehle dono state check karo.
 
 <a name="q263"></a>
 
@@ -106,7 +158,9 @@ Invalid means validation produced errors, while pending indicates asynchronous v
 
 **Intermediate**
 
-The control can update according to change, blur or submit behavior. Choose based on UX and request cost, particularly for server-side validation; confirm when displayed errors become visible.
+**English:** The control can update according to change, blur or submit behavior. Choose based on UX and request cost, particularly for server-side validation; confirm when displayed errors become visible.
+
+**Hinglish:** updateOn determine karta hai field kab change/blur/submit ke according update hogi. Remote validator ka request cost aur visible errors ki timing dono consider karo.
 
 <a name="q264"></a>
 
@@ -114,7 +168,9 @@ The control can update according to change, blur or submit behavior. Choose base
 
 **Intermediate**
 
-valueChanges publishes control values after user or programmatic updates; enabling/disabling may also emit unless emitEvent is false. statusChanges reports status recalculation, not necessarily distinct statuses. Subscribe to the parent when reading aggregate values; manage the subscription lifetime.
+**English:** valueChanges publishes control values after user or programmatic updates; enabling/disabling may also emit unless emitEvent is false. statusChanges reports status recalculation, not necessarily distinct statuses. Subscribe to the parent when reading aggregate values; manage the subscription lifetime.
+
+**Hinglish:** valueChanges UI/programmatic updates aur enable/disable par emit ho sakta hai; statusChanges status recalculation par. Aggregate form value chahiye to parent subscription better hai.
 
 <a name="q265"></a>
 
@@ -122,7 +178,24 @@ valueChanges publishes control values after user or programmatic updates; enabli
 
 **Intermediate**
 
-It returns values including disabled child controls for relevant aggregate controls. Ordinary enabled-group value aggregation omits disabled children; do not implicitly treat omitted properties as null.
+**English:** It returns values including disabled child controls for relevant aggregate controls. Ordinary enabled-group value aggregation omits disabled children; do not implicitly treat omitted properties as null.
+
+**Hinglish:** getRawValue aggregate control mein disabled fields bhi return karta hai. Enabled FormGroup ki ordinary value disabled fields omit karti hai; omission ko null samajhna galat hai.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { FormGroup, FormControl } from '@angular/forms';
+const form = new FormGroup({
+  name: new FormControl('Demo'),
+  role: new FormControl('student')
+});
+form.controls.role.disable();
+console.log(form.value);
+console.log(form.getRawValue());
+```
+
+**Expected behavior / Samjho:** The enabled group value omits role; raw value includes it. / Disabled field hidden security boundary nahi. See [tested raw-value behavior](../examples/models.test.ts).
 
 <a name="q266"></a>
 
@@ -130,7 +203,9 @@ It returns values including disabled child controls for relevant aggregate contr
 
 **Intermediate**
 
-It is excluded from enabled parent value and validation calculations, and reports a disabled status. A disabled UI control is not an authorization mechanism; the server must independently validate.
+**English:** It is excluded from enabled parent value and validation calculations, and reports a disabled status. A disabled UI control is not an authorization mechanism; the server must independently validate.
+
+**Hinglish:** Disabled field enabled parent ke value aur validation aggregate mein include nahi hoti. UI disable karne se backend authorization rule implement nahi ho jata.
 
 <a name="q267"></a>
 
@@ -138,7 +213,9 @@ It is excluded from enabled parent value and validation calculations, and report
 
 **Intermediate**
 
-It observes the form submission interaction, including appropriate keyboard behavior, and integrates with Angular form handling. Avoid binding only a button click when Enter key submission should work too.
+**English:** It observes the form submission interaction, including appropriate keyboard behavior, and integrates with Angular form handling. Avoid binding only a button click when Enter key submission should work too.
+
+**Hinglish:** ngSubmit form submission interaction capture karta hai aur keyboard Enter ko proper handling mein include karta hai. Sirf button click par logic depend karoge to accessibility miss ho sakti hai.
 
 <a name="q268"></a>
 
@@ -146,7 +223,9 @@ It observes the form submission interaction, including appropriate keyboard beha
 
 **Intermediate**
 
-It examines a control and returns null for success or a ValidationErrors object with named keys describing problems. Keep it pure and avoid altering unrelated control values.
+**English:** It examines a control and returns null for success or a ValidationErrors object with named keys describing problems. Keep it pure and avoid altering unrelated control values.
+
+**Hinglish:** Synchronous validator control inspect karke valid ho to null, invalid ho to ValidationErrors object return karta hai. Side effects se unrelated field ki value mat badlo.
 
 <a name="q269"></a>
 
@@ -154,7 +233,9 @@ It examines a control and returns null for success or a ValidationErrors object 
 
 **Intermediate**
 
-It performs asynchronous validation and returns a suitable observable or promise of errors/null. Ensure it eventually resolves/completes appropriately and handles request errors intentionally.
+**English:** It performs asynchronous validation and returns a suitable observable or promise of errors/null. Ensure it eventually resolves/completes appropriately and handles request errors intentionally.
+
+**Hinglish:** Async validator Observable/Promise ke through errors ya null provide karta hai. Work complete/resolve hona chahiye; network failure ka intentional behavior define karo.
 
 <a name="q270"></a>
 
@@ -162,7 +243,9 @@ It performs asynchronous validation and returns a suitable observable or promise
 
 **Intermediate**
 
-required checks that a value is present according to its semantics. requiredTrue specifically expects a boolean true, useful for a required agreement checkbox.
+**English:** required checks that a value is present according to its semantics. requiredTrue specifically expects a boolean true, useful for a required agreement checkbox.
+
+**Hinglish:** required field mein present value check karta hai. requiredTrue exactly boolean true expect karta hai, jaise mandatory agreement checkbox.
 
 <a name="q271"></a>
 
@@ -170,7 +253,9 @@ required checks that a value is present according to its semantics. requiredTrue
 
 **Intermediate**
 
-Supply an array of validators or a composition function; errors are collected by key. Keep keys distinct where needed to present specific messages rather than relying on error order.
+**English:** Supply an array of validators or a composition function; errors are collected by key. Keep keys distinct where needed to present specific messages rather than relying on error order.
+
+**Hinglish:** Field validators array ya composition se combine karo. Error object keys distinct rakho, taaki message correct rule ke against display ho.
 
 <a name="q272"></a>
 
@@ -178,7 +263,9 @@ Supply an array of validators or a composition function; errors are collected by
 
 **Scenario**
 
-Configure nonNullable controls when appropriate or pass explicit reset values. Reset is a deliberate state operation; define whether it restores a loaded record or a new-form default.
+**English:** Configure nonNullable controls when appropriate or pass explicit reset values. Reset is a deliberate state operation; define whether it restores a loaded record or a new-form default.
+
+**Hinglish:** Reset field null kar raha hai to nonNullable option ya explicit reset value use karo. Decide karo initial blank form restore karna hai ya previously loaded record.
 
 <a name="q273"></a>
 
@@ -186,7 +273,9 @@ Configure nonNullable controls when appropriate or pass explicit reset values. R
 
 **Scenario**
 
-Determine whether the field should be persisted; if so use getRawValue or reconstruct the field from an authoritative model. Never rely on disabled controls to prevent malicious requests.
+**English:** Determine whether the field should be persisted; if so use getRawValue or reconstruct the field from an authoritative model. Never rely on disabled controls to prevent malicious requests.
+
+**Hinglish:** Saved payload mein disabled field missing hai to pehle check karo woh persist honi chahiye. getRawValue ya authoritative server/domain model se add karo; access control server par rakho.
 
 <a name="q274"></a>
 
@@ -194,7 +283,9 @@ Determine whether the field should be persisted; if so use getRawValue or recons
 
 **Scenario**
 
-The parent does not receive the expected registration and change lifecycle notifications. Use FormArray.push/insert/removeAt and test value/status propagation for dynamic rows.
+**English:** The parent does not receive the expected registration and change lifecycle notifications. Use FormArray.push/insert/removeAt and test value/status propagation for dynamic rows.
+
+**Hinglish:** FormArray.controls ko directly push karne par parent registration aur change propagation miss ho sakti hai. push/insert/removeAt use karke aggregate value/status test karo.
 
 <a name="q275"></a>
 
@@ -202,4 +293,6 @@ The parent does not receive the expected registration and change lifecycle notif
 
 **Advanced**
 
-Create a typed form directly, vary individual and paired inputs, and assert errors at the owning control/group. Then use a view-level test to ensure meaningful messages, focus and submission behavior.
+**English:** Create a typed form directly, vary individual and paired inputs, and assert errors at the owning control/group. Then use a view-level test to ensure meaningful messages, focus and submission behavior.
+
+**Hinglish:** Typed form unit test mein valid/invalid individual aur paired values set karo. Group/field error ownership assert karo, phir browser form mein messages aur focus test karo.

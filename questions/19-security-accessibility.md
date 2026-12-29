@@ -10,7 +10,9 @@ Official reading: [security](https://angular.dev/best-practices/security) · [a1
 
 **Beginner**
 
-It is execution of attacker-controlled code in a trusted browser origin. Keep untrusted data in safe bindings, avoid unnecessary HTML injection, apply server validation and deploy suitable defense-in-depth policies.
+**English:** It is execution of attacker-controlled code in a trusted browser origin. Keep untrusted data in safe bindings, avoid unnecessary HTML injection, apply server validation and deploy suitable defense-in-depth policies.
+
+**Hinglish:** XSS mein attacker-controlled script trusted browser origin mein run kar sakti hai. Untrusted value safe text binding se render karo, reviewed policies aur server validation use karo.
 
 <a name="q452"></a>
 
@@ -18,7 +20,9 @@ It is execution of attacker-controlled code in a trusted browser origin. Keep un
 
 **Intermediate**
 
-It treats interpolation as text and sanitizes supported security contexts in template bindings. That does not make every URL, DOM operation, direct third-party library or backend endpoint automatically safe.
+**English:** It treats interpolation as text and sanitizes supported security contexts in template bindings. That does not make every URL, DOM operation, direct third-party library or backend endpoint automatically safe.
+
+**Hinglish:** Angular interpolation text escape karti aur supported sensitive binding contexts sanitize karti hai. Direct DOM, unsafe third-party library ya backend endpoints automatic secure nahi.
 
 <a name="q453"></a>
 
@@ -26,7 +30,9 @@ It treats interpolation as text and sanitizes supported security contexts in tem
 
 **Intermediate**
 
-It helps enforce context-specific trust handling for values used in sensitive bindings. Bypass methods declare that a value is trusted rather than sanitizing untrusted content; use them only after documented review.
+**English:** It helps enforce context-specific trust handling for values used in sensitive bindings. Bypass methods declare that a value is trusted rather than sanitizing untrusted content; use them only after documented review.
+
+**Hinglish:** DomSanitizer sensitive binding context ki trust handling enforce karta hai. bypassSecurityTrust methods untrusted data sanitize nahi karte, use trusted declare karte hain.
 
 <a name="q454"></a>
 
@@ -34,7 +40,17 @@ It helps enforce context-specific trust handling for values used in sensitive bi
 
 **Scenario**
 
-Render it as ordinary escaped text by default or use a reviewed HTML sanitization policy if rich text is required. Never bypass trust checks to make arbitrary user-generated markup display.
+**English:** Render it as ordinary escaped text by default or use a reviewed HTML sanitization policy if rich text is required. Never bypass trust checks to make arbitrary user-generated markup display.
+
+**Hinglish:** Comment mein HTML event handler aaya ho to by default escaped text show karo. Rich text requirement ho to reviewed sanitizer use karo, arbitrary HTML bypass mat karo.
+
+**Practical example (illustrative excerpt)**
+
+```html
+<p>{{ commentFromUser }}</p>
+```
+
+**Expected behavior / Samjho:** A string containing HTML appears as literal text instead of executable markup. / Comment ke tags ko code ki tarah execute nahi karte.
 
 <a name="q455"></a>
 
@@ -42,7 +58,9 @@ Render it as ordinary escaped text by default or use a reviewed HTML sanitizatio
 
 **Intermediate**
 
-It can load executable code into the application's trusted browser context. Restrict resource origins and reviewed allowlists; do not promise sanitization can turn an arbitrary code URL into safe executable code.
+**English:** It can load executable code into the application's trusted browser context. Restrict resource origins and reviewed allowlists; do not promise sanitization can turn an arbitrary code URL into safe executable code.
+
+**Hinglish:** Arbitrary script/resource URL application origin ke context mein executable code load kar sakta hai. Approved origins restrict karo; sanitizer har URL ko safe code nahi bana sakta.
 
 <a name="q456"></a>
 
@@ -50,7 +68,9 @@ It can load executable code into the application's trusted browser context. Rest
 
 **Intermediate**
 
-It limits allowed sources and execution patterns, reducing impact of some injection attacks. Test a carefully scoped policy with Angular build/runtime needs and avoid broad unsafe exemptions without justification.
+**English:** It limits allowed sources and execution patterns, reducing impact of some injection attacks. Test a carefully scoped policy with Angular build/runtime needs and avoid broad unsafe exemptions without justification.
+
+**Hinglish:** CSP allowed resource sources aur execution rules limit karke injection ka impact reduce karti hai. Angular runtime needs ke saath policy test karo aur broad unsafe exceptions avoid karo.
 
 <a name="q457"></a>
 
@@ -58,7 +78,9 @@ It limits allowed sources and execution patterns, reducing impact of some inject
 
 **Advanced**
 
-Where browser support and policy configuration permit, they restrict dangerous DOM sinks to approved type-producing policies. Combine them with safer bindings and review any policy creation to prevent treating all strings as trusted.
+**English:** Where browser support and policy configuration permit, they restrict dangerous DOM sinks to approved type-producing policies. Combine them with safer bindings and review any policy creation to prevent treating all strings as trusted.
+
+**Hinglish:** Trusted Types supported browsers/policy mein dangerous DOM sinks ko approved typed values tak restrict karti hain. All strings trusted mark karne wali policy protection khatam karegi.
 
 <a name="q458"></a>
 
@@ -66,7 +88,9 @@ Where browser support and policy configuration permit, they restrict dangerous D
 
 **Intermediate**
 
-It abuses a browser's automatically sent credentials to make unintended requests from another origin. Use server-protected XSRF controls such as validated tokens and appropriate cookie policy, with frontend cooperation.
+**English:** It abuses a browser's automatically sent credentials to make unintended requests from another origin. Use server-protected XSRF controls such as validated tokens and appropriate cookie policy, with frontend cooperation.
+
+**Hinglish:** CSRF browser ki automatically attached credentials use karke unwanted request karwati hai. Server token validate kare, appropriate cookie policy rakhe aur frontend token mechanism follow kare.
 
 <a name="q459"></a>
 
@@ -74,7 +98,20 @@ It abuses a browser's automatically sent credentials to make unintended requests
 
 **Intermediate**
 
-Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF-TOKEN header to eligible mutating relative or same-origin requests; GET, HEAD and QUERY do not receive it. The token cookie must be readable to the client, unlike an HttpOnly session cookie. The server must issue and validate the token, and cross-origin clients require an explicit security design.
+**English:** Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF-TOKEN header to eligible mutating relative or same-origin requests; GET, HEAD and QUERY do not receive it. The token cookie must be readable to the client, unlike an HttpOnly session cookie. The server must issue and validate the token, and cross-origin clients require an explicit security design.
+
+**Hinglish:** Default XSRF interceptor readable XSRF-TOKEN cookie se X-XSRF-TOKEN header eligible relative/same-origin mutating requests par bhejta hai; GET/HEAD/QUERY nahi. Backend validation essential hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { provideHttpClient, withXsrfConfiguration } from '@angular/common/http';
+export const providers = [provideHttpClient(withXsrfConfiguration({
+  cookieName: 'APP-XSRF', headerName: 'X-APP-XSRF'
+}))];
+```
+
+**Expected behavior / Samjho:** The configured interceptor uses these names on eligible requests; the server must set and validate the corresponding token. / Frontend alone CSRF protection complete nahi karta.
 
 <a name="q460"></a>
 
@@ -82,7 +119,9 @@ Angular's default interceptor reads the XSRF-TOKEN cookie and attaches an X-XSRF
 
 **Intermediate**
 
-It restricts JavaScript access to a cookie, reducing certain token theft paths. It remains subject to cookie rules and CSRF considerations; use secure transport and appropriate SameSite settings.
+**English:** It restricts JavaScript access to a cookie, reducing certain token theft paths. It remains subject to cookie rules and CSRF considerations; use secure transport and appropriate SameSite settings.
+
+**Hinglish:** HttpOnly cookie JavaScript se read hona prevent karti hai, kuch token theft paths reduce hote hain. Browser sending rules aur CSRF risk phir bhi apply hote hain.
 
 <a name="q461"></a>
 
@@ -90,7 +129,9 @@ It restricts JavaScript access to a cookie, reducing certain token theft paths. 
 
 **Intermediate**
 
-A user controls their browser and can invoke backend endpoints without Angular. Backend authorization must enforce verified user/resource permissions for every protected operation.
+**English:** A user controls their browser and can invoke backend endpoints without Angular. Backend authorization must enforce verified user/resource permissions for every protected operation.
+
+**Hinglish:** Browser user ke control mein hai, frontend role checks bypass ho sakte hain. Protected backend action par server verified resource/user permissions enforce kare.
 
 <a name="q462"></a>
 
@@ -98,7 +139,9 @@ A user controls their browser and can invoke backend endpoints without Angular. 
 
 **Scenario**
 
-Server authorization is missing or incorrect. Fix endpoint access control, test unauthorized resource requests and review affected data access; guard changes alone do not correct the vulnerability.
+**English:** Server authorization is missing or incorrect. Fix endpoint access control, test unauthorized resource requests and review affected data access; guard changes alone do not correct the vulnerability.
+
+**Hinglish:** Guard non-admin ko redirect kare par API direct request accept kare to actual backend authorization defect hai. Unauthorized endpoint requests test aur fix karo, guard-only change useless hai.
 
 <a name="q463"></a>
 
@@ -106,7 +149,9 @@ Server authorization is missing or incorrect. Fix endpoint access control, test 
 
 **Scenario**
 
-Treat the secret as exposed; revoke/rotate it through authorized channels and remove it from public output/repo history as appropriate. Use backend secrets for privileged calls and reviewed public/demo configuration only.
+**English:** Treat the secret as exposed; revoke/rotate it through authorized channels and remove it from public output/repo history as appropriate. Use backend secrets for privileged calls and reviewed public/demo configuration only.
+
+**Hinglish:** Real payment secret public environment.ts mein hai to exposed samjho. Authorized rotation/revocation aur history/output cleanup karo; privileged secrets server par hi rakho.
 
 <a name="q464"></a>
 
@@ -114,7 +159,9 @@ Treat the secret as exposed; revoke/rotate it through authorized channels and re
 
 **Intermediate**
 
-Native buttons, headings, landmarks and labeled controls supply well-tested keyboard and assistive semantics. Prefer them before creating div-based equivalents with custom ARIA and event handlers.
+**English:** Native buttons, headings, landmarks and labeled controls supply well-tested keyboard and assistive semantics. Prefer them before creating div-based equivalents with custom ARIA and event handlers.
+
+**Hinglish:** Semantic HTML buttons, headings, landmarks aur labels native keyboard/assistive semantics dete hain. Div-based custom control banane se pehle native option use karo.
 
 <a name="q465"></a>
 
@@ -122,7 +169,9 @@ Native buttons, headings, landmarks and labeled controls supply well-tested keyb
 
 **Intermediate**
 
-It keeps Tab navigation within a truly modal dialog while open, then returns focus appropriately after closure. Include Escape/close behavior and an accessible name; do not trap focus in ordinary nonmodal content.
+**English:** It keeps Tab navigation within a truly modal dialog while open, then returns focus appropriately after closure. Include Escape/close behavior and an accessible name; do not trap focus in ordinary nonmodal content.
+
+**Hinglish:** True modal dialog mein Tab focus uske andar rahe aur close par appropriate previous element restore ho. Accessible name aur Escape/close behavior bhi implement karo.
 
 <a name="q466"></a>
 
@@ -130,7 +179,19 @@ It keeps Tab navigation within a truly modal dialog while open, then returns foc
 
 **Intermediate**
 
-Connect a visible label through for/id or use an appropriate accessible naming technique. Placeholder text alone is not a reliable label and should not replace instructions.
+**English:** Connect a visible label through for/id or use an appropriate accessible naming technique. Placeholder text alone is not a reliable label and should not replace instructions.
+
+**Hinglish:** Input ko visible label for/id se connect kar sakte ho. Appropriate accessible naming alternative use karo; placeholder alone label ka reliable replacement nahi.
+
+**Practical example (illustrative excerpt)**
+
+```html
+<label for="email">Email address</label>
+<input id="email" type="email" aria-describedby="email-help">
+<p id="email-help">Use the address for your account.</p>
+```
+
+**Expected behavior / Samjho:** The input has a visible accessible label and associated instructions. / Screen reader field ka naam aur help text identify kar sakta hai.
 
 <a name="q467"></a>
 
@@ -138,7 +199,9 @@ Connect a visible label through for/id or use an appropriate accessible naming t
 
 **Intermediate**
 
-It announces meaningful status changes that might otherwise be missed by assistive technology. Keep announcements concise and rate-limited, especially for frequent updates such as search results.
+**English:** It announces meaningful status changes that might otherwise be missed by assistive technology. Keep announcements concise and rate-limited, especially for frequent updates such as search results.
+
+**Hinglish:** aria-live meaningful status updates screen reader ko announce kar sakta hai. Har keystroke par repeated long announcement avoid karo, concise aur relevant update do.
 
 <a name="q468"></a>
 
@@ -146,7 +209,9 @@ It announces meaningful status changes that might otherwise be missed by assisti
 
 **Intermediate**
 
-They show keyboard users where actions occur and support orientation. Style them with adequate contrast rather than removing outlines without an equivalent accessible replacement.
+**English:** They show keyboard users where actions occur and support orientation. Style them with adequate contrast rather than removing outlines without an equivalent accessible replacement.
+
+**Hinglish:** Focus indicator keyboard user ko current control locate karne mein help karta hai. Adequate contrast ke saath visible equivalent rakho, outline remove karke user hide mat karo.
 
 <a name="q469"></a>
 
@@ -154,7 +219,9 @@ They show keyboard users where actions occur and support orientation. Style them
 
 **Intermediate**
 
-It prepares text and locale-sensitive formatting to support multiple languages and regions. Use the documented i18n tooling, extraction and locale data rather than joining translated fragments manually.
+**English:** It prepares text and locale-sensitive formatting to support multiple languages and regions. Use the documented i18n tooling, extraction and locale data rather than joining translated fragments manually.
+
+**Hinglish:** Internationalization mein text/formatting ko locales ke hisaab se ready karte hain. Angular i18n extraction aur locale data use karo, translated fragments manually concatenate mat karo.
 
 <a name="q470"></a>
 
@@ -162,7 +229,9 @@ It prepares text and locale-sensitive formatting to support multiple languages a
 
 **Intermediate**
 
-Translations may be longer, text direction may differ, and date/currency/number formats vary. Test long strings, narrow screens and RTL rather than assuming English visual dimensions.
+**English:** Translations may be longer, text direction may differ, and date/currency/number formats vary. Test long strings, narrow screens and RTL rather than assuming English visual dimensions.
+
+**Hinglish:** Different language mein string length, RTL direction aur number/date format change ho sakte hain. Small screens aur long translations par layout test karo.
 
 <a name="q471"></a>
 
@@ -170,7 +239,9 @@ Translations may be longer, text direction may differ, and date/currency/number 
 
 **Intermediate**
 
-Languages differ in word order, plural and gender rules. Translate complete message units with appropriate placeholders and ICU-style variants using documented tooling.
+**English:** Languages differ in word order, plural and gender rules. Translate complete message units with appropriate placeholders and ICU-style variants using documented tooling.
+
+**Hinglish:** Sentence fragments translate karne se different word order/plural/gender rules break ho sakte hain. Complete messages placeholders aur ICU variants ke saath translate karo.
 
 <a name="q472"></a>
 
@@ -178,7 +249,17 @@ Languages differ in word order, plural and gender rules. Translate complete mess
 
 **Scenario**
 
-Prefer a native button with proper type; implement custom keyboard semantics only when necessary and test focus, activation and disabled behavior across input methods.
+**English:** Prefer a native button with proper type; implement custom keyboard semantics only when necessary and test focus, activation and disabled behavior across input methods.
+
+**Hinglish:** Custom button mouse se chale par Enter/Space se nahi to native button prefer karo. Custom behavior unavoidable ho to keyboard activation, focus aur disabled semantics implement/test karo.
+
+**Practical example (illustrative excerpt)**
+
+```html
+<button type="button" (click)="addItem()">Add item</button>
+```
+
+**Expected behavior / Samjho:** A native button supports mouse and keyboard activation by default. / Div par manually keyboard behavior banane ki zaroorat nahi.
 
 <a name="q473"></a>
 
@@ -186,7 +267,9 @@ Prefer a native button with proper type; implement custom keyboard semantics onl
 
 **Scenario**
 
-Start from an unknown-auth state and render authorized data only after verified identity/capability. Protect SSR responses and backend access; ensure cached and previous-session state cannot leak through during transition.
+**English:** Start from an unknown-auth state and render authorized data only after verified identity/capability. Protect SSR responses and backend access; ensure cached and previous-session state cannot leak through during transition.
+
+**Hinglish:** Auth status unknown ho to admin data briefly render mat karo. Verified identity/capability ke baad view show karo; SSR cache aur previous-session state isolation protect karo.
 
 <a name="q474"></a>
 
@@ -194,7 +277,9 @@ Start from an unknown-auth state and render authorized data only after verified 
 
 **Advanced**
 
-Send only needed, consent-appropriate fields, avoid raw credentials/private answers or sensitive identifiers, and follow retention/access policy. Client events are untrusted measurements and should not be authoritative for financial or permission decisions.
+**English:** Send only needed, consent-appropriate fields, avoid raw credentials/private answers or sensitive identifiers, and follow retention/access policy. Client events are untrusted measurements and should not be authoritative for financial or permission decisions.
+
+**Hinglish:** Analytics mein sirf necessary, consent-appropriate event fields bhejo. Credentials/private answers aur sensitive IDs avoid karo; untrusted client event payment/permission ka proof nahi.
 
 <a name="q475"></a>
 
@@ -202,4 +287,6 @@ Send only needed, consent-appropriate fields, avoid raw credentials/private answ
 
 **Advanced**
 
-Use automated checks plus keyboard/screen-reader walkthroughs, threat modeling, authorization tests, content-policy review and realistic error handling. Scanners help detect symptoms but cannot certify every behavior or privacy boundary.
+**English:** Use automated checks plus keyboard/screen-reader walkthroughs, threat modeling, authorization tests, content-policy review and realistic error handling. Scanners help detect symptoms but cannot certify every behavior or privacy boundary.
+
+**Hinglish:** Automated scanner ke saath keyboard/screen-reader walkthrough, threat modeling aur server authorization/content policy tests bhi karo. Single scanner complete security/accessibility certify nahi karta.

@@ -10,7 +10,23 @@ Official reading: [releases](https://angular.dev/reference/releases) · [ChangeD
 
 **Intermediate**
 
-The old name no longer describes the default selection, which is OnPush in v22. Eager explicitly opts into eager view checking; the deprecated Default alias remains for migration where supported.
+**English:** The old name no longer describes the default selection, which is OnPush in v22. Eager explicitly opts into eager view checking; the deprecated Default alias remains for migration where supported.
+
+**Hinglish:** Angular 22 mein actual default OnPush hua, isliye purana Default naam misleading hai. Eager explicitly broad checking opt-in hai; deprecated alias transition ke liye available hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+@Component({
+  selector:'app-example',
+  template:'Example',
+  changeDetection: ChangeDetectionStrategy.Eager
+})
+export class Example {}
+```
+
+**Expected behavior / Samjho:** In Angular 22 this explicitly opts into eager checking; omitted strategy means OnPush. / Eager legacy need ho tab explicitly configure karo. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
 
 <a name="q502"></a>
 
@@ -18,7 +34,9 @@ The old name no longer describes the default selection, which is OnPush in v22. 
 
 **Scenario**
 
-Review notification paths and migration changes, verify whether an explicit Eager strategy is still needed, then replace implicit field mutation assumptions with tracked state or proper scheduling. Test interactions rather than assuming every old component has changed behavior.
+**English:** Review notification paths and migration changes, verify whether an explicit Eager strategy is still needed, then replace implicit field mutation assumptions with tracked state or proper scheduling. Test interactions rather than assuming every old component has changed behavior.
+
+**Hinglish:** Upgrade ke baad old eager-dependent component ki notification paths inspect karo. Migration ka explicit Eager change check karo, signals/marking se real interactions test karo.
 
 <a name="q503"></a>
 
@@ -26,7 +44,24 @@ Review notification paths and migration changes, verify whether an explicit Eage
 
 **Intermediate**
 
-The Service decorator introduced in Angular 22 is a concise way to declare a service that is automatically provided at the root unless configured otherwise. It is designed for dependencies resolved with inject(); use Injectable for constructor injection or specialized metadata.
+**English:** The Service decorator introduced in Angular 22 is a concise way to declare a service that is automatically provided at the root unless configured otherwise. It is designed for dependencies resolved with inject(); use Injectable for constructor injection or specialized metadata.
+
+**Hinglish:** Angular 22 ka @Service() root auto-provided service declare karne ka concise tareeka hai aur inject() style use karta hai. Constructor injection/special metadata ke liye @Injectable rakho.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { Service, inject } from '@angular/core';
+
+@Service()
+export class MessageService {
+  getMessage() { return 'Hello'; }
+}
+// In an injection context:
+const messages = inject(MessageService);
+```
+
+**Expected behavior / Samjho:** The service is root auto-provided by default and getMessage returns Hello. / Ordinary service ko manual root provider declare nahi karna padta. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
 
 <a name="q504"></a>
 
@@ -34,7 +69,9 @@ The Service decorator introduced in Angular 22 is a concise way to declare a ser
 
 **Intermediate**
 
-When ownership requires manual registration at a route/component or other chosen provider boundary rather than a globally available singleton. Consumers must then actually have a compatible provider in scope.
+**English:** When ownership requires manual registration at a route/component or other chosen provider boundary rather than a globally available singleton. Consumers must then actually have a compatible provider in scope.
+
+**Hinglish:** autoProvided:false tab choose karo jab route/component jaise specific boundary par manually provider register karna hai. Consumer ke injector scope mein provider guaranteed hona chahiye.
 
 <a name="q505"></a>
 
@@ -42,7 +79,24 @@ When ownership requires manual registration at a route/component or other chosen
 
 **Advanced**
 
-It lets a service loader defer code loading through a dynamic import. After loading, the dependency resolves through normal Angular DI; the service needs appropriate auto-provision and callers await its availability.
+**English:** It lets a service loader defer code loading through a dynamic import. After loading, the dependency resolves through normal Angular DI; the service needs appropriate auto-provision and callers await its availability.
+
+**Hinglish:** injectAsync rarely-used auto-provided service ka code dynamic import se lazy load karta hai. Resolve hone ke baad regular DI instance milta hai, call karne se pehle await karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+// In an Angular-created component:
+private readonly exporter = injectAsync(() =>
+  import('./report-exporter').then(m => m.ReportExporter)
+);
+async exportReport() {
+  const service = await this.exporter();
+  service.export();
+}
+```
+
+**Expected behavior / Samjho:** The auto-provided ReportExporter service loads on demand, if no eager import collapses the chunk. / Invoke aur await karne par lazy service resolve hoti hai. Import injectAsync.
 
 <a name="q506"></a>
 
@@ -50,7 +104,9 @@ It lets a service loader defer code loading through a dynamic import. After load
 
 **Scenario**
 
-The eager import may pull the code into an already loaded bundle, undermining the split. Inspect emitted chunks and actual network loads; isolate uncommon dependencies behind dynamic boundaries when appropriate.
+**English:** The eager import may pull the code into an already loaded bundle, undermining the split. Inspect emitted chunks and actual network loads; isolate uncommon dependencies behind dynamic boundaries when appropriate.
+
+**Hinglish:** PDF exporter same package kahin eagerly import ho raha hai to lazy chunk benefit khatam ho sakta hai. Emitted bundle aur network waterfalls check karke uncommon dependency isolate karo.
 
 <a name="q507"></a>
 
@@ -58,7 +114,9 @@ The eager import may pull the code into an already loaded bundle, undermining th
 
 **Intermediate**
 
-It can start loading before the first feature invocation, balancing responsiveness against speculative downloads. A user action before the prefetch still needs to await the service; provide an error/pending UI.
+**English:** It can start loading before the first feature invocation, balancing responsiveness against speculative downloads. A user action before the prefetch still needs to await the service; provide an error/pending UI.
+
+**Hinglish:** injectAsync prefetch first user action se pehle code fetch kar sakta hai. Speculative network cost aur responsiveness balance karo; actual invocation pending/error handle kare.
 
 <a name="q508"></a>
 
@@ -66,7 +124,9 @@ It can start loading before the first feature invocation, balancing responsivene
 
 **Intermediate**
 
-Adjacent @case labels can represent several matching values that render one block, reducing repeated branch markup. Keep branch meaning clear and ensure an explicit fallback if external state can be unknown.
+**English:** Adjacent @case labels can represent several matching values that render one block, reducing repeated branch markup. Keep branch meaning clear and ensure an explicit fallback if external state can be unknown.
+
+**Hinglish:** Angular 22 @switch adjacent @case labels ko common output block share karne deta hai. Repeated markup kam karo aur unknown external state ke liye intentional fallback do.
 
 <a name="q509"></a>
 
@@ -74,7 +134,22 @@ Adjacent @case labels can represent several matching values that render one bloc
 
 **Advanced**
 
-It lets template type checking enforce exhaustiveness over suitable union discriminants. Extending that union with a missing case can then become a compile failure; follow documented restrictions for function-call expressions and nested discriminants.
+**English:** It lets template type checking enforce exhaustiveness over suitable union discriminants. Extending that union with a missing case can then become a compile failure; follow documented restrictions for function-call expressions and nested discriminants.
+
+**Hinglish:** @default never suitable union exhaustiveness template compiler se enforce karata hai. Naya union member add karke case miss ho to compile error mil sakta hai; documented syntax use karo.
+
+**Practical example (illustrative excerpt)**
+
+```html
+@let currentState = state();
+@switch (currentState) {
+  @case ('loading') { <p>Loading</p> }
+  @case ('ready') { <p>Ready</p> }
+  @default never;
+}
+```
+
+**Expected behavior / Samjho:** The local currentState allows narrowing of a loading/ready union; adding an unhandled union member produces a diagnostic. A signal call directly as the switch condition cannot be narrowed this way. / @let se variable banao taaki missing case compile-time par pakda jaye. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
 
 <a name="q510"></a>
 
@@ -82,7 +157,9 @@ It lets template type checking enforce exhaustiveness over suitable union discri
 
 **Intermediate**
 
-An expression can construct an array or object from existing entries inline or spread arguments. Avoid repeatedly allocating large new structures in hot templates; derive or memoize expensive transformations.
+**English:** An expression can construct an array or object from existing entries inline or spread arguments. Avoid repeatedly allocating large new structures in hot templates; derive or memoize expensive transformations.
+
+**Hinglish:** Angular template spread se existing array/object entries include ya arguments spread kar sakte ho. Large fresh structure hot template mein repeatedly create karna avoid karo.
 
 <a name="q511"></a>
 
@@ -90,7 +167,9 @@ An expression can construct an array or object from existing entries inline or s
 
 **Intermediate**
 
-A short event handler such as a signal update can be readable inline. Put domain rules, asynchronous orchestration and expensive operations in clearly named class functions for testability.
+**English:** A short event handler such as a signal update can be readable inline. Put domain rules, asynchronous orchestration and expensive operations in clearly named class functions for testability.
+
+**Hinglish:** Inline arrow function small event update readable bana sakti hai, jaise signal increment. Complex domain rule aur async workflow named class methods mein rakho.
 
 <a name="q512"></a>
 
@@ -98,7 +177,9 @@ A short event handler such as a signal update can be readable inline. Put domain
 
 **Intermediate**
 
-When a directive matches a host through multiple composition paths, Angular 22 avoids duplicate instances in the documented cases. Explicit template matching takes precedence; check input/output aliases and conflicts during migration.
+**English:** When a directive matches a host through multiple composition paths, Angular 22 avoids duplicate instances in the documented cases. Explicit template matching takes precedence; check input/output aliases and conflicts during migration.
+
+**Hinglish:** Repeated host-directive composition Angular 22 documented cases mein deduplicate hoti hai. Explicit template matching precedence, aliases aur inputs/outputs conflicts verify karo.
 
 <a name="q513"></a>
 
@@ -106,7 +187,9 @@ When a directive matches a host through multiple composition paths, Angular 22 a
 
 **Intermediate**
 
-It exposes a field structure corresponding to the writable signal model. Field state supports typed values and validation/interaction information; templates bind appropriate fields with the FormField directive.
+**English:** It exposes a field structure corresponding to the writable signal model. Field state supports typed values and validation/interaction information; templates bind appropriate fields with the FormField directive.
+
+**Hinglish:** Signal Forms FieldTree writable signal model ke fields ka typed structure deta hai. Field value/status/interaction state expose hoti hai aur FormField se template bind hota hai.
 
 <a name="q514"></a>
 
@@ -114,7 +197,9 @@ It exposes a field structure corresponding to the writable signal model. Field s
 
 **Intermediate**
 
-The signal form is centered on the application-owned writable signal and a validation schema, while reactive forms maintain a control tree with value/status methods. Pick according to integration and lifecycle needs.
+**English:** The signal form is centered on the application-owned writable signal and a validation schema, while reactive forms maintain a control tree with value/status methods. Pick according to integration and lifecycle needs.
+
+**Hinglish:** Signal Forms ki authority application-owned writable signal aur schema hai; Reactive Forms control tree value/status own karta hai. Existing integration aur lifecycle se selection karo.
 
 <a name="q515"></a>
 
@@ -122,7 +207,9 @@ The signal form is centered on the application-owned writable signal and a valid
 
 **Intermediate**
 
-Its documented submit helper coordinates submission behavior and can reject a competing submit while one is active. Still enforce backend idempotency and authorization for any consequential operation.
+**English:** Its documented submit helper coordinates submission behavior and can reject a competing submit while one is active. Still enforce backend idempotency and authorization for any consequential operation.
+
+**Hinglish:** Signal form submit helper active submission ke dauran competing attempt coordinate/reject kar sakta hai. Consequential write par backend authorization/idempotency phir bhi zaroori hai.
 
 <a name="q516"></a>
 
@@ -130,7 +217,9 @@ Its documented submit helper coordinates submission behavior and can reject a co
 
 **Intermediate**
 
-It offers stable headless accessibility behavior primitives for common interaction patterns, such as listboxes and trees. The app still owns styling, content and meaningful usability testing; primitives are not a blanket compliance guarantee.
+**English:** It offers stable headless accessibility behavior primitives for common interaction patterns, such as listboxes and trees. The app still owns styling, content and meaningful usability testing; primitives are not a blanket compliance guarantee.
+
+**Hinglish:** Angular Aria v22 stable headless accessibility behavior primitives deta hai, jaise listbox/tree. App styling aur actual accessibility testing ki responsibility ab bhi developer ki hai.
 
 <a name="q517"></a>
 
@@ -138,7 +227,9 @@ It offers stable headless accessibility behavior primitives for common interacti
 
 **Intermediate**
 
-HttpResource uses tracked request inputs to expose response, loading and error as signals through the resource model. Ordinary HttpClient returns an observable whose subscription/lifecycle the caller controls.
+**English:** HttpResource uses tracked request inputs to expose response, loading and error as signals through the resource model. Ordinary HttpClient returns an observable whose subscription/lifecycle the caller controls.
+
+**Hinglish:** httpResource reactive request inputs se result/loading/error signals expose karta hai. HttpClient ordinary Observable deta hai jiska subscription aur lifecycle caller control karta hai.
 
 <a name="q518"></a>
 
@@ -146,7 +237,9 @@ HttpResource uses tracked request inputs to expose response, loading and error a
 
 **Intermediate**
 
-Its cancellation lifecycle may abort obsolete work when inputs change or ownership is destroyed. That suits changing queries, but a mutation with required completion should use deliberate write orchestration and backend consistency controls.
+**English:** Its cancellation lifecycle may abort obsolete work when inputs change or ownership is destroyed. That suits changing queries, but a mutation with required completion should use deliberate write orchestration and backend consistency controls.
+
+**Hinglish:** resource obsolete request ya destroyed owner ka work cancel kar sakta hai, isliye reads ke liye suitable hai. Required mutation completion ke liye explicit write workflow use karo.
 
 <a name="q519"></a>
 
@@ -154,7 +247,9 @@ Its cancellation lifecycle may abort obsolete work when inputs change or ownersh
 
 **Intermediate**
 
-It offers the resource model with an RxJS-based loader, allowing existing observable-oriented service contracts to feed signal-based views. It is stable in Angular 22 along with resource and httpResource.
+**English:** It offers the resource model with an RxJS-based loader, allowing existing observable-oriented service contracts to feed signal-based views. It is stable in Angular 22 along with resource and httpResource.
+
+**Hinglish:** rxResource Observable-based loader ko signal resource model se connect karta hai. Angular 22 mein resource/httpResource/rxResource stable hain; stream lifecycle responsibility samjho.
 
 <a name="q520"></a>
 
@@ -162,7 +257,9 @@ It offers the resource model with an RxJS-based loader, allowing existing observ
 
 **Scenario**
 
-Check error and value availability through the resource's public status/hasValue APIs before reading the value in a template or computed expression. Render an intentional recovery branch rather than assuming a result exists after every completion.
+**English:** Check error and value availability through the resource's public status/hasValue APIs before reading the value in a template or computed expression. Render an intentional recovery branch rather than assuming a result exists after every completion.
+
+**Hinglish:** Resource failed state mein value read throw kar sakti hai. Public hasValue/status/error APIs check karke fallback/retry state render karo, completion ko always success mat mano.
 
 <a name="q521"></a>
 
@@ -170,7 +267,9 @@ Check error and value availability through the resource's public status/hasValue
 
 **Advanced**
 
-The documented developer-preview API catches certain errors during rendering and change detection of child views. It is not a universal try/catch for unrelated asynchronous failures or arbitrary projected content.
+**English:** The documented developer-preview API catches certain errors during rendering and change detection of child views. It is not a universal try/catch for unrelated asynchronous failures or arbitrary projected content.
+
+**Hinglish:** Developer-preview @boundary child view rendering/change-detection ke selected errors catch karti hai. Arbitrary async failure ya all projected content ka global try/catch nahi.
 
 <a name="q522"></a>
 
@@ -178,7 +277,9 @@ The documented developer-preview API catches certain errors during rendering and
 
 **Advanced**
 
-The developer-preview router feature can isolate route rendering/activation failures into a configured fallback component. Treat preview behavior as version-specific and test nested outlets, retry and navigation before adopting it broadly.
+**English:** The developer-preview router feature can isolate route rendering/activation failures into a configured fallback component. Treat preview behavior as version-specific and test nested outlets, retry and navigation before adopting it broadly.
+
+**Hinglish:** Angular 22.3 preview router boundary route activation/render failure ko fallback component mein isolate kar sakti hai. Nested outlets, navigation aur recovery version-specific test karo.
 
 <a name="q523"></a>
 
@@ -186,7 +287,9 @@ The developer-preview router feature can isolate route rendering/activation fail
 
 **Scenario**
 
-Use the documented destroyDetachedRouteHandle utility when disposing cached handles rather than relying on private casts to retrieve component references. Track cache policies and provider teardown explicitly.
+**English:** Use the documented destroyDetachedRouteHandle utility when disposing cached handles rather than relying on private casts to retrieve component references. Track cache policies and provider teardown explicitly.
+
+**Hinglish:** Opaque detached route handle discard karte waqt public destroyDetachedRouteHandle use karo. Private component casts avoid karke cache eviction aur provider teardown track karo.
 
 <a name="q524"></a>
 
@@ -194,7 +297,9 @@ Use the documented destroyDetachedRouteHandle utility when disposing cached hand
 
 **Advanced**
 
-It integrates with the browser Navigation API through an opt-in feature. Check browser support, history/scroll restoration, accessibility announcements and router behavior before using it; experimental features may change.
+**English:** It integrates with the browser Navigation API through an opt-in feature. Check browser support, history/scroll restoration, accessibility announcements and router behavior before using it; experimental features may change.
+
+**Hinglish:** Experimental platform navigation browser Navigation API ke saath opt-in integration deta hai. Browser support, back/forward, scroll restore aur accessibility verify karo; feature API badal sakti hai.
 
 <a name="q525"></a>
 
@@ -202,4 +307,6 @@ It integrates with the browser Navigation API through an opt-in feature. Check b
 
 **Advanced**
 
-Angular 22 has deprecated older webpack-related builder paths; moving to the supported application builder has its own steps. TypeScript 7 compatibility work follows a separate compiler/tooling plan and does not override Angular 22's published compatibility range.
+**English:** Angular 22 has deprecated older webpack-related builder paths; moving to the supported application builder has its own steps. TypeScript 7 compatibility work follows a separate compiler/tooling plan and does not override Angular 22's published compatibility range.
+
+**Hinglish:** Angular 22 deprecated webpack-related builders se supported application builder migration separate task hai. TypeScript 7 compiler support ki alag roadmap hai; current compatibility range override nahi hoti.

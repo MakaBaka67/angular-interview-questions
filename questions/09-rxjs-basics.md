@@ -10,7 +10,9 @@ Official reading: [observable](https://rxjs.dev/guide/observable) · [operators]
 
 **Beginner**
 
-It models a source of values and terminal notifications over time. Subscription starts observation and may start work depending on the producer; teardown can release resources when unsubscribed.
+**English:** It models a source of values and terminal notifications over time. Subscription starts observation and may start work depending on the producer; teardown can release resources when unsubscribed.
+
+**Hinglish:** Observable values aur terminal error/complete notifications ka source model karta hai. Subscription work start kar sakti hai aur unsubscribe teardown enable karta hai.
 
 <a name="q202"></a>
 
@@ -18,7 +20,9 @@ It models a source of values and terminal notifications over time. Subscription 
 
 **Beginner**
 
-A promise settles once and normally represents already-started asynchronous work. An observable can emit multiple values, may defer work until subscription, and offers explicit teardown.
+**English:** A promise settles once and normally represents already-started asynchronous work. An observable can emit multiple values, may defer work until subscription, and offers explicit teardown.
+
+**Hinglish:** Promise ek baar settle hota hai aur work aam taur par pehle shuru ho chuka hota hai. Observable multiple emissions, lazy execution aur subscription cleanup support karta hai.
 
 <a name="q203"></a>
 
@@ -26,7 +30,22 @@ A promise settles once and normally represents already-started asynchronous work
 
 **Beginner**
 
-Each subscription commonly creates its own execution, so subscribing twice may duplicate work. HttpClient requests are cold by default; deliberately share when one execution should serve multiple consumers.
+**English:** Each subscription commonly creates its own execution, so subscribing twice may duplicate work. HttpClient requests are cold by default; deliberately share when one execution should serve multiple consumers.
+
+**Hinglish:** Cold Observable mein har subscriber independent execution paa sakta hai. HttpClient request ko do baar subscribe karoge to duplicate call ho sakti hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { defer, of } from 'rxjs';
+let executions = 0;
+const cold$ = defer(() => { executions++; return of('value'); });
+cold$.subscribe();
+cold$.subscribe();
+console.log(executions);
+```
+
+**Expected behavior / Samjho:** Output: 2; each subscription executes the factory. / Cold request do subscriptions se duplicate ho sakti hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q204"></a>
 
@@ -34,7 +53,9 @@ Each subscription commonly creates its own execution, so subscribing twice may d
 
 **Beginner**
 
-The producer's lifetime is not tied to each individual subscriber, for example a shared event subject. Late subscribers may miss earlier values unless the source retains or replays them.
+**English:** The producer's lifetime is not tied to each individual subscriber, for example a shared event subject. Late subscribers may miss earlier values unless the source retains or replays them.
+
+**Hinglish:** Hot producer ka lifetime individual subscription se independent ho sakta hai, jaise event stream. Late subscriber ko purani values nahi milengi jab tak replay configured na ho.
 
 <a name="q205"></a>
 
@@ -42,7 +63,9 @@ The producer's lifetime is not tied to each individual subscriber, for example a
 
 **Beginner**
 
-A Subject is both observer and observable, allowing explicit next/error/complete and multicasting to subscribed observers. Keep writable subjects private when exposing feature state.
+**English:** A Subject is both observer and observable, allowing explicit next/error/complete and multicasting to subscribed observers. Keep writable subjects private when exposing feature state.
+
+**Hinglish:** Subject observer bhi hai aur Observable bhi: next/error/complete se subscribers ko notify karta hai. Feature ka writable Subject private rakhna achcha contract hai.
 
 <a name="q206"></a>
 
@@ -50,7 +73,20 @@ A Subject is both observer and observable, allowing explicit next/error/complete
 
 **Intermediate**
 
-It stores an initial/current value and immediately emits it to new subscribers while active. The current value is useful for state streams; do not assume every subscriber should be allowed to call next.
+**English:** It stores an initial/current value and immediately emits it to new subscribers while active. The current value is useful for state streams; do not assume every subscriber should be allowed to call next.
+
+**Hinglish:** BehaviorSubject current/initial value rakhta hai aur active state mein naye subscriber ko immediately emit karta hai. Public consumers ko direct next access dena zaroori nahi.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { BehaviorSubject } from 'rxjs';
+const status = new BehaviorSubject('idle');
+status.next('ready');
+status.subscribe(value => console.log(value));
+```
+
+**Expected behavior / Samjho:** Output: ready, because a new subscriber receives current state. / Latest stored value immediately milti hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q207"></a>
 
@@ -58,7 +94,9 @@ It stores an initial/current value and immediately emits it to new subscribers w
 
 **Intermediate**
 
-It retains previously emitted values within a configured buffer size and time window and replays them to late subscribers, without requiring an initial value. Configure bounded retention rather than accepting an indefinitely growing buffer.
+**English:** It retains previously emitted values within a configured buffer size and time window and replays them to late subscribers, without requiring an initial value. Configure bounded retention rather than accepting an indefinitely growing buffer.
+
+**Hinglish:** ReplaySubject configured count aur time window tak previous emitted values replay karta hai; initial value required nahi. Buffer bound karo taaki memory grow na ho.
 
 <a name="q208"></a>
 
@@ -66,7 +104,9 @@ It retains previously emitted values within a configured buffer size and time wi
 
 **Intermediate**
 
-It emits the most recent value only when the source completes, if a value exists. It models completion-dependent final results differently from continuously updating state.
+**English:** It emits the most recent value only when the source completes, if a value exists. It models completion-dependent final results differently from continuously updating state.
+
+**Hinglish:** AsyncSubject source complete hone par last emitted value deta hai, agar value exist karti hai. Continuous UI state ke bajay final completed result ke liye useful.
 
 <a name="q209"></a>
 
@@ -74,7 +114,9 @@ It emits the most recent value only when the source completes, if a value exists
 
 **Intermediate**
 
-It composes operators into a new observable without mutating the original source. Each operator transforms or manages notifications and subscription lifecycles.
+**English:** It composes operators into a new observable without mutating the original source. Each operator transforms or manages notifications and subscription lifecycles.
+
+**Hinglish:** pipe operators compose karke naya Observable banata hai. Source mutate nahi hota; transformations aur subscription lifecycle operators decide karte hain.
 
 <a name="q210"></a>
 
@@ -82,7 +124,9 @@ It composes operators into a new observable without mutating the original source
 
 **Intermediate**
 
-map transforms each value into a new output value; tap performs intended side effects while leaving the stream's values unchanged. Avoid mutation inside tap when consumers expect immutable objects.
+**English:** map transforms each value into a new output value; tap performs intended side effects while leaving the stream's values unchanged. Avoid mutation inside tap when consumers expect immutable objects.
+
+**Hinglish:** map value transform karta hai, tap side effect ke liye hai aur stream value pass through karta hai. tap ke andar shared object mutate mat karo.
 
 <a name="q211"></a>
 
@@ -90,7 +134,9 @@ map transforms each value into a new output value; tap performs intended side ef
 
 **Intermediate**
 
-It passes only values accepted by a predicate. A type-guard predicate can narrow output types, useful before mapping optional values.
+**English:** It passes only values accepted by a predicate. A type-guard predicate can narrow output types, useful before mapping optional values.
+
+**Hinglish:** filter predicate true hone wali values hi pass karta hai. Type guard predicate se result type bhi narrow ho sakta hai, jaise undefined values hataana.
 
 <a name="q212"></a>
 
@@ -98,7 +144,9 @@ It passes only values accepted by a predicate. A type-guard predicate can narrow
 
 **Intermediate**
 
-take(n) completes after at most n values; first selects the first matching value and may error if the source completes without one unless a default is supplied.
+**English:** take(n) completes after at most n values; first selects the first matching value and may error if the source completes without one unless a default is supplied.
+
+**Hinglish:** take(n) maximum n emissions ke baad complete karta hai. first matching value leta hai aur empty completion par default na ho to error de sakta hai.
 
 <a name="q213"></a>
 
@@ -106,7 +154,9 @@ take(n) completes after at most n values; first selects the first matching value
 
 **Intermediate**
 
-It suppresses adjacent equal emissions, commonly reducing duplicated search queries. It does not remove all historical duplicates; customize comparison carefully for object values.
+**English:** It suppresses adjacent equal emissions, commonly reducing duplicated search queries. It does not remove all historical duplicates; customize comparison carefully for object values.
+
+**Hinglish:** distinctUntilChanged sirf consecutive equal emissions suppress karta hai, history ke sab duplicates nahi. Object equality comparator carefully define karo.
 
 <a name="q214"></a>
 
@@ -114,7 +164,21 @@ It suppresses adjacent equal emissions, commonly reducing duplicated search quer
 
 **Intermediate**
 
-scan emits accumulated state as inputs arrive, while reduce emits its final accumulator when the source completes. A long-lived UI stream usually needs scan rather than awaiting completion.
+**English:** scan emits accumulated state as inputs arrive, while reduce emits its final accumulator when the source completes. A long-lived UI stream usually needs scan rather than awaiting completion.
+
+**Hinglish:** scan har input ke saath accumulated value emit karta hai; reduce final result source complete hone par deta hai. Long-lived UI state mein scan useful hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { of, scan, reduce } from 'rxjs';
+of(2,3,4).pipe(scan((sum,n) => sum+n,0))
+  .subscribe(console.log);
+of(2,3,4).pipe(reduce((sum,n) => sum+n,0))
+  .subscribe(console.log);
+```
+
+**Expected behavior / Samjho:** scan emits 2, 5, 9; reduce emits 9 once. / Running total aur final total ka difference. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q215"></a>
 
@@ -122,7 +186,9 @@ scan emits accumulated state as inputs arrive, while reduce emits its final accu
 
 **Intermediate**
 
-It prepends specified initial emissions per subscription, allowing a view to show an initial state or a combineLatest group to emit after all sources provide values.
+**English:** It prepends specified initial emissions per subscription, allowing a view to show an initial state or a combineLatest group to emit after all sources provide values.
+
+**Hinglish:** startWith har subscription mein specified initial emissions prepend karta hai. Loading state ya combineLatest ko required starting value dene ke liye useful.
 
 <a name="q216"></a>
 
@@ -130,7 +196,9 @@ It prepends specified initial emissions per subscription, allowing a view to sho
 
 **Intermediate**
 
-It waits for a quiet period and emits the latest value in a burst. It suits type-ahead input; use another timing operator if periodic updates are needed during uninterrupted activity.
+**English:** It waits for a quiet period and emits the latest value in a burst. It suits type-ahead input; use another timing operator if periodic updates are needed during uninterrupted activity.
+
+**Hinglish:** debounceTime quiet duration ke baad latest value emit karta hai. Type-ahead ke liye fit, par continuously moving events mein periodic update chahiye to different timing operator choose karo.
 
 <a name="q217"></a>
 
@@ -138,7 +206,9 @@ It waits for a quiet period and emits the latest value in a burst. It suits type
 
 **Intermediate**
 
-Throttle limits emissions during windows according to leading/trailing settings; debounce waits for silence. Choose based on interaction requirements, not simply reducing event counts.
+**English:** Throttle limits emissions during windows according to leading/trailing settings; debounce waits for silence. Choose based on interaction requirements, not simply reducing event counts.
+
+**Hinglish:** throttleTime window ke andar leading/trailing rules se emissions limit karta hai. debounce silence ka wait karta hai; UX ke hisaab se selection karo.
 
 <a name="q218"></a>
 
@@ -146,7 +216,9 @@ Throttle limits emissions during windows according to leading/trailing settings;
 
 **Intermediate**
 
-It emits the latest value after a time window starting in response to a value. It can cap rapid UI updates while still letting the latest observed position be delivered.
+**English:** It emits the latest value after a time window starting in response to a value. It can cap rapid UI updates while still letting the latest observed position be delivered.
+
+**Hinglish:** auditTime value aane par time window shuru karta hai, phir latest observed value emit karta hai. Frequent scroll/position updates limit karne mein useful.
 
 <a name="q219"></a>
 
@@ -154,7 +226,9 @@ It emits the latest value after a time window starting in response to a value. I
 
 **Intermediate**
 
-It invokes cleanup when an observable completes, errors or is unsubscribed. Use it for lifecycle-bound bookkeeping; be careful with independent requests sharing a single loading flag.
+**English:** It invokes cleanup when an observable completes, errors or is unsubscribed. Use it for lifecycle-bound bookkeeping; be careful with independent requests sharing a single loading flag.
+
+**Hinglish:** finalize completion, error aur unsubscription par cleanup chalata hai. Independent requests shared loading flag use kar rahe hon to counter/ownership carefully manage karo.
 
 <a name="q220"></a>
 
@@ -162,7 +236,9 @@ It invokes cleanup when an observable completes, errors or is unsubscribed. Use 
 
 **Intermediate**
 
-It transforms an error into a replacement observable or rethrows it. Placement determines how much of a larger composed stream ends; inner handling can let future user events continue.
+**English:** It transforms an error into a replacement observable or rethrows it. Placement determines how much of a larger composed stream ends; inner handling can let future user events continue.
+
+**Hinglish:** catchError failing stream ko replacement Observable mein map ya error rethrow karta hai. Outer/inner placement determine karti hai ki future actions continue honge ya nahi.
 
 <a name="q221"></a>
 
@@ -170,7 +246,27 @@ It transforms an error into a replacement observable or rethrows it. Placement d
 
 **Scenario**
 
-catchError may be outside the request-flattening operator, completing the outer stream after the fallback. Handle recoverable errors in each inner request and keep the outer interaction stream alive.
+**English:** catchError may be outside the request-flattening operator, completing the outer stream after the fallback. Handle recoverable errors in each inner request and keep the outer interaction stream alive.
+
+**Hinglish:** Ek request fail hone par outer stream permanently complete ho jaye to catchError placement check karo. Recoverable error ko inner request mein handle karo.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { Subject, defer, of, switchMap, catchError } from 'rxjs';
+const input$ = new Subject<string>();
+input$.pipe(switchMap(q =>
+  defer(() => {
+    if (q === 'bad') throw Error('failure');
+    return of(q);
+  })
+    .pipe(catchError(() => of('try again')))
+)).subscribe(console.log);
+input$.next('bad');
+input$.next('Angular');
+```
+
+**Expected behavior / Samjho:** Output: try again, then Angular. / Inner error handle hone ke baad search stream alive rehti hai. See [tested search implementation](../examples/search.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q222"></a>
 
@@ -178,7 +274,9 @@ catchError may be outside the request-flattening operator, completing the outer 
 
 **Intermediate**
 
-Completion and error terminate it, while explicit unsubscribe invokes teardown without emitting a completion notification to that observer. Manage long-lived streams with lifecycle cleanup.
+**English:** Completion and error terminate it, while explicit unsubscribe invokes teardown without emitting a completion notification to that observer. Manage long-lived streams with lifecycle cleanup.
+
+**Hinglish:** Complete/error subscription terminate karte hain. Explicit unsubscribe teardown chalata hai, observer ko complete notification emit nahi karta.
 
 <a name="q223"></a>
 
@@ -186,7 +284,9 @@ Completion and error terminate it, while explicit unsubscribe invokes teardown w
 
 **Intermediate**
 
-Angular's RxJS interop operator completes observation when the relevant DestroyRef is destroyed. Use it for manual component-owned subscriptions and pass a DestroyRef explicitly outside an active injection context.
+**English:** Angular's RxJS interop operator completes observation when the relevant DestroyRef is destroyed. Use it for manual component-owned subscriptions and pass a DestroyRef explicitly outside an active injection context.
+
+**Hinglish:** takeUntilDestroyed relevant DestroyRef destruction par observation complete karta hai. Injection context na ho to DestroyRef explicitly pass karo, manual component subscription ke liye useful hai.
 
 <a name="q224"></a>
 
@@ -194,7 +294,9 @@ Angular's RxJS interop operator completes observation when the relevant DestroyR
 
 **Advanced**
 
-Doing so discards multi-emission behavior, synchronous cancellation handles and operator composition. Use firstValueFrom or lastValueFrom only when a one-value or completion-based contract is intentional and bounded.
+**English:** Doing so discards multi-emission behavior, synchronous cancellation handles and operator composition. Use firstValueFrom or lastValueFrom only when a one-value or completion-based contract is intentional and bounded.
+
+**Hinglish:** Promise conversion se multi-emission values, cancellation handle aur operator composition lose ho sakte hain. Bounded first/final value contract ho tab firstValueFrom/lastValueFrom use karo.
 
 <a name="q225"></a>
 
@@ -202,4 +304,6 @@ Doing so discards multi-emission behavior, synchronous cancellation handles and 
 
 **Scenario**
 
-No: lifecycle depends on ownership and retained references. Investigate subscriptions, timers and captured resources; a deliberate root service may live for the app, while local consumers must release themselves.
+**English:** No: lifecycle depends on ownership and retained references. Investigate subscriptions, timers and captured resources; a deliberate root service may live for the app, while local consumers must release themselves.
+
+**Hinglish:** Root service BehaviorSubject ka app-lifetime hona automatic memory leak nahi. Actual retained subscriptions, timers aur resources inspect karo; local consumers destroy par unsubscribe karein.

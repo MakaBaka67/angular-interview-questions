@@ -10,7 +10,9 @@ Official reading: [templates](https://angular.dev/guide/templates) · [binding](
 
 **Beginner**
 
-Double braces evaluate a template expression and render its string representation in text. Angular escapes normal text interpolation so untrusted strings are not executed as markup.
+**English:** Double braces evaluate a template expression and render its string representation in text. Angular escapes normal text interpolation so untrusted strings are not executed as markup.
+
+**Hinglish:** Interpolation {{ value }} expression ko text mein dikhata hai. Normal text interpolation untrusted string ko executable HTML ki tarah treat nahi karta.
 
 <a name="q077"></a>
 
@@ -18,7 +20,18 @@ Double braces evaluate a template expression and render its string representatio
 
 **Beginner**
 
-Square brackets pass an expression value to a DOM property or directive/component input. Unlike plain HTML attributes, property binding can pass booleans, objects and other typed values.
+**English:** Square brackets pass an expression value to a DOM property or directive/component input. Unlike plain HTML attributes, property binding can pass booleans, objects and other typed values.
+
+**Hinglish:** Property binding [property] expression ka typed value DOM property ya component input ko deta hai. Object aur boolean plain HTML string attribute ki tarah nahi banne chahiye.
+
+**Practical example (illustrative excerpt)**
+
+```html
+<button [disabled]="isBusy">Save</button>
+<button (click)="save()">Submit</button>
+```
+
+**Expected behavior / Samjho:** The first button follows the boolean property; the second invokes save on activation. / Disabled ka string attribute nahi, real boolean bind hota hai.
 
 <a name="q078"></a>
 
@@ -26,7 +39,9 @@ Square brackets pass an expression value to a DOM property or directive/componen
 
 **Beginner**
 
-Use attr bindings for attributes without matching DOM properties, such as some ARIA attributes. Setting an attribute to null removes it; setting a property updates the live element property.
+**English:** Use attr bindings for attributes without matching DOM properties, such as some ARIA attributes. Setting an attribute to null removes it; setting a property updates the live element property.
+
+**Hinglish:** attr binding un HTML attributes ke liye achchi hai jinka corresponding DOM property nahi hai. Null se attribute remove hota hai, property binding live element state badalti hai.
 
 <a name="q079"></a>
 
@@ -34,7 +49,9 @@ Use attr bindings for attributes without matching DOM properties, such as some A
 
 **Beginner**
 
-Parentheses subscribe a handler to a DOM or component event. The expression can receive the event value via the event variable; keep complex logic in the class rather than inside a long template statement.
+**English:** Parentheses subscribe a handler to a DOM or component event. The expression can receive the event value via the event variable; keep complex logic in the class rather than inside a long template statement.
+
+**Hinglish:** Event binding (click) handler ko DOM ya component event ke saath connect karti hai. Event value $event se milti hai; complex rule class function mein rakho.
 
 <a name="q080"></a>
 
@@ -42,7 +59,9 @@ Parentheses subscribe a handler to a DOM or component event. The expression can 
 
 **Intermediate**
 
-Two-way binding combines property and matching change-event bindings. It can target ngModel or a model input, but it does not make every arbitrary property automatically two-way.
+**English:** Two-way binding combines property and matching change-event bindings. It can target ngModel or a model input, but it does not make every arbitrary property automatically two-way.
+
+**Hinglish:** [(...)] property binding aur matching change event ka combination hai. ngModel ya model input two-way ho sakta hai; arbitrary property automatic two-way nahi banti.
 
 <a name="q081"></a>
 
@@ -50,7 +69,9 @@ Two-way binding combines property and matching change-event bindings. It can tar
 
 **Intermediate**
 
-A class binding clearly expresses a condition and lets Angular manage the chosen classes. Reserve style interpolation for values that genuinely depend on model data and avoid generating unchecked CSS.
+**English:** A class binding clearly expresses a condition and lets Angular manage the chosen classes. Reserve style interpolation for values that genuinely depend on model data and avoid generating unchecked CSS.
+
+**Hinglish:** Conditional class binding directly batati hai kis condition mein class active hai. Manually long strings concatenate karne se readability aur unchecked CSS ka risk badhta hai.
 
 <a name="q082"></a>
 
@@ -58,7 +79,9 @@ A class binding clearly expresses a condition and lets Angular manage the chosen
 
 **Intermediate**
 
-A binding such as [style.width.px] appends the unit to a numeric value. It is more explicit than repeatedly building strings and makes null removal behavior clearer.
+**English:** A binding such as [style.width.px] appends the unit to a numeric value. It is more explicit than repeatedly building strings and makes null removal behavior clearer.
+
+**Hinglish:** [style.width.px] number ke saath px unit lagata hai. Har baar number ko string mein convert karna zaroori nahi, aur null se style remove ho sakti hai.
 
 <a name="q083"></a>
 
@@ -66,7 +89,25 @@ A binding such as [style.width.px] appends the unit to a numeric value. It is mo
 
 **Beginner**
 
-It conditionally includes a branch of the template and can introduce an alias for a condition result. Unlike hiding with CSS, an absent branch does not maintain the rendered child view.
+**English:** It conditionally includes a branch of the template and can introduce an alias for a condition result. Unlike hiding with CSS, an absent branch does not maintain the rendered child view.
+
+**Hinglish:** @if condition true ho to actual embedded view render karta hai. CSS hiding se DOM preserve hota hai, par absent @if branch ka child view exist nahi karta.
+
+**Practical example (illustrative excerpt)**
+
+```html
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (items().length === 0) {
+  <p>No items</p>
+} @else {
+  <ul>@for (item of items(); track item.id) {
+    <li>{{ item.title }}</li>
+  }</ul>
+}
+```
+
+**Expected behavior / Samjho:** Loading is distinct from a legitimate empty result; stable IDs track rows. / Loading aur empty separate UI hain.
 
 <a name="q084"></a>
 
@@ -74,7 +115,9 @@ It conditionally includes a branch of the template and can introduce an alias fo
 
 **Intermediate**
 
-It chooses one branch among ordered conditions. Use it for distinct display states such as loading, error and ready; avoid overlapping flags that can represent impossible UI states.
+**English:** It chooses one branch among ordered conditions. Use it for distinct display states such as loading, error and ready; avoid overlapping flags that can represent impossible UI states.
+
+**Hinglish:** @else if conditions ko order mein evaluate karta hai aur ek suitable branch render hoti hai. Loading/error/ready jaise mutually exclusive states rakho.
 
 <a name="q085"></a>
 
@@ -82,7 +125,9 @@ It chooses one branch among ordered conditions. Use it for distinct display stat
 
 **Intermediate**
 
-A track expression identifies each item so Angular can reuse views across updates. Prefer a stable unique domain identifier for reorderable collections instead of object identity or array index.
+**English:** A track expression identifies each item so Angular can reuse views across updates. Prefer a stable unique domain identifier for reorderable collections instead of object identity or array index.
+
+**Hinglish:** @for track expression row identity batata hai, jisse Angular views reuse kar sake. Sort/reorder list mein stable unique ID index se behtar hoti hai.
 
 <a name="q086"></a>
 
@@ -90,7 +135,9 @@ A track expression identifies each item so Angular can reuse views across update
 
 **Beginner**
 
-It supplies markup when an @for iterable has no items. It does not distinguish loading from a legitimate empty list, so render loading/error states separately when needed.
+**English:** It supplies markup when an @for iterable has no items. It does not distinguish loading from a legitimate empty list, so render loading/error states separately when needed.
+
+**Hinglish:** @empty tab render hota hai jab iterable mein koi item nahi ho. Request abhi loading hai ya sach mein empty, ye state alag check karo.
 
 <a name="q087"></a>
 
@@ -98,7 +145,9 @@ It supplies markup when an @for iterable has no items. It does not distinguish l
 
 **Intermediate**
 
-It is appropriate for stable lists whose ordering and membership never change unexpectedly. For editable or sortable collections, a stable item ID avoids associating local UI state with a different record.
+**English:** It is appropriate for stable lists whose ordering and membership never change unexpectedly. For editable or sortable collections, a stable item ID avoids associating local UI state with a different record.
+
+**Hinglish:** Index tracking fixed list ke liye theek hai jiska order/membership nahi badlega. Editable ya sortable rows mein domain ID use karo, warna input state wrong row ko mil sakti hai.
 
 <a name="q088"></a>
 
@@ -106,7 +155,9 @@ It is appropriate for stable lists whose ordering and membership never change un
 
 **Intermediate**
 
-It renders cases for a discriminant value and can include a default branch. It works well with tagged state unions; current Angular also supports exhaustive-check features per release documentation.
+**English:** It renders cases for a discriminant value and can include a default branch. It works well with tagged state unions; current Angular also supports exhaustive-check features per release documentation.
+
+**Hinglish:** @switch discriminant ke matching case ko render karta hai aur default fallback de sakta hai. Tagged union ke liye useful; latest version exhaustiveness check bhi support karta hai.
 
 <a name="q089"></a>
 
@@ -114,7 +165,18 @@ It renders cases for a discriminant value and can include a default branch. It w
 
 **Intermediate**
 
-It binds the result of a template expression to a local variable, reducing repetition and improving readability. The value is updated through the rendering model rather than being assignable like a normal JavaScript let.
+**English:** It binds the result of a template expression to a local variable, reducing repetition and improving readability. The value is updated through the rendering model rather than being assignable like a normal JavaScript let.
+
+**Hinglish:** @let template expression ko local naam deta hai. Repeated expression readable banta hai, lekin JS let ki tarah us variable ko assign nahi karte.
+
+**Practical example (illustrative excerpt)**
+
+```html
+@let fullName = firstName() + ' ' + lastName();
+<p>Hello, {{fullName}}</p>
+```
+
+**Expected behavior / Samjho:** The local value stays derived from its inputs. / Template mein repetition kam hoti hai; local variable assign nahi karte.
 
 <a name="q090"></a>
 
@@ -122,7 +184,9 @@ It binds the result of a template expression to a local variable, reducing repet
 
 **Intermediate**
 
-A reference variable names an element, exported directive or template instance for use in its view. It is not general component state and its scope depends on where it is declared.
+**English:** A reference variable names an element, exported directive or template instance for use in its view. It is not general component state and its scope depends on where it is declared.
+
+**Hinglish:** Template reference variable kisi element, exported directive ya TemplateRef ko view mein naam deta hai. Ye component ki general state nahi aur iska scope declaration par depend karta hai.
 
 <a name="q091"></a>
 
@@ -130,7 +194,9 @@ A reference variable names an element, exported directive or template instance f
 
 **Intermediate**
 
-Locals belong to an embedded template/view and may shadow component properties. Component properties are accessible through the component instance; explicit naming prevents confusing similarly named values.
+**English:** Locals belong to an embedded template/view and may shadow component properties. Component properties are accessible through the component instance; explicit naming prevents confusing similarly named values.
+
+**Hinglish:** Template local apne embedded view mein available hota hai aur component property ko shadow kar sakta hai. Clear naming se pata chalega kaunsi value read ho rahi hai.
 
 <a name="q092"></a>
 
@@ -138,7 +204,9 @@ Locals belong to an embedded template/view and may shadow component properties. 
 
 **Advanced**
 
-They evaluate values and supported operators rather than arbitrary JavaScript programs; event statements have somewhat different syntax. Consult the current expression-syntax docs instead of expecting assignment or declaration syntax to match JavaScript.
+**English:** They evaluate values and supported operators rather than arbitrary JavaScript programs; event statements have somewhat different syntax. Consult the current expression-syntax docs instead of expecting assignment or declaration syntax to match JavaScript.
+
+**Hinglish:** Angular template expressions limited supported syntax evaluate karti hain, poora JavaScript program nahi. Event statements ka syntax bhi thoda alag hai; current docs check karo.
 
 <a name="q093"></a>
 
@@ -146,7 +214,9 @@ They evaluate values and supported operators rather than arbitrary JavaScript pr
 
 **Intermediate**
 
-Optional chaining prevents a property read from throwing when its receiver is absent. Angular template optional chaining yields null in that case, unlike JavaScript's undefined result; handle both where appropriate.
+**English:** Optional chaining avoids dereferencing an absent receiver. In Angular 22, ordinary template optional chaining follows JavaScript and returns undefined for a nullish receiver. Older Angular templates returned null; the legacy compatibility mechanism may preserve that behavior during migration. Check values that flow into strict inputs or pipes.
+
+**Hinglish:** Angular 22 mein ordinary template optional chaining JavaScript jaisi hai: nullish receiver par undefined milta hai. Purane Angular templates null return karte the; migration mein purani semantics preserve ho sakti hain, isliye strict inputs/pipes par value check karo.
 
 <a name="q094"></a>
 
@@ -154,7 +224,9 @@ Optional chaining prevents a property read from throwing when its receiver is ab
 
 **Intermediate**
 
-The view may reevaluate expressions across checks, multiplying work by row count. Compute a cached signal, pure transform or derived view model when inputs change rather than sorting in the template.
+**English:** The view may reevaluate expressions across checks, multiplying work by row count. Compute a cached signal, pure transform or derived view model when inputs change rather than sorting in the template.
+
+**Hinglish:** Har change detection par heavy sorting/filtering expression repeat ho sakti hai. Input badalne par cached computed ya derived view model banao.
 
 <a name="q095"></a>
 
@@ -162,7 +234,22 @@ The view may reevaluate expressions across checks, multiplying work by row count
 
 **Intermediate**
 
-It renders a TemplateRef with a supplied context at another location. Import the directive and document context keys so reusable rows or slots receive well-defined values.
+**English:** It renders a TemplateRef with a supplied context at another location. Import the directive and document context keys so reusable rows or slots receive well-defined values.
+
+**Hinglish:** NgTemplateOutlet ek TemplateRef ko dusri jagah provided context ke saath instantiate karta hai. Directive import karo aur context keys ka contract clear rakho.
+
+**Practical example (illustrative excerpt)**
+
+```html
+<ng-template #empty let-name>
+  <p>No results for {{name}}</p>
+</ng-template>
+<ng-container
+  [ngTemplateOutlet]="empty"
+  [ngTemplateOutletContext]="{ $implicit: query() }" />
+```
+
+**Expected behavior / Samjho:** Import NgTemplateOutlet in the host. The displayed name comes from the outlet context. / Consumer context se reusable template data leta hai. [Strict-template compiled companion](../examples/bilingual-snippets.ts).
 
 <a name="q096"></a>
 
@@ -170,7 +257,9 @@ It renders a TemplateRef with a supplied context at another location. Import the
 
 **Scenario**
 
-Each subscription to a cold observable can start its own work. Bind once into a local template value when possible, or deliberately share the stream and define its lifecycle.
+**English:** Each subscription to a cold observable can start its own work. Bind once into a local template value when possible, or deliberately share the stream and define its lifecycle.
+
+**Hinglish:** Cold Observable par har AsyncPipe subscription naya request start kar sakta hai. Ek local view value reuse karo ya deliberately share karke lifecycle define karo.
 
 <a name="q097"></a>
 
@@ -178,7 +267,9 @@ Each subscription to a cold observable can start its own work. Bind once into a 
 
 **Scenario**
 
-Choose @if when the control and its child state should cease to exist; use CSS visibility/display when preserving the DOM and state is deliberate. Consider screen-reader and focus behavior in both cases.
+**English:** Choose @if when the control and its child state should cease to exist; use CSS visibility/display when preserving the DOM and state is deliberate. Consider screen-reader and focus behavior in both cases.
+
+**Hinglish:** Control ki state delete karni ho to @if suitable hai. DOM/state preserve karna ho to CSS hide consider karo, focus aur screen reader behavior ke saath.
 
 <a name="q098"></a>
 
@@ -186,7 +277,9 @@ Choose @if when the control and its child state should cease to exist; use CSS v
 
 **Scenario**
 
-Check for index or unstable key tracking and mutable records. Give each record a unique persistent ID; use that ID for row identity and keep input state tied to its domain object.
+**English:** Check for index or unstable key tracking and mutable records. Give each record a unique persistent ID; use that ID for row identity and keep input state tied to its domain object.
+
+**Hinglish:** Reorder ke baad input galat row mein aa raha hai to index tracking/stale identity check karo. Persistent unique ID se record aur UI state ko align rakho.
 
 <a name="q099"></a>
 
@@ -194,7 +287,9 @@ Check for index or unstable key tracking and mutable records. Give each record a
 
 **Advanced**
 
-The compiler checks the pipe's transform signature and binds its result to the destination expression or input. A broadly typed pipe obscures type safety; use meaningful parameter and return types.
+**English:** The compiler checks the pipe's transform signature and binds its result to the destination expression or input. A broadly typed pipe obscures type safety; use meaningful parameter and return types.
+
+**Hinglish:** Template compiler pipe transform ke input/return types check karta hai. Broad any return type downstream binding ka check weak bana deta hai; meaningful type use karo.
 
 <a name="q100"></a>
 
@@ -202,4 +297,15 @@ The compiler checks the pipe's transform signature and binds its result to the d
 
 **Scenario**
 
-Boolean HTML attributes are true by presence, even when their text is false. Use property binding [disabled]="isBusy" so the button's boolean property changes correctly.
+**English:** Boolean HTML attributes are true by presence, even when their text is false. Use property binding [disabled]="isBusy" so the button's boolean property changes correctly.
+
+**Hinglish:** disabled boolean HTML attribute ki presence hi true hoti hai, disabled="false" bhi disabled karega. [disabled]="isBusy" se real boolean DOM property bind karo.
+
+**Practical example (illustrative excerpt)**
+
+```html
+<button disabled="false">Always disabled</button>
+<button [disabled]="false">Enabled button</button>
+```
+
+**Expected behavior / Samjho:** First: disabled; second: enabled. / Boolean HTML attribute ki presence aur DOM property binding alag hain.

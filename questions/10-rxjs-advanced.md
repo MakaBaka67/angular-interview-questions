@@ -10,7 +10,22 @@ Official reading: [operators](https://rxjs.dev/guide/operators) · [shareReplay]
 
 **Intermediate**
 
-It subscribes to the newest inner observable and unsubscribes the previous one. This matches type-ahead results where old queries are irrelevant; it may be inappropriate for writes that must all finish.
+**English:** It subscribes to the newest inner observable and unsubscribes the previous one. This matches type-ahead results where old queries are irrelevant; it may be inappropriate for writes that must all finish.
+
+**Hinglish:** switchMap newer query par previous inner subscription cancel karta hai. Type-ahead mein latest result chahiye; har write complete karni ho to ye wrong choice ho sakta hai.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { Subject, delay, of, switchMap } from 'rxjs';
+const query$ = new Subject<string>();
+query$.pipe(switchMap(q => of(q).pipe(delay(100))))
+  .subscribe(console.log);
+query$.next('old');
+query$.next('new');
+```
+
+**Expected behavior / Samjho:** Only new is emitted after the delay. / Purani inner subscription cancel hoti hai. See [virtual-time cancellation test](../examples/search.test.ts).
 
 <a name="q227"></a>
 
@@ -18,7 +33,9 @@ It subscribes to the newest inner observable and unsubscribes the previous one. 
 
 **Intermediate**
 
-It processes inner observables sequentially in input order, providing a controlled queue. A long-lived or non-completing inner stream can block subsequent items, so bound work appropriately.
+**English:** It processes inner observables sequentially in input order, providing a controlled queue. A long-lived or non-completing inner stream can block subsequent items, so bound work appropriately.
+
+**Hinglish:** concatMap inner operations input order mein sequentially process karta hai. Ek non-completing request poori queue block kar sakti hai, time/size bounds define karo.
 
 <a name="q228"></a>
 
@@ -26,7 +43,9 @@ It processes inner observables sequentially in input order, providing a controll
 
 **Intermediate**
 
-It runs multiple inner subscriptions concurrently, with optional concurrency limiting. Results can arrive out of order; use it for independent work rather than order-sensitive writes.
+**English:** It runs multiple inner subscriptions concurrently, with optional concurrency limiting. Results can arrive out of order; use it for independent work rather than order-sensitive writes.
+
+**Hinglish:** mergeMap multiple inner tasks parallel concurrency mein subscribe karta hai. Completion out of order ho sakti hai; independent work mein useful, strict order writes mein nahi.
 
 <a name="q229"></a>
 
@@ -34,7 +53,9 @@ It runs multiple inner subscriptions concurrently, with optional concurrency lim
 
 **Intermediate**
 
-It ignores new source emissions while an active inner observable runs. It can suppress repeated form submits during a request, but ignored actions should be intentional and visible to users.
+**English:** It ignores new source emissions while an active inner observable runs. It can suppress repeated form submits during a request, but ignored actions should be intentional and visible to users.
+
+**Hinglish:** exhaustMap active request ke dauran naye emissions ignore karta hai. Repeated submit click rok sakta hai, par ignored user action ka UX clear hona chahiye.
 
 <a name="q230"></a>
 
@@ -42,7 +63,21 @@ It ignores new source emissions while an active inner observable runs. It can su
 
 **Intermediate**
 
-It emits tuples when any source changes after each source has emitted at least once. Add meaningful initial values where a source may otherwise never produce a value.
+**English:** It emits tuples when any source changes after each source has emitted at least once. Add meaningful initial values where a source may otherwise never produce a value.
+
+**Hinglish:** combineLatest sab sources ke at least ek value emit karne ke baad kisi bhi source change par latest combined tuple deta hai. Missing initial value se UI ruk sakti hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { BehaviorSubject, combineLatest } from 'rxjs';
+const term$ = new BehaviorSubject('angular');
+const page$ = new BehaviorSubject(1);
+combineLatest([term$, page$]).subscribe(console.log);
+page$.next(2);
+```
+
+**Expected behavior / Samjho:** Output: ['angular',1], then ['angular',2]. / Dono sources initialize hone ke baad latest combination milta hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q231"></a>
 
@@ -50,7 +85,9 @@ It emits tuples when any source changes after each source has emitted at least o
 
 **Intermediate**
 
-It waits for every source to complete and emits one result with each source's latest value, provided each emitted at least once. In RxJS 7 an empty-completing input prevents a combined emission; a non-completing stream prevents the result, and an error normally terminates the combined operation.
+**English:** It waits for every source to complete and emits one result with each source's latest value, provided each emitted at least once. In RxJS 7 an empty-completing input prevents a combined emission; a non-completing stream prevents the result, and an error normally terminates the combined operation.
+
+**Hinglish:** forkJoin sab sources complete hone ke baad latest values ek baar emit karta hai. RxJS 7 mein empty completion result rok sakti hai, infinite stream bhi wait karwati hai.
 
 <a name="q232"></a>
 
@@ -58,7 +95,9 @@ It waits for every source to complete and emits one result with each source's la
 
 **Intermediate**
 
-zip matches corresponding emissions by index, potentially buffering faster inputs. combineLatest combines the latest available value per input whenever one changes; select based on domain semantics.
+**English:** zip matches corresponding emissions by index, potentially buffering faster inputs. combineLatest combines the latest available value per input whenever one changes; select based on domain semantics.
+
+**Hinglish:** zip corresponding emission numbers match karta hai aur fast stream values buffer kar sakta hai. combineLatest har change par latest values combine karta hai.
 
 <a name="q233"></a>
 
@@ -66,7 +105,9 @@ zip matches corresponding emissions by index, potentially buffering faster input
 
 **Intermediate**
 
-Only the primary source triggers new combined emissions, using the latest companion values after they have initialized. An example is a submit action paired with current filter state.
+**English:** Only the primary source triggers new combined emissions, using the latest companion values after they have initialized. An example is a submit action paired with current filter state.
+
+**Hinglish:** withLatestFrom mein primary stream emission hi trigger hoti hai. Companion streams initialize ho chuki hon to submit ke waqt latest filters combine kar sakte ho.
 
 <a name="q234"></a>
 
@@ -74,7 +115,9 @@ Only the primary source triggers new combined emissions, using the latest compan
 
 **Intermediate**
 
-merge subscribes to sources concurrently and interleaves notifications; concat subscribes sequentially after each previous source completes. Both preserve each individual source's emission order.
+**English:** merge subscribes to sources concurrently and interleaves notifications; concat subscribes sequentially after each previous source completes. Both preserve each individual source's emission order.
+
+**Hinglish:** merge concurrent source notifications interleave karta hai; concat source completion ke baad agle source ko subscribe karta hai. Individual source order preserve hota hai.
 
 <a name="q235"></a>
 
@@ -82,7 +125,9 @@ merge subscribes to sources concurrently and interleaves notifications; concat s
 
 **Intermediate**
 
-It shares an underlying execution with multiple consumers. Operators such as share coordinate subscription/reference behavior; a Subject can also distribute explicit emissions.
+**English:** It shares an underlying execution with multiple consumers. Operators such as share coordinate subscription/reference behavior; a Subject can also distribute explicit emissions.
+
+**Hinglish:** Multicast Observable ek execution multiple consumers ke saath share karta hai. share operator subscription lifecycle manage karta hai; Subject explicit distribution bhi kar sakta hai.
 
 <a name="q236"></a>
 
@@ -90,7 +135,9 @@ It shares an underlying execution with multiple consumers. Operators such as sha
 
 **Advanced**
 
-Specify buffer size and refCount deliberately; sharing can prevent duplicate requests and replay latest values, but retained values or long-lived sources may consume memory. Define invalidation and reset policy for caches.
+**English:** Specify buffer size and refCount deliberately; sharing can prevent duplicate requests and replay latest values, but retained values or long-lived sources may consume memory. Define invalidation and reset policy for caches.
+
+**Hinglish:** shareReplay cache latest values ko new subscriber tak la sakta hai. Buffer/refCount aur invalidation deliberately set karo, warna retained data ya long-lived work memory use karega.
 
 <a name="q237"></a>
 
@@ -98,7 +145,9 @@ Specify buffer size and refCount deliberately; sharing can prevent duplicate req
 
 **Advanced**
 
-It determines whether a shared subscription with no downstream observers keeps running or disconnects according to operator configuration. Choose based on whether work must persist when all views leave.
+**English:** It determines whether a shared subscription with no downstream observers keeps running or disconnects according to operator configuration. Choose based on whether work must persist when all views leave.
+
+**Hinglish:** refCount operator setup ke mutabik last subscriber chhodne par upstream disconnect kare ya keep running, ye control karta hai. Feature lifecycle ke hisaab se configure karo.
 
 <a name="q238"></a>
 
@@ -106,7 +155,9 @@ It determines whether a shared subscription with no downstream observers keeps r
 
 **Intermediate**
 
-Retry a bounded number of transient failures with suitable delay or backoff, and only repeat unsafe operations if idempotency is guaranteed. Authentication and validation failures generally require a different response.
+**English:** Retry a bounded number of transient failures with suitable delay or backoff, and only repeat unsafe operations if idempotency is guaranteed. Authentication and validation failures generally require a different response.
+
+**Hinglish:** Retry transient failure par bounded attempts aur delay/backoff ke saath karo. Payment/order mutation server idempotency ke bina repeat mat karo; validation/auth errors alag handle karo.
 
 <a name="q239"></a>
 
@@ -114,7 +165,9 @@ Retry a bounded number of transient failures with suitable delay or backoff, and
 
 **Intermediate**
 
-It reports a timeout or switches to a configured fallback when specified timing limits are missed. Combine it with user-friendly error states and cancel obsolete work; it does not fix the underlying server.
+**English:** It reports a timeout or switches to a configured fallback when specified timing limits are missed. Combine it with user-friendly error states and cancel obsolete work; it does not fix the underlying server.
+
+**Hinglish:** timeout timing condition exceed hone par error ya configured fallback deta hai. User-friendly failure aur cancellation manage karo; server ki actual problem automatic solve nahi hoti.
 
 <a name="q240"></a>
 
@@ -122,7 +175,9 @@ It reports a timeout or switches to a configured fallback when specified timing 
 
 **Intermediate**
 
-It controls when scheduled actions are executed, allowing timing and execution context to be modeled. It is not a parallel worker by itself; virtual scheduler tests can avoid unreliable real-time sleeps.
+**English:** It controls when scheduled actions are executed, allowing timing and execution context to be modeled. It is not a parallel worker by itself; virtual scheduler tests can avoid unreliable real-time sleeps.
+
+**Hinglish:** Scheduler actions ki timing control karta hai. Virtual TestScheduler predictable tests deta hai, lekin scheduler CPU work ko automatically background thread par nahi bhejta.
 
 <a name="q241"></a>
 
@@ -130,7 +185,9 @@ It controls when scheduled actions are executed, allowing timing and execution c
 
 **Advanced**
 
-subscribeOn schedules the subscription side of observable work, while observeOn schedules downstream notifications. Neither turns CPU-heavy processing into another thread automatically.
+**English:** subscribeOn schedules the subscription side of observable work, while observeOn schedules downstream notifications. Neither turns CPU-heavy processing into another thread automatically.
+
+**Hinglish:** subscribeOn subscription process kis schedule par hoga control karta hai; observeOn downstream notifications schedule karta hai. Dono concurrency worker thread ka replacement nahi.
 
 <a name="q242"></a>
 
@@ -138,7 +195,9 @@ subscribeOn schedules the subscription side of observable work, while observeOn 
 
 **Advanced**
 
-It emits observables as its values. Flattening operators define how inner subscriptions overlap, cancel or queue; choose by the intended request/state semantics.
+**English:** It emits observables as its values. Flattening operators define how inner subscriptions overlap, cancel or queue; choose by the intended request/state semantics.
+
+**Hinglish:** Higher-order Observable values ke roop mein Observables emit karta hai. Flattening operator choose karke queue, concurrent execution, ignore ya cancellation semantics decide karte hain.
 
 <a name="q243"></a>
 
@@ -146,7 +205,9 @@ It emits observables as its values. Flattening operators define how inner subscr
 
 **Scenario**
 
-concatMap queues writes in order, but ensure queue growth is bounded and consider dropping intermediate edits only when the server protocol permits it. Add version/revision handling for concurrent edits from other clients.
+**English:** concatMap queues writes in order, but ensure queue growth is bounded and consider dropping intermediate edits only when the server protocol permits it. Add version/revision handling for concurrent edits from other clients.
+
+**Hinglish:** Autosave writes ka order preserve karna ho to concatMap fit hai. Queue bounded rakho aur server revision se other-tab conflicts handle karo.
 
 <a name="q244"></a>
 
@@ -154,7 +215,22 @@ concatMap queues writes in order, but ensure queue growth is bounded and conside
 
 **Scenario**
 
-It can ignore multiple clicks while one stream is active, but payments require server-side idempotency and a clear pending state. A refresh or network retry can still submit again.
+**English:** It can ignore multiple clicks while one stream is active, but payments require server-side idempotency and a clear pending state. A refresh or network retry can still submit again.
+
+**Hinglish:** exhaustMap active payment request ke dauran clicks ignore kar sakta hai, par refresh/retry se duplicate charge ka risk rehta hai. Backend idempotency aur pending UI required hain.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { Subject, delay, exhaustMap, of } from 'rxjs';
+const clicks$ = new Subject<void>();
+clicks$.pipe(exhaustMap(() => of('demo request').pipe(delay(100))))
+  .subscribe(console.log);
+clicks$.next();
+clicks$.next();
+```
+
+**Expected behavior / Samjho:** One simulated result is emitted; the second rapid event is ignored while active. / Real payment safety ke liye backend idempotency bhi chahiye.
 
 <a name="q245"></a>
 
@@ -162,7 +238,9 @@ It can ignore multiple clicks while one stream is active, but payments require s
 
 **Scenario**
 
-One source may be a long-lived subject that never completes. Use combineLatest for continuously updated state or take a bounded emission where final-value semantics truly apply.
+**English:** One source may be a long-lived subject that never completes. Use combineLatest for continuously updated state or take a bounded emission where final-value semantics truly apply.
+
+**Hinglish:** Dashboard forkJoin se wait kar raha ho to koi long-lived Subject complete nahi ho raha ho sakta hai. Live updates ke liye combineLatest ya intentional bounded read use karo.
 
 <a name="q246"></a>
 
@@ -170,7 +248,9 @@ One source may be a long-lived subject that never completes. Use combineLatest f
 
 **Scenario**
 
-Place sharing at the service/request-cache boundary and reuse the same observable instance when appropriate. Merely applying shareReplay separately on each new call creates separate executions.
+**English:** Place sharing at the service/request-cache boundary and reuse the same observable instance when appropriate. Merely applying shareReplay separately on each new call creates separate executions.
+
+**Hinglish:** Har service call separately shareReplay create kare to execution share nahi hogi. Same cached Observable instance ko deliberate request/cache boundary par reuse karo.
 
 <a name="q247"></a>
 
@@ -178,7 +258,9 @@ Place sharing at the service/request-cache boundary and reuse the same observabl
 
 **Advanced**
 
-Use RxJS TestScheduler marble tests or controllable fake observables and assert subscription/unsubscription. For HTTP integration, test outstanding requests and cancellation behavior separately.
+**English:** Use RxJS TestScheduler marble tests or controllable fake observables and assert subscription/unsubscription. For HTTP integration, test outstanding requests and cancellation behavior separately.
+
+**Hinglish:** Cancellation test network timing ke bina controllable Observable ya TestScheduler marbles se karo. Subscription/unsubscription assert karo aur HTTP cancellation integration separately test karo.
 
 <a name="q248"></a>
 
@@ -186,7 +268,9 @@ Use RxJS TestScheduler marble tests or controllable fake observables and assert 
 
 **Intermediate**
 
-They obscure error propagation, cancellation and ordering and easily leak inner subscriptions. Compose higher-order operators and keep one clear lifecycle boundary unless a deliberate imperative subscription is needed.
+**English:** They obscure error propagation, cancellation and ordering and easily leak inner subscriptions. Compose higher-order operators and keep one clear lifecycle boundary unless a deliberate imperative subscription is needed.
+
+**Hinglish:** Nested subscribe cancellation, error aur ordering ko complicated kar deta hai. Higher-order operators se lifecycle ek clear composition mein rakho jab possible ho.
 
 <a name="q249"></a>
 
@@ -194,7 +278,9 @@ They obscure error propagation, cancellation and ordering and easily leak inner 
 
 **Advanced**
 
-Handle each request's recoverable error inside the switched inner observable so new inputs continue. Attach cleanup at the scope whose lifecycle it represents; avoid turning every old cancellation into a visible error.
+**English:** Handle each request's recoverable error inside the switched inner observable so new inputs continue. Attach cleanup at the scope whose lifecycle it represents; avoid turning every old cancellation into a visible error.
+
+**Hinglish:** Type-ahead mein recoverable error switched inner request mein catch karo, taaki future text inputs survive karein. finalize us scope par lagao jiska cleanup chahiye.
 
 <a name="q250"></a>
 
@@ -202,4 +288,6 @@ Handle each request's recoverable error inside the switched inner observable so 
 
 **Scenario**
 
-Partition or invalidate caches by verified user/session identity and avoid retaining authenticated data after logout. Ensure subscribers receive fresh state and network responses from older sessions cannot overwrite current state.
+**English:** Partition or invalidate caches by verified user/session identity and avoid retaining authenticated data after logout. Ensure subscribers receive fresh state and network responses from older sessions cannot overwrite current state.
+
+**Hinglish:** Logout ke baad profile cache old data dikhaye to user/session identity se partition ya invalidate karo. Old in-flight response current session mein overwrite nahi karna chahiye.

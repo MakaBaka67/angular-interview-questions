@@ -11,6 +11,7 @@ questions = root / "questions"
 paths = sorted(questions.glob("*.md"))
 errors = []
 rows, labels = [], Counter()
+english_rows, hinglish_rows, practical_ids = [], [], []
 anchors = {}
 def require(cond, msg):
     if not cond:
@@ -30,12 +31,30 @@ for p in paths:
         require(q.endswith('?'), f'Question punctuation {num}')
         require(len(answer.split())>=12, f'Answer incomplete {num}')
         require(not re.search(r'\b(?:TBD|TODO|FIXME|lorem ipsum|answer coming soon)\b',answer,re.I), f'Placeholder {num}')
+        require(answer.count('**English:**')==1 and answer.count('**Hinglish:**')==1, f'Missing or repeated language labels {num}')
+        parts=re.match(r'\*\*English:\*\* (.*?)\n\n\*\*Hinglish:\*\* (.*?)(?=\n\n\*\*Practical example|\Z)',answer.strip(),re.S)
+        require(parts is not None, f'Language content malformed {num}')
+        if parts:
+            english,hinglish=parts.groups()
+            require(len(english.split())>=12 and len(hinglish.split())>=12, f'Missing full explanation {num}')
+            require(not re.search(r'[\u0900-\u097f]',hinglish), f'Hinglish must use Roman script {num}')
+            require(norm(english)!=norm(hinglish), f'English duplicated in Hinglish {num}')
+            english_rows.append(english.strip())
+            hinglish_rows.append(hinglish.strip())
+        if '**Practical example' in answer:
+            require(answer.count('**Practical example')==1 and answer.count('**Expected behavior / Samjho:**')==1, f'Incomplete practical example {num}')
+            require(len(re.findall(r'^```',answer,re.M))==2, f'Unbalanced code fence {num}')
+            practical_ids.append(num)
         rows.append((num,q,answer.strip()))
         labels[level] += 1
         anchors.setdefault(p.resolve(),set()).add('q'+num)
 
 require(len(paths)==21,'Expected 21 chapters')
 require(len(rows)==525,'Expected 525 entries')
+require(len(english_rows)==len(hinglish_rows)==525,'Every question needs both language explanations')
+require(len({norm(a) for a in english_rows})==525,'Duplicate normalized English explanations')
+require(len({norm(a) for a in hinglish_rows})==525,'Duplicate normalized Hinglish explanations')
+require(len(practical_ids)>=57,'Expected all practical examples')
 require([n for n,_,_ in rows]==[f'{n:03}' for n in range(1,526)],'IDs must be unique consecutive 001–525')
 require(len({norm(q) for _,q,_ in rows})==len(rows),'Duplicate normalized questions')
 require(len({norm(a) for _,_,a in rows})==len(rows),'Duplicate normalized answers')
@@ -53,4 +72,5 @@ require(len(re.findall(r'^- \[Q\d{3}', (root/'INDEX.md').read_text(),re.M))==525
 if errors:
     print('\n'.join(errors),file=sys.stderr); sys.exit(1)
 print(f'PASS: {len(rows)} distinct questions and answers, {len(paths)} chapters, {sum(len(a.split()) for _,_,a in rows):,} answer words; internal links / index valid.')
+print(f'Bilingual audit: {len(english_rows)} English explanations ({sum(len(x.split()) for x in english_rows):,} words); {len(hinglish_rows)} Hinglish explanations ({sum(len(x.split()) for x in hinglish_rows):,} words); {len(practical_ids)} practical examples with expected behavior.')
 print('Difficulty:',dict(labels))

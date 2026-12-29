@@ -12,7 +12,9 @@ Official reading: [ssr](https://angular.dev/guide/ssr) · [hydration](https://an
 
 **Beginner**
 
-The browser loads scripts and builds the application view using client execution. It works well for many interactive screens but initial meaningful content may depend on script/network timing.
+**English:** The browser loads scripts and builds the application view using client execution. It works well for many interactive screens but initial meaningful content may depend on script/network timing.
+
+**Hinglish:** CSR mein browser JavaScript load karke application view build karta hai. Interactive app ke liye useful, par first meaningful content network/execution timing par depend kar sakta hai.
 
 <a name="q402"></a>
 
@@ -20,7 +22,9 @@ The browser loads scripts and builds the application view using client execution
 
 **Intermediate**
 
-A server renders HTML for a request so initial content can arrive before browser initialization. SSR needs environment-appropriate code, data/privacy policy, and client integration for subsequent interaction.
+**English:** A server renders HTML for a request so initial content can arrive before browser initialization. SSR needs environment-appropriate code, data/privacy policy, and client integration for subsequent interaction.
+
+**Hinglish:** SSR mein server request ke liye initial HTML render karta hai. Client startup se pehle content mil sakta hai; server-compatible code, data privacy aur later interaction plan karo.
 
 <a name="q403"></a>
 
@@ -28,7 +32,9 @@ A server renders HTML for a request so initial content can arrive before browser
 
 **Intermediate**
 
-It builds HTML for chosen routes ahead of time, often at build or generation time. It is effective for fixed public pages but cannot generate a live per-user state for later unknown requests.
+**English:** It builds HTML for chosen routes ahead of time, often at build or generation time. It is effective for fixed public pages but cannot generate a live per-user state for later unknown requests.
+
+**Hinglish:** Prerender build/generation ke waqt chosen routes ka HTML bana deta hai. Public fixed content ke liye fit, future unknown personalized user state ke liye nahi.
 
 <a name="q404"></a>
 
@@ -36,7 +42,9 @@ It builds HTML for chosen routes ahead of time, often at build or generation tim
 
 **Intermediate**
 
-Choose suitable render modes per route: static public content, server-rendered dynamic public pages and client-rendered private interactive areas where appropriate. Consider caching and infrastructure rather than using one mode blindly.
+**English:** Choose suitable render modes per route: static public content, server-rendered dynamic public pages and client-rendered private interactive areas where appropriate. Consider caching and infrastructure rather than using one mode blindly.
+
+**Hinglish:** Hybrid app per-route render mode choose karti hai: static content prerender, dynamic public SSR, private interactive screen CSR. Hosting aur cache/security policy saath decide karo.
 
 <a name="q405"></a>
 
@@ -44,7 +52,9 @@ Choose suitable render modes per route: static public content, server-rendered d
 
 **Intermediate**
 
-It lets client Angular reuse existing server-rendered DOM and connect its interactive state rather than discarding and recreating everything. Consistency between initial server and client rendering is essential.
+**English:** It lets client Angular reuse existing server-rendered DOM and connect its interactive state rather than discarding and recreating everything. Consistency between initial server and client rendering is essential.
+
+**Hinglish:** Hydration server-rendered existing DOM ko reuse karti aur Angular interaction attach karti hai. Server/client initial structure consistent nahi hua to mismatch aa sakta hai.
 
 <a name="q406"></a>
 
@@ -52,7 +62,9 @@ It lets client Angular reuse existing server-rendered DOM and connect its intera
 
 **Intermediate**
 
-It allows selected deferred parts of server-rendered content to become interactive at different times, based on supported triggers. Initial HTML can be present while certain JavaScript work waits; ensure users have clear interaction behavior.
+**English:** It allows selected deferred parts of server-rendered content to become interactive at different times, based on supported triggers. Initial HTML can be present while certain JavaScript work waits; ensure users have clear interaction behavior.
+
+**Hinglish:** Incremental hydration mein server content pehle aa sakta hai aur selected deferred regions supported triggers se later interactive bante hain. Early interaction ka feedback clear hona chahiye.
 
 <a name="q407"></a>
 
@@ -60,7 +72,9 @@ It allows selected deferred parts of server-rendered content to become interacti
 
 **Intermediate**
 
-Hydration expects a compatible DOM structure that Angular rendered on the server. Unmanaged node insertion/removal can alter what the client expects; use declarative rendering or documented browser-only integration timing.
+**English:** Hydration expects a compatible DOM structure that Angular rendered on the server. Unmanaged node insertion/removal can alter what the client expects; use declarative rendering or documented browser-only integration timing.
+
+**Hinglish:** SSR ke rendered nodes ko hydration se pehle manually add/remove karoge to Angular expected tree se mismatch ho sakta hai. Declarative rendering ya documented timing use karo.
 
 <a name="q408"></a>
 
@@ -68,7 +82,9 @@ Hydration expects a compatible DOM structure that Angular rendered on the server
 
 **Intermediate**
 
-It can capture relevant early user interactions before hydration and replay them once the app is ready, improving perceived responsiveness. It does not make an unhydrated app fully interactive or solve duplicated server mutation logic.
+**English:** It can capture relevant early user interactions before hydration and replay them once the app is ready, improving perceived responsiveness. It does not make an unhydrated app fully interactive or solve duplicated server mutation logic.
+
+**Hinglish:** Event replay hydration se pehle ke supported user events capture karke ready hone ke baad replay kar sakta hai. Ye poore unhydrated app ko turant interactive nahi banata.
 
 <a name="q409"></a>
 
@@ -76,7 +92,9 @@ It can capture relevant early user interactions before hydration and replay them
 
 **Intermediate**
 
-Server execution may not provide browser globals or equivalent behavior. Use platform-appropriate dependencies and browser-only render callbacks for actual DOM tasks.
+**English:** Server execution may not provide browser globals or equivalent behavior. Use platform-appropriate dependencies and browser-only render callbacks for actual DOM tasks.
+
+**Hinglish:** SSR environment mein window/local browser document available hone ki guarantee nahi. Platform-appropriate dependency aur browser-only render callback use karke DOM access karo.
 
 <a name="q410"></a>
 
@@ -84,7 +102,9 @@ Server execution may not provide browser globals or equivalent behavior. Use pla
 
 **Intermediate**
 
-It distinguishes the browser platform for truly browser-specific behavior. Do not conditionally change initial markup in a way that breaks hydration unless the server/client rendering design explicitly supports that.
+**English:** It distinguishes the browser platform for truly browser-specific behavior. Do not conditionally change initial markup in a way that breaks hydration unless the server/client rendering design explicitly supports that.
+
+**Hinglish:** isPlatformBrowser browser-specific operation guard karta hai. Initial template ko sirf platform check se drastically change karna hydration mismatch create kar sakta hai.
 
 <a name="q411"></a>
 
@@ -92,7 +112,9 @@ It distinguishes the browser platform for truly browser-specific behavior. Do no
 
 **Intermediate**
 
-Avoid importing/evaluating browser-only code in server paths when unsafe. Dynamically load it in an appropriate browser lifecycle, then ensure fallback markup, teardown and hydration compatibility.
+**English:** Avoid importing/evaluating browser-only code in server paths when unsafe. Dynamically load it in an appropriate browser lifecycle, then ensure fallback markup, teardown and hydration compatibility.
+
+**Hinglish:** Browser-only third-party library server import/evaluation mein crash kar sakti hai. Browser lifecycle mein dynamic import karo, fallback markup aur widget cleanup ensure karo.
 
 <a name="q412"></a>
 
@@ -100,7 +122,18 @@ Avoid importing/evaluating browser-only code in server paths when unsafe. Dynami
 
 **Intermediate**
 
-TransferState makes selected server-side data available from the initial HTML to the browser. Angular's HTTP transfer cache normally caches eligible GET, HEAD and QUERY reads; credentials and private/no-store/no-cache policies exclude requests in documented cases. Explicitly exclude personalized endpoints (for example transferCache: false), and never embed secrets or rely on this mechanism as a CDN privacy control.
+**English:** TransferState makes selected server-side data available from the initial HTML to the browser. Angular's HTTP transfer cache normally caches eligible GET, HEAD and QUERY reads; credentials and private/no-store/no-cache policies exclude requests in documented cases. Explicitly exclude personalized endpoints (for example transferCache: false), and never embed secrets or rely on this mechanism as a CDN privacy control.
+
+**Hinglish:** TransferState server data initial HTML mein encode karke browser duplicate work kam kar sakta hai. HTTP transfer cache eligible reads ke liye hai; personalized endpoints explicitly exclude karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Inside an injected HttpClient service:
+return this.http.get('/api/profile', {transferCache: false});
+```
+
+**Expected behavior / Samjho:** The personalized request is explicitly excluded from HTTP transfer caching. / Profile response ko initial HTML transfer cache mein reuse nahi karna.
 
 <a name="q413"></a>
 
@@ -108,7 +141,17 @@ TransferState makes selected server-side data available from the initial HTML to
 
 **Intermediate**
 
-A shared CDN cache could serve one user's personalized rendered content to another user. Use correct cache scope and no-store/private behavior for sensitive pages.
+**English:** A shared CDN cache could serve one user's personalized rendered content to another user. Use correct cache scope and no-store/private behavior for sensitive pages.
+
+**Hinglish:** Shared CDN cache personalized SSR HTML store kare to account A ka data account B ko mil sakta hai. Sensitive routes par private/no-store aur cache isolation enforce karo.
+
+**Practical example (illustrative excerpt)**
+
+```text
+Cache-Control: private, no-store
+```
+
+**Expected behavior / Samjho:** Example response policy for private SSR HTML. The application/CDN configuration must honor it and avoid storing personalized responses. / Shared cache leak rokne ke liye server aur CDN rules test karo.
 
 <a name="q414"></a>
 
@@ -116,7 +159,9 @@ A shared CDN cache could serve one user's personalized rendered content to anoth
 
 **Intermediate**
 
-Server and client first-rendered structure should match. Random IDs and local timestamps can produce mismatches; pass explicit stable data or defer browser-dependent output until an appropriate point.
+**English:** Server and client first-rendered structure should match. Random IDs and local timestamps can produce mismatches; pass explicit stable data or defer browser-dependent output until an appropriate point.
+
+**Hinglish:** Random ID/timestamp server aur client par alag ho sakte hain, hydration structure mismatch create karenge. Stable input pass karo ya browser-specific output appropriate stage tak defer karo.
 
 <a name="q415"></a>
 
@@ -124,7 +169,9 @@ Server and client first-rendered structure should match. Random IDs and local ti
 
 **Intermediate**
 
-SSR or prerender can expose meaningful HTML sooner to crawlers and social previews; CSR can still be indexed in some contexts. Content quality, URLs, metadata, crawlability and real accessibility matter more than claiming SSR guarantees rankings.
+**English:** SSR or prerender can expose meaningful HTML sooner to crawlers and social previews; CSR can still be indexed in some contexts. Content quality, URLs, metadata, crawlability and real accessibility matter more than claiming SSR guarantees rankings.
+
+**Hinglish:** SSR/prerender crawler ko meaningful HTML jaldi de sakte hain, par search ranking guarantee nahi. Quality content, canonical URLs, metadata aur crawlability maintain karo.
 
 <a name="q416"></a>
 
@@ -132,7 +179,9 @@ SSR or prerender can expose meaningful HTML sooner to crawlers and social previe
 
 **Intermediate**
 
-Set them using suitable Angular Router/Title/Meta mechanisms and ensure SSR outputs correct page-specific metadata. Provide genuine descriptive text, not keyword stuffing.
+**English:** Set them using suitable Angular Router/Title/Meta mechanisms and ensure SSR outputs correct page-specific metadata. Provide genuine descriptive text, not keyword stuffing.
+
+**Hinglish:** Route-specific Title/Meta APIs se actual page title aur description update karo. SSR page-specific metadata emit kare, keyword stuffing se avoid karo.
 
 <a name="q417"></a>
 
@@ -140,7 +189,9 @@ Set them using suitable Angular Router/Title/Meta mechanisms and ensure SSR outp
 
 **Intermediate**
 
-They identify the preferred address among duplicate or variant URLs. Keep canonical tags and sitemap/internal links consistent, especially with query states that do not represent unique content.
+**English:** They identify the preferred address among duplicate or variant URLs. Keep canonical tags and sitemap/internal links consistent, especially with query states that do not represent unique content.
+
+**Hinglish:** Canonical URL similar/duplicate addresses ke beech preferred address batata hai. Canonical tag, internal links aur sitemap ko consistent rakho.
 
 <a name="q418"></a>
 
@@ -148,7 +199,9 @@ They identify the preferred address among duplicate or variant URLs. Keep canoni
 
 **Intermediate**
 
-The sitemap advertises relevant public canonical URLs to crawlers. Routes behind authentication, placeholders and parameterized variants do not all deserve entries; maintain verified reachable URLs.
+**English:** The sitemap advertises relevant public canonical URLs to crawlers. Routes behind authentication, placeholders and parameterized variants do not all deserve entries; maintain verified reachable URLs.
+
+**Hinglish:** Sitemap relevant public canonical routes crawler ko advertise karta hai. Private routes, placeholders aur every filter variant list karna zaroori nahi; reachable URLs verify karo.
 
 <a name="q419"></a>
 
@@ -156,7 +209,9 @@ The sitemap advertises relevant public canonical URLs to crawlers. Routes behind
 
 **Scenario**
 
-The client may recreate or materially alter initial DOM/CSS or lack matching transferred data. Inspect hydration diagnostics, asset/style loading and server/client initial content.
+**English:** The client may recreate or materially alter initial DOM/CSS or lack matching transferred data. Inspect hydration diagnostics, asset/style loading and server/client initial content.
+
+**Hinglish:** Hydration start hote waqt flash aaye to server/client initial HTML, transferred data aur stylesheet loading inspect karo. Client recreation ya changed layout probable cause hai.
 
 <a name="q420"></a>
 
@@ -164,7 +219,9 @@ The client may recreate or materially alter initial DOM/CSS or lack matching tra
 
 **Scenario**
 
-Stop shared caching of personalized HTML, invalidate affected caches and investigate the data exposure. Use request-scoped state and strict host/proxy/header trust for SSR; do not reconstruct trusted API destinations from arbitrary request headers. Verify two-account isolation before reenabling affected paths.
+**English:** Stop shared caching of personalized HTML, invalidate affected caches and investigate the data exposure. Use request-scoped state and strict host/proxy/header trust for SSR; do not reconstruct trusted API destinations from arbitrary request headers. Verify two-account isolation before reenabling affected paths.
+
+**Hinglish:** CDN se doosre user ko SSR data mile to shared cache stop/invalidate aur incident investigate karo. Request-scoped state aur validated host/proxy headers use karo; two-account isolation test karo.
 
 <a name="q421"></a>
 
@@ -172,7 +229,9 @@ Stop shared caching of personalized HTML, invalidate affected caches and investi
 
 **Advanced**
 
-It must know when required async render work is complete. Long-running background tasks or incorrect pending-task registration can delay or prevent output; scope necessary work and clean up correctly.
+**English:** It must know when required async render work is complete. Long-running background tasks or incorrect pending-task registration can delay or prevent output; scope necessary work and clean up correctly.
+
+**Hinglish:** SSR serialization se pehle required async render work complete hona chahiye. Never-ending background tasks ya wrong pending-task tracking output block kar sakti hai.
 
 <a name="q422"></a>
 
@@ -180,7 +239,9 @@ It must know when required async render work is complete. Long-running backgroun
 
 **Scenario**
 
-Evaluate runtime SSR, periodic regeneration under the hosting platform, or an interactive refresh UI based on freshness requirements. Do not label build-time output as live server data.
+**English:** Evaluate runtime SSR, periodic regeneration under the hosting platform, or an interactive refresh UI based on freshness requirements. Do not label build-time output as live server data.
+
+**Hinglish:** Prerendered product HTML build-time snapshot hai. Minute-by-minute freshness chahiye to appropriate runtime SSR, periodic generation ya browser data refresh choose karo.
 
 <a name="q423"></a>
 
@@ -188,7 +249,9 @@ Evaluate runtime SSR, periodic regeneration under the hosting platform, or an in
 
 **Advanced**
 
-GitHub Pages serves static assets, including compatible static/prerendered outputs, but not an arbitrary Angular Node SSR process. Host required server rendering/API on an appropriate server platform or use static client functionality honestly.
+**English:** GitHub Pages serves static assets, including compatible static/prerendered outputs, but not an arbitrary Angular Node SSR process. Host required server rendering/API on an appropriate server platform or use static client functionality honestly.
+
+**Hinglish:** GitHub Pages static assets aur compatible prerendered output serve karta hai. Arbitrary Node SSR process/API nahi; server functionality ke liye suitable host choose karo.
 
 <a name="q424"></a>
 
@@ -196,7 +259,9 @@ GitHub Pages serves static assets, including compatible static/prerendered outpu
 
 **Scenario**
 
-Abstract storage behind a platform-aware service, supply safe server behavior and initialize browser-only preferences at the right lifecycle. Avoid changing server-rendered structure unexpectedly during hydration.
+**English:** Abstract storage behind a platform-aware service, supply safe server behavior and initialize browser-only preferences at the right lifecycle. Avoid changing server-rendered structure unexpectedly during hydration.
+
+**Hinglish:** SSR mein localStorage read crash kare to platform-aware service se storage abstract karo. Server fallback do aur browser preference initialize karte waqt initial DOM mismatch avoid karo.
 
 <a name="q425"></a>
 
@@ -204,4 +269,6 @@ Abstract storage behind a platform-aware service, supply safe server behavior an
 
 **Advanced**
 
-Check actual initial HTML for meaningful content, capture hydration diagnostics and verify interactions before/after hydration. Test multiple routes, browser-only integrations, errors, cache isolation and production deployment, not just a local screenshot.
+**English:** Check actual initial HTML for meaningful content, capture hydration diagnostics and verify interactions before/after hydration. Test multiple routes, browser-only integrations, errors, cache isolation and production deployment, not just a local screenshot.
+
+**Hinglish:** SSR migration ke baad actual initial HTML, hydration diagnostics, pre/post hydration events, browser-only widgets aur account cache isolation test karo. Screenshot alone proof nahi.

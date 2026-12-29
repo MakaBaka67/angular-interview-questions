@@ -15,7 +15,8 @@ def readme_groups():
         for i in range(1,len(chunks),5):
             anchor, number, question, level, answer=chunks[i:i+5]
             assert anchor==number
-            items.append((f'Q{number}',question, f"**Level:** {level} · [Topic chapter](questions/{p.name}#q{number})\n\n{answer.strip()}"))
+            body=answer.strip().replace('](../', '](')
+            items.append((f'Q{number}',question, f"**Level:** {level} · [Topic chapter](questions/{p.name}#q{number})\n\n{body}"))
         groups.append((title,items))
     return groups
 

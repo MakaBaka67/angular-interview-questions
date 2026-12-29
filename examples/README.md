@@ -33,7 +33,14 @@ npm test
 
 These examples use fictitious data and do not perform real purchases or requests.
 The browser-facing files compile against Angular 22.3.4 but have not been run as a hosted UI.
-The automated tests exercise 31 cases in the non-DOM Node test harness.
+The automated tests exercise 43 cases in the non-DOM Node test harness.
+
+## Bilingual question companion
+
+- [bilingual-snippets.ts](bilingual-snippets.ts): six Angular 22 examples compiled with strict template checks, including signal input/model, template outlet and exhaustive switch.
+- [bilingual-snippets.test.ts](bilingual-snippets.test.ts): twelve additional deterministic tests of signals, DI, RxJS, reactive forms and HTTP parameters appearing in the bilingual explanations.
+
+These additions supplement the 17 exercise challenges above. An inline partial excerpt is not necessarily a standalone application.
 
 ### Try this next
 

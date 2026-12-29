@@ -10,7 +10,9 @@ Official reading: [directives](https://angular.dev/guide/directives) · [pipes](
 
 **Beginner**
 
-A directive attaches reusable behavior to matching template nodes. A component is a directive with its own template; other directives can change host behavior without supplying a new view.
+**English:** A directive attaches reusable behavior to matching template nodes. A component is a directive with its own template; other directives can change host behavior without supplying a new view.
+
+**Hinglish:** Directive matching template node par reusable behavior attach karti hai. Component bhi directive hai, bas uska apna template hota hai.
 
 <a name="q102"></a>
 
@@ -18,7 +20,9 @@ A directive attaches reusable behavior to matching template nodes. A component i
 
 **Beginner**
 
-It attaches behavior to an existing element or component, for example changing styling or keyboard interaction. It uses a selector and is imported into the consuming template scope.
+**English:** It attaches behavior to an existing element or component, for example changing styling or keyboard interaction. It uses a selector and is imported into the consuming template scope.
+
+**Hinglish:** Attribute directive existing element ya component ko enhance karti hai, jaise keyboard behavior ya styling. Selector match aur consuming template import zaroori hain.
 
 <a name="q103"></a>
 
@@ -26,7 +30,9 @@ It attaches behavior to an existing element or component, for example changing s
 
 **Intermediate**
 
-A structural directive manages embedded views through template/container mechanisms rather than simply modifying an existing host. Modern built-in control-flow blocks are compiler syntax, not custom structural directives.
+**English:** A structural directive manages embedded views through template/container mechanisms rather than simply modifying an existing host. Modern built-in control-flow blocks are compiler syntax, not custom structural directives.
+
+**Hinglish:** Structural directive template/container ke through embedded views manage karti hai; attribute directive existing host ko enhance karti hai. Built-in @if/@for compiler syntax hain.
 
 <a name="q104"></a>
 
@@ -34,7 +40,9 @@ A structural directive manages embedded views through template/container mechani
 
 **Intermediate**
 
-Angular desugars the shorthand into an ng-template with the relevant directive and bindings. Multiple shorthand structural directives cannot share the same host because one shorthand introduces one template.
+**English:** Angular desugars the shorthand into an ng-template with the relevant directive and bindings. Multiple shorthand structural directives cannot share the same host because one shorthand introduces one template.
+
+**Hinglish:** Asterisk shorthand Angular internally ng-template aur directive bindings mein badalta hai. Ek host par multiple structural shorthands se ambiguous template nesting hoti hai; wrapper use karo.
 
 <a name="q105"></a>
 
@@ -42,7 +50,9 @@ Angular desugars the shorthand into an ng-template with the relevant directive a
 
 **Intermediate**
 
-It is the definition of an embedded template that can create views with a context. It is not a direct copy of a live DOM subtree.
+**English:** It is the definition of an embedded template that can create views with a context. It is not a direct copy of a live DOM subtree.
+
+**Hinglish:** TemplateRef embedded template ki definition represent karta hai jo given context ke saath view create kar sakta hai. Ye live DOM node ka clone nahi.
 
 <a name="q106"></a>
 
@@ -50,7 +60,9 @@ It is the definition of an embedded template that can create views with a contex
 
 **Intermediate**
 
-It manages ordered attached views at a container location, allowing creation, insertion, detachment or clearing. It can also create dynamic components within a managed view lifecycle.
+**English:** It manages ordered attached views at a container location, allowing creation, insertion, detachment or clearing. It can also create dynamic components within a managed view lifecycle.
+
+**Hinglish:** ViewContainerRef ordered attached views manage karta hai. Create, insert, detach ya clear kar sakte ho aur managed lifecycle mein dynamic component bhi create hota hai.
 
 <a name="q107"></a>
 
@@ -58,7 +70,9 @@ It manages ordered attached views at a container location, allowing creation, in
 
 **Intermediate**
 
-It groups template constructs without adding an ordinary DOM wrapper. It is useful around template-only control flow, outlets or directives where an extra layout element would be undesirable.
+**English:** It groups template constructs without adding an ordinary DOM wrapper. It is useful around template-only control flow, outlets or directives where an extra layout element would be undesirable.
+
+**Hinglish:** ng-container template constructs group karta hai bina ordinary DOM wrapper add kiye. Outlet aur control-flow ke liye useful jab extra layout element nahi chahiye.
 
 <a name="q108"></a>
 
@@ -66,7 +80,25 @@ It groups template constructs without adding an ordinary DOM wrapper. It is usef
 
 **Intermediate**
 
-They connect directive state to host classes, attributes and properties without imperative DOM updates. This integrates with Angular rendering and improves the declarative behavior contract.
+**English:** They connect directive state to host classes, attributes and properties without imperative DOM updates. This integrates with Angular rendering and improves the declarative behavior contract.
+
+**Hinglish:** Host binding directive state ko host property, attribute ya class se connect karta hai. Imperative DOM manipulation ki jagah declarative rendering maintain hoti hai.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { Directive, input } from '@angular/core';
+
+@Directive({
+  selector:'[appBusy]',
+  host:{'[attr.aria-busy]':'busy()'}
+})
+export class Busy {
+  busy = input(false, {alias:'appBusy'});
+}
+```
+
+**Expected behavior / Samjho:** Applying [appBusy] to a host updates its accessible busy attribute. / Signal input se host attribute declaratively change hota hai. See [compiled directive](../examples/components.ts).
 
 <a name="q109"></a>
 
@@ -74,7 +106,9 @@ They connect directive state to host classes, attributes and properties without 
 
 **Intermediate**
 
-A host listener reacts to a relevant event on the directive/component host and may support documented global event targets. Keep handlers short and ensure cleanup for any independent browser listener.
+**English:** A host listener reacts to a relevant event on the directive/component host and may support documented global event targets. Keep handlers short and ensure cleanup for any independent browser listener.
+
+**Hinglish:** Host listener host event ya documented global event par react karta hai. Short handler rakho aur independent browser listener ka teardown bhi implement karo.
 
 <a name="q110"></a>
 
@@ -82,7 +116,9 @@ A host listener reacts to a relevant event on the directive/component host and m
 
 **Advanced**
 
-Directive composition attaches reusable directive behavior to a component or another directive. Explicitly expose only the composed inputs and outputs you want as part of the host API.
+**English:** Directive composition attaches reusable directive behavior to a component or another directive. Explicitly expose only the composed inputs and outputs you want as part of the host API.
+
+**Hinglish:** Host directives reusable behaviors component/directive par compose karti hain. Consumer contract mein sirf zaroori composed inputs aur outputs explicitly expose karo.
 
 <a name="q111"></a>
 
@@ -90,7 +126,9 @@ Directive composition attaches reusable directive behavior to a component or ano
 
 **Intermediate**
 
-It couples a component to browser implementation and can bypass rendering abstractions. Prefer bindings or public rendering integration; direct DOM access may be justified for APIs such as focus but must account for SSR.
+**English:** It couples a component to browser implementation and can bypass rendering abstractions. Prefer bindings or public rendering integration; direct DOM access may be justified for APIs such as focus but must account for SSR.
+
+**Hinglish:** nativeElement ke through routine styling browser implementation se tightly couple karti hai. Bindings prefer karo; focus jaise direct API mein SSR aur lifecycle ka dhyaan rakho.
 
 <a name="q112"></a>
 
@@ -98,7 +136,9 @@ It couples a component to browser implementation and can bypass rendering abstra
 
 **Intermediate**
 
-It exposes rendering operations such as setting properties and listeners. It is not automatic sanitization and does not make all DOM manipulation safe for SSR or hydration; use declarative templates when possible.
+**English:** It exposes rendering operations such as setting properties and listeners. It is not automatic sanitization and does not make all DOM manipulation safe for SSR or hydration; use declarative templates when possible.
+
+**Hinglish:** Renderer2 property set karna aur listener attach karna jaise rendering operations deta hai. Automatic sanitization ya hydration safety ki guarantee nahi, isliye declarative templates better default hain.
 
 <a name="q113"></a>
 
@@ -106,7 +146,9 @@ It exposes rendering operations such as setting properties and listeners. It is 
 
 **Beginner**
 
-It converts a value for display in the template, for example numbers and dates. It should not secretly change application state or hide expensive side effects.
+**English:** It converts a value for display in the template, for example numbers and dates. It should not secretly change application state or hide expensive side effects.
+
+**Hinglish:** Pipe template mein display value transform karti hai, jaise date/number formatting. Application state silently mutate karna ya network side effect pipe ka kaam nahi.
 
 <a name="q114"></a>
 
@@ -114,7 +156,25 @@ It converts a value for display in the template, for example numbers and dates. 
 
 **Intermediate**
 
-Angular calls a pure pipe when relevant primitive inputs change or object reference inputs change. Mutating an array in place may leave its output unchanged until a new reference is supplied.
+**English:** Angular calls a pure pipe when relevant primitive inputs change or object reference inputs change. Mutating an array in place may leave its output unchanged until a new reference is supplied.
+
+**Hinglish:** Pure pipe primitive value ya object reference badalne par reevaluate hoti hai. Same array mein push karne se purana output reh sakta hai; nayi reference do.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({name: 'initials'})
+export class Initials implements PipeTransform {
+  transform(value: string) {
+    return value.trim().split(/\s+/).slice(0,2)
+      .map(word => word[0]?.toUpperCase() ?? '').join('');
+  }
+}
+```
+
+**Expected behavior / Samjho:** Mohit Decodes becomes MD. A pure pipe reevaluates for changed input values. / Changed input par transformation update hota hai. See [compiled pipe and tests](../examples/components.ts).
 
 <a name="q115"></a>
 
@@ -122,7 +182,9 @@ Angular calls a pure pipe when relevant primitive inputs change or object refere
 
 **Intermediate**
 
-It is eligible for checks even when input references remain unchanged. This can be useful for selected dynamic work, but it may run frequently and should avoid heavy computation or side effects.
+**English:** It is eligible for checks even when input references remain unchanged. This can be useful for selected dynamic work, but it may run frequently and should avoid heavy computation or side effects.
+
+**Hinglish:** Impure pipe unchanged reference ke saath bhi checking mein run ho sakti hai. Frequently execution ka cost hota hai, isliye heavy computation ya side effects se bacho.
 
 <a name="q116"></a>
 
@@ -130,7 +192,9 @@ It is eligible for checks even when input references remain unchanged. This can 
 
 **Beginner**
 
-It accepts a format, timezone and locale options. It changes display representation, not underlying domain state; use explicit timezone policies for cross-region dates.
+**English:** It accepts a format, timezone and locale options. It changes display representation, not underlying domain state; use explicit timezone policies for cross-region dates.
+
+**Hinglish:** DatePipe date ko format, timezone aur locale ke mutabik display karta hai. Original timestamp change nahi hota; cross-region data ka timezone rule explicit rakho.
 
 <a name="q117"></a>
 
@@ -138,7 +202,9 @@ It accepts a format, timezone and locale options. It changes display representat
 
 **Beginner**
 
-Pass the currency code INR and configure the appropriate locale for display conventions. Currency formatting is presentation; use integer minor units or a decimal strategy for financial calculation.
+**English:** Pass the currency code INR and configure the appropriate locale for display conventions. Currency formatting is presentation; use integer minor units or a decimal strategy for financial calculation.
+
+**Hinglish:** CurrencyPipe mein INR code aur suitable locale pass karo. Ye display formatting hai; actual financial calculation ke liye integer paise ya reliable decimal representation use karo.
 
 <a name="q118"></a>
 
@@ -146,7 +212,19 @@ Pass the currency code INR and configure the appropriate locale for display conv
 
 **Intermediate**
 
-It subscribes to an asynchronous value source, updates the view on emitted/resolved values, and releases an observable subscription as appropriate when replaced or destroyed. It does not automatically share independent subscriptions.
+**English:** It subscribes to an asynchronous value source, updates the view on emitted/resolved values, and releases an observable subscription as appropriate when replaced or destroyed. It does not automatically share independent subscriptions.
+
+**Hinglish:** AsyncPipe Observable/Promise value template mein update karta aur replaced/destroyed Observable subscription cleanup karta hai. Alag subscriptions automatic shared request nahi banti.
+
+**Practical example (illustrative excerpt)**
+
+```html
+@if (products$ | async; as products) {
+  <p>Products: {{products.length}}</p>
+}
+```
+
+**Expected behavior / Samjho:** Import AsyncPipe. One template subscription supplies products and is cleaned up with the view. / View destroy par subscription release ho jaati hai.
 
 <a name="q119"></a>
 
@@ -154,7 +232,9 @@ It subscribes to an asynchronous value source, updates the view on emitted/resol
 
 **Intermediate**
 
-Apply small composable transformations when their intermediate types make sense. Avoid complicated chains that hide business logic or duplicate expensive work; derive a view model instead.
+**English:** Apply small composable transformations when their intermediate types make sense. Avoid complicated chains that hide business logic or duplicate expensive work; derive a view model instead.
+
+**Hinglish:** Chhote composable pipes chain karna readable hai agar intermediate types match karein. Complicated business rules aur repeated expensive transformations derived model mein better hain.
 
 <a name="q120"></a>
 
@@ -162,7 +242,9 @@ Apply small composable transformations when their intermediate types make sense.
 
 **Intermediate**
 
-Mutations make rendering behavior depend on evaluation order and can corrupt shared state. Return a new result or use an immutable algorithm, especially under OnPush and signal-based updates.
+**English:** Mutations make rendering behavior depend on evaluation order and can corrupt shared state. Return a new result or use an immutable algorithm, especially under OnPush and signal-based updates.
+
+**Hinglish:** Sort/filter pipe caller-owned array mutate kare to shared state corrupt ho sakti hai. Nayi result array banao, khaaskar OnPush ya signal consumers ke liye.
 
 <a name="q121"></a>
 
@@ -170,7 +252,9 @@ Mutations make rendering behavior depend on evaluation order and can corrupt sha
 
 **Advanced**
 
-Pure pipe execution is intended as a transformation and impure pipes may run often; fetching creates uncontrolled side effects and subscriptions. Own requests explicitly in a service/stream and render results.
+**English:** Pure pipe execution is intended as a transformation and impure pipes may run often; fetching creates uncontrolled side effects and subscriptions. Own requests explicitly in a service/stream and render results.
+
+**Hinglish:** Pipe rendering ke dauran repeat ho sakti hai, isliye remote fetch subscriptions uncontrollable ho jayengi. Request service/stream mein own karo aur result render karo.
 
 <a name="q122"></a>
 
@@ -178,7 +262,9 @@ Pure pipe execution is intended as a transformation and impure pipes may run oft
 
 **Scenario**
 
-Confirm selector matching, template imports and whether input values actually change. Inspect host attributes/classes and test the directive in an isolated host instead of assuming its constructor is never invoked.
+**English:** Confirm selector matching, template imports and whether input values actually change. Inspect host attributes/classes and test the directive in an isolated host instead of assuming its constructor is never invoked.
+
+**Hinglish:** Directive ka effect nahi dikh raha ho to selector, template imports aur input value change verify karo. Host attributes/class inspect karke isolated host test banao.
 
 <a name="q123"></a>
 
@@ -186,7 +272,9 @@ Confirm selector matching, template imports and whether input values actually ch
 
 **Scenario**
 
-Verify input timezone interpretation, locale registration and formatting settings on client/server. An ISO timestamp with explicit offset avoids ambiguous local-time parsing.
+**English:** Verify input timezone interpretation, locale registration and formatting settings on client/server. An ISO timestamp with explicit offset avoids ambiguous local-time parsing.
+
+**Hinglish:** Server aur browser ke date output mismatch mein input timezone, locale registration aur format options check karo. Explicit offset wala ISO timestamp ambiguity kam karta hai.
 
 <a name="q124"></a>
 
@@ -194,7 +282,9 @@ Verify input timezone interpretation, locale registration and formatting setting
 
 **Scenario**
 
-Use a supported directive/CDK API and register termination for pointer interactions. Release global listeners on drag end and destruction and test cancel plus navigation paths.
+**English:** Use a supported directive/CDK API and register termination for pointer interactions. Release global listeners on drag end and destruction and test cancel plus navigation paths.
+
+**Hinglish:** Drag end aur cancellation par global pointer listeners release karo; directive destruction par bhi cleanup hona chahiye. CDK API ya controlled pointer lifecycle use karo.
 
 <a name="q125"></a>
 
@@ -202,4 +292,6 @@ Use a supported directive/CDK API and register termination for pointer interacti
 
 **Advanced**
 
-Use a directive when enhancing behavior of an existing semantic element without imposing layout. Use a component when you need a stable rendered structure and explicit content slots; keep accessibility invariants either way.
+**English:** Use a directive when enhancing behavior of an existing semantic element without imposing layout. Use a component when you need a stable rendered structure and explicit content slots; keep accessibility invariants either way.
+
+**Hinglish:** Existing semantic element ko reusable behavior dena ho to directive fit hai. Stable layout/content aur explicit slots chahiye to component better; accessibility dono mein zaroori hai.

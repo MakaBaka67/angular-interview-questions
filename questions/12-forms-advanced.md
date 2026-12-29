@@ -10,7 +10,22 @@ Official reading: [form-validation](https://angular.dev/guide/forms/form-validat
 
 **Intermediate**
 
-Attach it to the group containing both controls so it can compare current values and report a mismatch error on the group. Avoid imperatively replacing child validation errors that belong to other rules.
+**English:** Attach it to the group containing both controls so it can compare current values and report a mismatch error on the group. Avoid imperatively replacing child validation errors that belong to other rules.
+
+**Hinglish:** Password-confirmation ka validator dono controls ke common FormGroup par rakho. Mismatch group error return karo; child ke unrelated validation errors overwrite mat karo.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { AbstractControl, ValidationErrors } from '@angular/forms';
+export function matchPasswords(control: AbstractControl): ValidationErrors|null {
+  const a = control.get('password')?.value;
+  const b = control.get('confirmation')?.value;
+  return typeof a === 'string' && a === b ? null : {mismatch:true};
+}
+```
+
+**Expected behavior / Samjho:** Register as a group validator; mismatch returns an error object on the group. / Group dono field values compare karta hai. See [compiled/tested registration form](../examples/forms.ts).
 
 <a name="q277"></a>
 
@@ -18,7 +33,9 @@ Attach it to the group containing both controls so it can compare current values
 
 **Intermediate**
 
-Map documented server error keys to relevant controls and show a separate form-level fallback. Clear stale errors when the pertinent value changes and preserve independent client validation.
+**English:** Map documented server error keys to relevant controls and show a separate form-level fallback. Clear stale errors when the pertinent value changes and preserve independent client validation.
+
+**Hinglish:** Backend validation error keys ko matching controls mein map karo aur unknown issue form-level message mein rakho. Value change par stale server error clear karo, client errors preserve karo.
 
 <a name="q278"></a>
 
@@ -26,7 +43,21 @@ Map documented server error keys to relevant controls and show a separate form-l
 
 **Intermediate**
 
-It replaces synchronous validators for that control. To extend existing behavior use addValidators where appropriate, then updateValueAndValidity to recalculate status.
+**English:** It replaces synchronous validators for that control. To extend existing behavior use addValidators where appropriate, then updateValueAndValidity to recalculate status.
+
+**Hinglish:** setValidators existing synchronous rules replace karta hai. Naya rule add karna ho to addValidators aur uske baad updateValueAndValidity call karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { FormControl, Validators } from '@angular/forms';
+const name = new FormControl('ab');
+name.addValidators(Validators.minLength(3));
+name.updateValueAndValidity();
+console.log(name.hasError('minlength'));
+```
+
+**Expected behavior / Samjho:** Output: true. / Naye validator ko recalculate karne ke baad status invalid hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q279"></a>
 
@@ -34,7 +65,9 @@ It replaces synchronous validators for that control. To extend existing behavior
 
 **Intermediate**
 
-Changing the rule set does not automatically guarantee immediate recalculation for every path. Invoke the public method with intentional propagation/emit settings so parent and visible status are refreshed.
+**English:** Changing the rule set does not automatically guarantee immediate recalculation for every path. Invoke the public method with intentional propagation/emit settings so parent and visible status are refreshed.
+
+**Hinglish:** Validator rules runtime par modify karne ke baad current value ka status immediately recalculate karna pad sakta hai. updateValueAndValidity se propagation/emit options consciously select karo.
 
 <a name="q280"></a>
 
@@ -42,7 +75,9 @@ Changing the rule set does not automatically guarantee immediate recalculation f
 
 **Intermediate**
 
-It suppresses configured form change/status emissions during a programmatic update. Use it when synchronizing state to avoid feedback loops, and explicitly verify needed downstream derived state still updates.
+**English:** It suppresses configured form change/status emissions during a programmatic update. Use it when synchronizing state to avoid feedback loops, and explicitly verify needed downstream derived state still updates.
+
+**Hinglish:** emitEvent:false programmatic update ke configured observables suppress karta hai. Synchronization loop avoid kar sakte ho, lekin dependent state ki required update miss na ho.
 
 <a name="q281"></a>
 
@@ -50,7 +85,9 @@ It suppresses configured form change/status emissions during a programmatic upda
 
 **Intermediate**
 
-It limits propagation of a form update to the targeted control temporarily. If batching work, explicitly reconcile parent status/value afterward; otherwise visible aggregate state may be stale.
+**English:** It limits propagation of a form update to the targeted control temporarily. If batching work, explicitly reconcile parent status/value afterward; otherwise visible aggregate state may be stale.
+
+**Hinglish:** onlySelf:true current control par update limit karta hai. Batch changes ke baad parent aggregate value/status explicitly reconcile karo, warna old state dikh sakti hai.
 
 <a name="q282"></a>
 
@@ -58,7 +95,9 @@ It limits propagation of a form update to the targeted control temporarily. If b
 
 **Intermediate**
 
-It bridges Angular form control APIs with a custom UI widget. The component implements value writes, change/touched registration and disabled handling, so the form can own state without knowing widget internals.
+**English:** It bridges Angular form control APIs with a custom UI widget. The component implements value writes, change/touched registration and disabled handling, so the form can own state without knowing widget internals.
+
+**Hinglish:** ControlValueAccessor custom widget ko Angular form contract se connect karta hai. writeValue, change/touched callbacks aur disabled state se form model real source of truth rehta hai.
 
 <a name="q283"></a>
 
@@ -66,7 +105,23 @@ It bridges Angular form control APIs with a custom UI widget. The component impl
 
 **Intermediate**
 
-It updates the widget from the form model without reporting a fresh user-originated change. Calling registered onChange during writeValue can create feedback loops.
+**English:** It updates the widget from the form model without reporting a fresh user-originated change. Calling registered onChange during writeValue can create feedback loops.
+
+**Hinglish:** writeValue form model se widget ko synchronize karta hai. Usi write par onChange trigger karoge to programmatic value ko user edit samajhkar feedback loop ban sakta hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+class ValueAccessorSketch {
+  private changed: (value: number) => void = () => {};
+  value = 0;
+  writeValue(value: number) { this.value = value; }
+  registerOnChange(fn: (value: number) => void) { this.changed = fn; }
+  userSelect(value: number) { this.value = value; this.changed(value); }
+}
+```
+
+**Expected behavior / Samjho:** Model write does not invoke the callback; userSelect does. / Model write aur user event separate rakhe gaye. This is an illustrative subset, not a full CVA.
 
 <a name="q284"></a>
 
@@ -74,7 +129,9 @@ It updates the widget from the form model without reporting a fresh user-origina
 
 **Intermediate**
 
-When the user commits a meaningful control value change according to interaction semantics. Do not invoke it on every external model write or before initialization has established a stable contract.
+**English:** When the user commits a meaningful control value change according to interaction semantics. Do not invoke it on every external model write or before initialization has established a stable contract.
+
+**Hinglish:** onChange tab invoke karo jab user meaningful value change kare. External model se write ya incomplete initialization par callback mat trigger karo.
 
 <a name="q285"></a>
 
@@ -82,7 +139,9 @@ When the user commits a meaningful control value change according to interaction
 
 **Intermediate**
 
-When it has experienced the relevant interaction boundary, commonly blur. Complex multi-element widgets should report touched when focus truly leaves the control, not merely moves inside it.
+**English:** When it has experienced the relevant interaction boundary, commonly blur. Complex multi-element widgets should report touched when focus truly leaves the control, not merely moves inside it.
+
+**Hinglish:** onTouched relevant interaction boundary par report karo, jaise blur. Multi-element widget mein andar focus switch hona whole field se bahar jaane ke barabar nahi.
 
 <a name="q286"></a>
 
@@ -90,7 +149,9 @@ When it has experienced the relevant interaction boundary, commonly blur. Comple
 
 **Intermediate**
 
-It propagates form-disabled status to every actionable widget control. Prevent focus/click interactions as appropriate, preserve accessible state and avoid treating disabled as backend security.
+**English:** It propagates form-disabled status to every actionable widget control. Prevent focus/click interactions as appropriate, preserve accessible state and avoid treating disabled as backend security.
+
+**Hinglish:** setDisabledState se custom widget ki sab actionable controls state match karti hai. Keyboard/pointer activation appropriately block aur accessible disabled state expose karo.
 
 <a name="q287"></a>
 
@@ -98,7 +159,9 @@ It propagates form-disabled status to every actionable widget control. Prevent f
 
 **Intermediate**
 
-Register the custom widget as a multi-provider for the token. Use a reference pattern compatible with class declaration timing and avoid creating a separate instance that is not the rendered control.
+**English:** Register the custom widget as a multi-provider for the token. Use a reference pattern compatible with class declaration timing and avoid creating a separate instance that is not the rendered control.
+
+**Hinglish:** NG_VALUE_ACCESSOR token par custom widget ko multi-provider register karo. useExisting jaisa identity-preserving provider rakho, rendered widget se alag instance create mat karo.
 
 <a name="q288"></a>
 
@@ -106,7 +169,9 @@ Register the custom widget as a multi-provider for the token. Use a reference pa
 
 **Scenario**
 
-Check whether the widget registered and called the current change callback, whether its value accessor token points to the same instance, and whether the model value matches the option representation.
+**English:** Check whether the widget registered and called the current change callback, whether its value accessor token points to the same instance, and whether the model value matches the option representation.
+
+**Hinglish:** Custom select ka displayed value model mein null hai to registered change callback aur provider instance check karo. Option/value representation bhi form model se match honi chahiye.
 
 <a name="q289"></a>
 
@@ -114,7 +179,9 @@ Check whether the widget registered and called the current change callback, whet
 
 **Scenario**
 
-writeValue may be emitting a change or the host plus child click handlers both toggle. Separate external writes from user events and test click and keyboard paths.
+**English:** writeValue may be emitting a change or the host plus child click handlers both toggle. Separate external writes from user events and test click and keyboard paths.
+
+**Hinglish:** Initial write pe checkbox double-toggle ho raha hai to writeValue mein onChange ya duplicate host/child click handlers dekho. Model writes aur user events separate karo.
 
 <a name="q290"></a>
 
@@ -122,7 +189,9 @@ writeValue may be emitting a change or the host plus child click handlers both t
 
 **Intermediate**
 
-A short debounce can avoid issuing requests for every character typed. Ensure the validator evaluates the intended committed value and old responses cannot overwrite newer validation states.
+**English:** A short debounce can avoid issuing requests for every character typed. Ensure the validator evaluates the intended committed value and old responses cannot overwrite newer validation states.
+
+**Hinglish:** Availability check ko short debounce karne se har typing character par network request nahi hogi. Intended current value validate karo aur stale responses discard karo.
 
 <a name="q291"></a>
 
@@ -130,7 +199,9 @@ A short debounce can avoid issuing requests for every character typed. Ensure th
 
 **Scenario**
 
-Verify that the observable or promise yields a validation result and terminates according to the form contract. Mock offline or timeout cases and show an appropriate retry/error message.
+**English:** Verify that the observable or promise yields a validation result and terminates according to the form contract. Mock offline or timeout cases and show an appropriate retry/error message.
+
+**Hinglish:** Pending forever ho to async validator actual validation result emit/resolve aur complete kar raha hai ya nahi test karo. Offline/timeout behavior bhi meaningful message de.
 
 <a name="q292"></a>
 
@@ -138,7 +209,9 @@ Verify that the observable or promise yields a validation result and terminates 
 
 **Intermediate**
 
-They offer a model-driven form approach based on signals and a field/schema model rather than traditional FormControl composition. Signal Forms are stable starting with Angular 22; use the exact installed version documentation when adopting or migrating them.
+**English:** They offer a model-driven form approach based on signals and a field/schema model rather than traditional FormControl composition. Signal Forms are stable starting with Angular 22; use the exact installed version documentation when adopting or migrating them.
+
+**Hinglish:** Signal Forms Angular 22 se stable model-driven approach hai, writable signal aur field/schema se form state model karti hai. Traditional FormControl tree se API alag hai.
 
 <a name="q293"></a>
 
@@ -146,7 +219,9 @@ They offer a model-driven form approach based on signals and a field/schema mode
 
 **Advanced**
 
-Start with a contained form, verify current compatibility and feature stability, map value/validation/interaction contracts and rerun tests. Keep existing reactive forms where integrations or migration cost outweigh benefits.
+**English:** Start with a contained form, verify current compatibility and feature stability, map value/validation/interaction contracts and rerun tests. Keep existing reactive forms where integrations or migration cost outweigh benefits.
+
+**Hinglish:** Reactive Forms se Signal Forms migration ek contained form se start karo. Validation/interaction contracts map karo aur existing integration tests rerun karo; sab forms migrate karna mandatory nahi.
 
 <a name="q294"></a>
 
@@ -154,7 +229,9 @@ Start with a contained form, verify current compatibility and feature stability,
 
 **Intermediate**
 
-It centralizes declarative validation and relationships based on the model. In whichever forms approach is used, distinguish client UX validation from server authorization and enforce server business rules independently.
+**English:** It centralizes declarative validation and relationships based on the model. In whichever forms approach is used, distinguish client UX validation from server authorization and enforce server business rules independently.
+
+**Hinglish:** Schema model-based validation aur field relationships ek jagah define karta hai. Client validation UX improve karti hai, server business rule aur authorization ka replacement nahi.
 
 <a name="q295"></a>
 
@@ -162,7 +239,9 @@ It centralizes declarative validation and relationships based on the model. In w
 
 **Scenario**
 
-Keep durable form/model state in a parent or feature service and render step-specific views. Decide whether hidden controls validate immediately and ensure navigation preserves expected data and focus behavior.
+**English:** Keep durable form/model state in a parent or feature service and render step-specific views. Decide whether hidden controls validate immediately and ensure navigation preserves expected data and focus behavior.
+
+**Hinglish:** Multi-step registration mein durable state parent/feature service mein rakho. Hidden steps ki validation policy define karo; navigation par field values aur focus preserve hone chahiye.
 
 <a name="q296"></a>
 
@@ -170,7 +249,9 @@ Keep durable form/model state in a parent or feature service and render step-spe
 
 **Scenario**
 
-Create a separate draft representation and validation policy, including version and expiry. Do not use the final submission's strict validator to reject every draft; server still validates draft safety and permissions.
+**English:** Create a separate draft representation and validation policy, including version and expiry. Do not use the final submission's strict validator to reject every draft; server still validates draft safety and permissions.
+
+**Hinglish:** Draft incomplete record ho sakta hai, isliye final-submit validator same tarah apply mat karo. Version/expiry aur server-side safe draft permission policy separate banao.
 
 <a name="q297"></a>
 
@@ -178,7 +259,9 @@ Create a separate draft representation and validation policy, including version 
 
 **Advanced**
 
-Use a discriminated schema for question variants, instantiate appropriate typed controls, and map validation and view components by variant. Validate schema received from a remote server before using it.
+**English:** Use a discriminated schema for question variants, instantiate appropriate typed controls, and map validation and view components by variant. Validate schema received from a remote server before using it.
+
+**Hinglish:** Dynamic questionnaire mein discriminated question schema se typed control aur widget select karo. Remote schema ko runtime validate karo, unchecked data se arbitrary UI behavior mat banao.
 
 <a name="q298"></a>
 
@@ -186,7 +269,9 @@ Use a discriminated schema for question variants, instantiate appropriate typed 
 
 **Scenario**
 
-Browser accept and MIME metadata are only hints. Validate upload size/content on the server, isolate storage and reject unauthorized files; expose useful client validation without treating it as a security boundary.
+**English:** Browser accept and MIME metadata are only hints. Validate upload size/content on the server, isolate storage and reject unauthorized files; expose useful client validation without treating it as a security boundary.
+
+**Hinglish:** File picker accept aur MIME metadata security guarantee nahi. Server par actual content/size validate, storage isolate aur unauthorized upload reject karo.
 
 <a name="q299"></a>
 
@@ -194,7 +279,9 @@ Browser accept and MIME metadata are only hints. Validate upload size/content on
 
 **Scenario**
 
-Connect relevant input and error text with labels and aria-describedby, mark invalid state when appropriate, and use restrained live announcements. Test actual keyboard focus and screen reader behavior.
+**English:** Connect relevant input and error text with labels and aria-describedby, mark invalid state when appropriate, and use restrained live announcements. Test actual keyboard focus and screen reader behavior.
+
+**Hinglish:** Screen reader validation announce nahi kar raha ho to label, aria-describedby, relevant aria-invalid aur concise live announcement configure karo. Keyboard focus bhi test karo.
 
 <a name="q300"></a>
 
@@ -202,4 +289,6 @@ Connect relevant input and error text with labels and aria-describedby, mark inv
 
 **Advanced**
 
-Track a meaningful saved-versus-current state and integrate a CanDeactivate confirmation where useful. Include browser-leave considerations and persist safe drafts where appropriate; do not rely on dirty alone for complex editing histories.
+**English:** Track a meaningful saved-versus-current state and integrate a CanDeactivate confirmation where useful. Include browser-leave considerations and persist safe drafts where appropriate; do not rely on dirty alone for complex editing histories.
+
+**Hinglish:** Saved/current state comparison se unsaved edits identify karo aur CanDeactivate confirmation use kar sakte ho. Browser leave aur safe draft restore consider karo, dirty flag alone enough nahi.

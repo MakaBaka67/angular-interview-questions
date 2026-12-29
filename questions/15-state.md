@@ -10,7 +10,9 @@ Official reading: [signals](https://angular.dev/guide/signals) · [hierarchical-
 
 **Beginner**
 
-State owned by one view, such as open/closed or selected tab. Keep it close to the view unless multiple features need a durable shared source.
+**English:** State owned by one view, such as open/closed or selected tab. Keep it close to the view unless multiple features need a durable shared source.
+
+**Hinglish:** Local state ek specific view ka data hai jaise active tab/dialog. Shared need na ho to global store mein unnecessary move mat karo.
 
 <a name="q352"></a>
 
@@ -18,7 +20,9 @@ State owned by one view, such as open/closed or selected tab. Keep it close to t
 
 **Intermediate**
 
-Application state represents client behavior and selected UI values; server state is an externally authoritative resource with freshness and synchronization requirements. Avoid treating every remote response as an indefinitely valid local truth.
+**English:** Application state represents client behavior and selected UI values; server state is an externally authoritative resource with freshness and synchronization requirements. Avoid treating every remote response as an indefinitely valid local truth.
+
+**Hinglish:** Client application state UI behavior decide karti hai; server state external authoritative resource hai. Remote data ke liye freshness aur sync rule define karo.
 
 <a name="q353"></a>
 
@@ -26,7 +30,25 @@ Application state represents client behavior and selected UI values; server stat
 
 **Intermediate**
 
-An injectable service privately owns state and exposes read-only signals/observables with intention-revealing methods. Scope the service according to its ownership and ensure consumers cannot mutate state references unexpectedly.
+**English:** An injectable service privately owns state and exposes read-only signals/observables with intention-revealing methods. Scope the service according to its ownership and ensure consumers cannot mutate state references unexpectedly.
+
+**Hinglish:** Service store privately signal/Observable state own karta hai aur read-only state plus explicit update methods expose karta hai. Provider scope ownership ke according choose karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { Injectable, signal } from '@angular/core';
+@Injectable()
+export class FavoritesStore {
+  private readonly ids = signal<readonly string[]>([]);
+  readonly favorites = this.ids.asReadonly();
+  add(id: string) {
+    this.ids.update(ids => ids.includes(id)?ids:[...ids,id]);
+  }
+}
+```
+
+**Expected behavior / Samjho:** The owner updates IDs; consumers only read the exposed signal. / Store ownership clear hai aur duplicate ID add nahi hoti.
 
 <a name="q354"></a>
 
@@ -34,7 +56,9 @@ An injectable service privately owns state and exposes read-only signals/observa
 
 **Intermediate**
 
-It stores entities by stable IDs with explicit ordering/relationships elsewhere. It simplifies updates and reduces inconsistent duplicate copies, but may be overkill for small view models.
+**English:** It stores entities by stable IDs with explicit ordering/relationships elsewhere. It simplifies updates and reduces inconsistent duplicate copies, but may be overkill for small view models.
+
+**Hinglish:** Normalized state entities ko ID se map karti hai, ordering/relations separate rakh sakte hain. Duplicate data aur inconsistent updates kam hote hain, small view ke liye overkill bhi ho sakta hai.
 
 <a name="q355"></a>
 
@@ -42,7 +66,9 @@ It stores entities by stable IDs with explicit ordering/relationships elsewhere.
 
 **Intermediate**
 
-Derived state can be recomputed from authoritative values, reducing duplicate updates and synchronization mistakes. Persist only independent facts or intentional user choices.
+**English:** Derived state can be recomputed from authoritative values, reducing duplicate updates and synchronization mistakes. Persist only independent facts or intentional user choices.
+
+**Hinglish:** Derived state authoritative values se calculate ho sakti hai. Use separately store karne se two sources sync karne padenge; independent facts hi store karo.
 
 <a name="q356"></a>
 
@@ -50,7 +76,9 @@ Derived state can be recomputed from authoritative values, reducing duplicate up
 
 **Intermediate**
 
-They describe valid changes from one state to another in response to actions or events. Explicit transition rules make loading, success, failure and cancellation behavior easier to test.
+**English:** They describe valid changes from one state to another in response to actions or events. Explicit transition rules make loading, success, failure and cancellation behavior easier to test.
+
+**Hinglish:** State transitions specify karte hain action/event ke response mein kaunsa next state valid hai. Loading, success, failure aur cancellation tests clear ho jaate hain.
 
 <a name="q357"></a>
 
@@ -58,7 +86,9 @@ They describe valid changes from one state to another in response to actions or 
 
 **Intermediate**
 
-It represents deterministic state updates as pure functions given previous state and actions. This suits complex inspectable workflows; simply changing a single input might not warrant reducer infrastructure.
+**English:** It represents deterministic state updates as pure functions given previous state and actions. This suits complex inspectable workflows; simply changing a single input might not warrant reducer infrastructure.
+
+**Hinglish:** Reducer previous state aur action se deterministic nayi state return karne wala pure function hai. Complex inspectable workflows ke liye useful, simple flag ke liye unnecessary.
 
 <a name="q358"></a>
 
@@ -66,7 +96,9 @@ It represents deterministic state updates as pure functions given previous state
 
 **Intermediate**
 
-Actions express domain events or intentions, reducers compute state changes, selectors derive values and effects coordinate side effects. Treat action payloads as explicit contracts; don't hide side effects in reducers.
+**English:** Actions express domain events or intentions, reducers compute state changes, selectors derive values and effects coordinate side effects. Treat action payloads as explicit contracts; don't hide side effects in reducers.
+
+**Hinglish:** NgRx Store actions events/intent represent karte hain, reducers state update, selectors derive aur effects side effects coordinate karte hain. Reducer pure rakho.
 
 <a name="q359"></a>
 
@@ -74,7 +106,9 @@ Actions express domain events or intentions, reducers compute state changes, sel
 
 **Intermediate**
 
-A selector obtains a specific or derived part of state, often memoized depending on the library API. It reduces coupling between components and state shape and should remain pure.
+**English:** A selector obtains a specific or derived part of state, often memoized depending on the library API. It reduces coupling between components and state shape and should remain pure.
+
+**Hinglish:** Selector state ka particular portion ya derived result expose karta hai, API ke mutabik memoized bhi ho sakta hai. View ko internal state shape se decouple rakho.
 
 <a name="q360"></a>
 
@@ -82,7 +116,9 @@ A selector obtains a specific or derived part of state, often memoized depending
 
 **Intermediate**
 
-It observes relevant events and coordinates external work, often producing further actions. Keep concurrency/operator choice aligned to domain semantics and map failures without terminating long-lived processing.
+**English:** It observes relevant events and coordinates external work, often producing further actions. Keep concurrency/operator choice aligned to domain semantics and map failures without terminating long-lived processing.
+
+**Hinglish:** NgRx effect relevant actions/streams observe karke external work aur next action coordinate karta hai. Error handling aisi ho ki long-lived pipeline terminate na ho.
 
 <a name="q361"></a>
 
@@ -90,7 +126,9 @@ It observes relevant events and coordinates external work, often producing furth
 
 **Intermediate**
 
-When feature state benefits from signal-based derived values and encapsulated update methods without a full global action store. Choose based on debugging, team conventions, lifecycle and complexity.
+**English:** When feature state benefits from signal-based derived values and encapsulated update methods without a full global action store. Choose based on debugging, team conventions, lifecycle and complexity.
+
+**Hinglish:** Feature ko signal-based derived state aur encapsulated updates chahiye to signal store useful hai. Global action store choose karne se pehle scale/team/debugging needs compare karo.
 
 <a name="q362"></a>
 
@@ -98,7 +136,9 @@ When feature state benefits from signal-based derived values and encapsulated up
 
 **Intermediate**
 
-Server data may change outside the current client. Define TTL/revalidation, invalidation after writes, scope by user and error behavior to avoid presenting stale state as current.
+**English:** Server data may change outside the current client. Define TTL/revalidation, invalidation after writes, scope by user and error behavior to avoid presenting stale state as current.
+
+**Hinglish:** API cache mein freshness TTL/revalidation aur mutation ke baad invalidation define karo. User scope aur error behavior bhi important, stale data ko current na batao.
 
 <a name="q363"></a>
 
@@ -106,7 +146,9 @@ Server data may change outside the current client. Define TTL/revalidation, inva
 
 **Intermediate**
 
-The UI applies an expected change before the server confirms it, then reconciles with the outcome. Include rollback or conflict recovery and preserve authoritative server versions where needed.
+**English:** The UI applies an expected change before the server confirms it, then reconciles with the outcome. Include rollback or conflict recovery and preserve authoritative server versions where needed.
+
+**Hinglish:** Optimistic UI server confirmation ke pehle expected change dikhati hai. Failure par rollback/conflict recovery aur authoritative server revision reconcile karna zaroori hai.
 
 <a name="q364"></a>
 
@@ -114,7 +156,9 @@ The UI applies an expected change before the server confirms it, then reconciles
 
 **Advanced**
 
-Consider backend revision/ETag checks and a deliberate conflict resolution policy. Browser communication may notify UI but cannot be the authoritative consistency mechanism for shared server records.
+**English:** Consider backend revision/ETag checks and a deliberate conflict resolution policy. Browser communication may notify UI but cannot be the authoritative consistency mechanism for shared server records.
+
+**Hinglish:** Do tabs same record edit karein to backend revision/ETag check se conflict manage karo. Browser messaging UI notify kar sakti hai, server data consistency enforce nahi.
 
 <a name="q365"></a>
 
@@ -122,7 +166,9 @@ Consider backend revision/ETag checks and a deliberate conflict resolution polic
 
 **Intermediate**
 
-It offers a stable feature-facing API that hides details of underlying state or API orchestration. It helps separate views from implementation, provided it does not become an unstructured global service.
+**English:** It offers a stable feature-facing API that hides details of underlying state or API orchestration. It helps separate views from implementation, provided it does not become an unstructured global service.
+
+**Hinglish:** Facade feature ka stable API deta hai, underlying store/HTTP decisions hide karta hai. Ye useful boundary hai, har unrelated operation ka global junk service nahi.
 
 <a name="q366"></a>
 
@@ -130,7 +176,9 @@ It offers a stable feature-facing API that hides details of underlying state or 
 
 **Intermediate**
 
-Presentation components focus on view rendering and user interaction through inputs/outputs; containers coordinate data and feature state. The distinction is a guideline, not a mandatory component hierarchy.
+**English:** Presentation components focus on view rendering and user interaction through inputs/outputs; containers coordinate data and feature state. The distinction is a guideline, not a mandatory component hierarchy.
+
+**Hinglish:** Presentation component view aur inputs/outputs par focus karta hai, container fetch/orchestration/state own karta hai. Ye design guideline hai, forced hierarchy nahi.
 
 <a name="q367"></a>
 
@@ -138,7 +186,9 @@ Presentation components focus on view rendering and user interaction through inp
 
 **Intermediate**
 
-When state changes navigation meaning or should survive reload/bookmark/share, such as a selected product, search or filters. Temporary dialog motion or secret data usually should not be stored in URLs.
+**English:** When state changes navigation meaning or should survive reload/bookmark/share, such as a selected product, search or filters. Temporary dialog motion or secret data usually should not be stored in URLs.
+
+**Hinglish:** State bookmark/share/reload hone layak navigation meaning rakhti hai to URL params use karo. Temporary animation aur confidential data URL mein store mat karo.
 
 <a name="q368"></a>
 
@@ -146,7 +196,9 @@ When state changes navigation meaning or should survive reload/bookmark/share, s
 
 **Intermediate**
 
-It can retain non-sensitive preferences or drafts on a device. Validate/version stored data and handle storage failure; avoid privileged credentials and private data that attackers/scripts or other local users could access.
+**English:** It can retain non-sensitive preferences or drafts on a device. Validate/version stored data and handle storage failure; avoid privileged credentials and private data that attackers/scripts or other local users could access.
+
+**Hinglish:** localStorage non-sensitive preference ya suitable draft retain kar sakta hai. Stored values validate/version karo, storage failure handle aur privileged secrets/private data avoid karo.
 
 <a name="q369"></a>
 
@@ -154,7 +206,9 @@ It can retain non-sensitive preferences or drafts on a device. Validate/version 
 
 **Advanced**
 
-Old serialized shapes, cross-account leakage, unbounded storage and sensitive data exposure can all outlive app releases. Use versioned allowlists, migrations and account isolation, and respect consent policies.
+**English:** Old serialized shapes, cross-account leakage, unbounded storage and sensitive data exposure can all outlive app releases. Use versioned allowlists, migrations and account isolation, and respect consent policies.
+
+**Hinglish:** Persisted store old shape, cross-account leakage, storage overflow aur sensitive exposure la sakta hai. Versioned allowlist, account isolation, migrations aur consent rules implement karo.
 
 <a name="q370"></a>
 
@@ -162,7 +216,9 @@ Old serialized shapes, cross-account leakage, unbounded storage and sensitive da
 
 **Scenario**
 
-Represent loading per feature/action or maintain an explicit request counter. Use selectors to compute a global busy view rather than letting competing requests blindly toggle a single boolean.
+**English:** Represent loading per feature/action or maintain an explicit request counter. Use selectors to compute a global busy view rather than letting competing requests blindly toggle a single boolean.
+
+**Hinglish:** Do features global loading flag ko separately toggle karein to race aayegi. Per-feature/action status ya counter rakho aur global busy selector se derive karo.
 
 <a name="q371"></a>
 
@@ -170,7 +226,9 @@ Represent loading per feature/action or maintain an explicit request counter. Us
 
 **Scenario**
 
-Have both consumers derive from one appropriately scoped state owner; write through an explicit feature operation and reconcile server responses. Do not maintain two unrelated copies of the unread count.
+**English:** Have both consumers derive from one appropriately scoped state owner; write through an explicit feature operation and reconcile server responses. Do not maintain two unrelated copies of the unread count.
+
+**Hinglish:** Modal message read kare lekin badge stale ho to unread count ka one source of truth banao. State owner update kare aur server result reconcile karo.
 
 <a name="q372"></a>
 
@@ -178,7 +236,9 @@ Have both consumers derive from one appropriately scoped state owner; write thro
 
 **Advanced**
 
-Remove or mark the entity according to domain rules, update related indexes/selections atomically, and define how missing references render safely. Use server transactions where cross-resource consistency requires them.
+**English:** Remove or mark the entity according to domain rules, update related indexes/selections atomically, and define how missing references render safely. Use server transactions where cross-resource consistency requires them.
+
+**Hinglish:** Entity deletion par domain rule se entity aur related indexes/selection update karo. Missing reference safe render karo aur server cross-resource consistency transaction se maintain kare.
 
 <a name="q373"></a>
 
@@ -186,7 +246,9 @@ Remove or mark the entity according to domain rules, update related indexes/sele
 
 **Scenario**
 
-Display pending or acknowledged state, reconcile with revisions and retry/revalidate within a bounded policy. Avoid misleading users into thinking a write failed solely because one subsequent read lagged.
+**English:** Display pending or acknowledged state, reconcile with revisions and retry/revalidate within a bounded policy. Avoid misleading users into thinking a write failed solely because one subsequent read lagged.
+
+**Hinglish:** Eventually consistent backend mein write acknowledgement ke baad read temporarily old ho sakta hai. Pending/acknowledged state show karo aur bounded revalidation/revision comparison use karo.
 
 <a name="q374"></a>
 
@@ -194,7 +256,9 @@ Display pending or acknowledged state, reconcile with revisions and retry/revali
 
 **Advanced**
 
-Choose the simplest ownership suitable for the feature. Compare scale, concurrency/debugging, testing, ecosystem needs and team conventions rather than declaring a global store always necessary.
+**English:** Choose the simplest ownership suitable for the feature. Compare scale, concurrency/debugging, testing, ecosystem needs and team conventions rather than declaring a global store always necessary.
+
+**Hinglish:** NgRx, shared signals aur component state compare karte waqt ownership/scale, concurrency, debugging aur team conventions dekho. Har simple feature ko global store nahi chahiye.
 
 <a name="q375"></a>
 
@@ -202,4 +266,6 @@ Choose the simplest ownership suitable for the feature. Compare scale, concurren
 
 **Scenario**
 
-Inspect provider scope and cache identity, and reset/partition identity-dependent state across changes. Verify navigation, logout and old in-flight response isolation.
+**English:** Inspect provider scope and cache identity, and reset/partition identity-dependent state across changes. Verify navigation, logout and old in-flight response isolation.
+
+**Hinglish:** Route service old account data retain kar rahi hai to provider lifetime/cache identity inspect karo. Identity switch par partition/reset aur late response isolation test karo.

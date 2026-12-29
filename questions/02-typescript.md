@@ -10,7 +10,9 @@ Official reading: [everyday-types.html](https://www.typescriptlang.org/docs/hand
 
 **Beginner**
 
-It checks types before execution and supplies editor information. It does not validate network responses at runtime; use runtime checks when crossing external boundaries.
+**English:** It checks types before execution and supplies editor information. It does not validate network responses at runtime; use runtime checks when crossing external boundaries.
+
+**Hinglish:** TypeScript code chalne se pehle type errors pakadta aur autocomplete deta hai. API se aaya JSON runtime par validate karna alag kaam hai.
 
 <a name="q027"></a>
 
@@ -18,7 +20,9 @@ It checks types before execution and supplies editor information. It does not va
 
 **Beginner**
 
-It requires code to handle the possibility of null and undefined, preventing accidental dereferences. In Angular templates, optional chaining or conditional branches can narrow unavailable data before display.
+**English:** It requires code to handle the possibility of null and undefined, preventing accidental dereferences. In Angular templates, optional chaining or conditional branches can narrow unavailable data before display.
+
+**Hinglish:** strictNullChecks compiler ko null aur undefined ignore nahi karne deta. Template mein guarded branch ya optional chaining se missing data safely handle karo.
 
 <a name="q028"></a>
 
@@ -26,7 +30,9 @@ It requires code to handle the possibility of null and undefined, preventing acc
 
 **Beginner**
 
-Interfaces describe object contracts and can merge declarations, while type aliases can express unions, tuples and conditional types. Both disappear at runtime, unlike classes and runtime values.
+**English:** Interfaces describe object contracts and can merge declarations, while type aliases can express unions, tuples and conditional types. Both disappear at runtime, unlike classes and runtime values.
+
+**Hinglish:** Interface object contract batata hai aur declaration merging kar sakta hai. Type alias unions, tuples aur conditional types bhi express karta hai; dono runtime se erase hote hain.
 
 <a name="q029"></a>
 
@@ -34,7 +40,24 @@ Interfaces describe object contracts and can merge declarations, while type alia
 
 **Intermediate**
 
-Interfaces are erased from JavaScript output, so an injector has no runtime token for them. Use an InjectionToken typed with that interface and configure a provider value or factory.
+**English:** Interfaces are erased from JavaScript output, so an injector has no runtime token for them. Use an InjectionToken typed with that interface and configure a provider value or factory.
+
+**Hinglish:** DI ko real runtime token chahiye, lekin interface compiled JS mein nahi hota. Interface se typed InjectionToken banao aur uska value ya factory provider register karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { inject, InjectionToken } from '@angular/core';
+export interface Config { apiOrigin: string }
+export const CONFIG = new InjectionToken<Config>('CONFIG');
+export const providers = [
+  { provide: CONFIG, useValue: {apiOrigin: 'https://api.example.invalid'} }
+];
+// Within an injection context:
+const origin = inject(CONFIG).apiOrigin;
+```
+
+**Expected behavior / Samjho:** origin is the configured URL even though Config disappears at runtime. / Interface erased hai, token runtime identity deta hai.
 
 <a name="q030"></a>
 
@@ -42,7 +65,9 @@ Interfaces are erased from JavaScript output, so an injector has no runtime toke
 
 **Beginner**
 
-They keep relationships between input and output types while enabling reuse. A generic data service can return a typed observable rather than casting every response to any.
+**English:** They keep relationships between input and output types while enabling reuse. A generic data service can return a typed observable rather than casting every response to any.
+
+**Hinglish:** Generics input-output types ka relation preserve karte hain. Generic service typed Observable de sakti hai bina har response ko any cast kiye.
 
 <a name="q031"></a>
 
@@ -50,7 +75,26 @@ They keep relationships between input and output types while enabling reuse. A g
 
 **Intermediate**
 
-It combines variants with a shared literal property, enabling safe narrowing. Represent loading, success and failure as tagged states so the view cannot confuse missing data with a real empty value.
+**English:** It combines variants with a shared literal property, enabling safe narrowing. Represent loading, success and failure as tagged states so the view cannot confuse missing data with a real empty value.
+
+**Hinglish:** Discriminated union mein har variant ka common literal tag hota hai. Loading, success aur failure ko alag states rakhoge to impossible UI combinations kam honge.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+type RequestState =
+  | { kind: 'loading' }
+  | { kind: 'success'; items: string[] }
+  | { kind: 'error'; message: string };
+
+function label(s: RequestState) {
+  if (s.kind === 'success') return s.items.join(', ');
+  if (s.kind === 'error') return s.message;
+  return 'Loading...';
+}
+```
+
+**Expected behavior / Samjho:** Each branch narrows its fields; label({kind:'success',items:['Angular']}) returns Angular. / Success state mein compiler items ko valid samajhta hai.
 
 <a name="q032"></a>
 
@@ -58,7 +102,9 @@ It combines variants with a shared literal property, enabling safe narrowing. Re
 
 **Intermediate**
 
-Use a predicate or schema parser at the API boundary to validate unknown data, then expose a properly narrowed domain object. HttpClient generic parameters describe expected data but do not change incoming JSON.
+**English:** Use a predicate or schema parser at the API boundary to validate unknown data, then expose a properly narrowed domain object. HttpClient generic parameters describe expected data but do not change incoming JSON.
+
+**Hinglish:** HTTP generic expected shape batata hai, guarantee nahi deta. Pehle unknown response ko predicate/schema se verify karo, phir domain type ke saath use karo.
 
 <a name="q033"></a>
 
@@ -66,7 +112,9 @@ Use a predicate or schema parser at the API boundary to validate unknown data, t
 
 **Beginner**
 
-any suppresses type checking; unknown permits storage but requires narrowing before unsafe operations. Use unknown for untrusted responses, errors and external values before validating their shape.
+**English:** any suppresses type checking; unknown permits storage but requires narrowing before unsafe operations. Use unknown for untrusted responses, errors and external values before validating their shape.
+
+**Hinglish:** any type checking bypass karta hai, unknown ke saath operation karne se pehle narrowing karni padti hai. External input aur error ke liye unknown safer starting point hai.
 
 <a name="q034"></a>
 
@@ -74,7 +122,9 @@ any suppresses type checking; unknown permits storage but requires narrowing bef
 
 **Intermediate**
 
-Readonly prevents type-checked reassignment of a property, encouraging immutable updates. It does not deep-freeze objects at runtime; when producing a changed list, send a new reference.
+**English:** Readonly prevents type-checked reassignment of a property, encouraging immutable updates. It does not deep-freeze objects at runtime; when producing a changed list, send a new reference.
+
+**Hinglish:** readonly property ko TS mein reassign karna rokta hai, par nested object freeze nahi karta. OnPush ke liye badla hua object/list nayi reference se bhejo.
 
 <a name="q035"></a>
 
@@ -82,7 +132,9 @@ Readonly prevents type-checked reassignment of a property, encouraging immutable
 
 **Intermediate**
 
-The postfix exclamation tells the compiler to assume a nullable value exists without checking it. It can hide lifecycle assumptions or invalid data; prefer guarded access, required inputs or well-defined initialization.
+**English:** The postfix exclamation tells the compiler to assume a nullable value exists without checking it. It can hide lifecycle assumptions or invalid data; prefer guarded access, required inputs or well-defined initialization.
+
+**Hinglish:** Non-null assertion compiler ko chup kara deta hai, runtime value check nahi karta. Missing input ya lifecycle timing ko guard, required input ya proper initialization se fix karo.
 
 <a name="q036"></a>
 
@@ -90,7 +142,21 @@ The postfix exclamation tells the compiler to assume a nullable value exists wit
 
 **Intermediate**
 
-It verifies a literal against a target shape while retaining narrower inferred types where possible. It is useful for configuration maps and route data to catch misspelled keys without broad assertions.
+**English:** It verifies a literal against a target shape while retaining narrower inferred types where possible. It is useful for configuration maps and route data to catch misspelled keys without broad assertions.
+
+**Hinglish:** satisfies kisi literal ko expected shape ke against check karta hai, par useful inferred specific types rakhta hai. Route configuration mein spelling errors pakadne mein madad milti hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+type Status = 'pending' | 'done';
+const labels = {
+  pending: 'Waiting',
+  done: 'Ready'
+} satisfies Record<Status, string>;
+```
+
+**Expected behavior / Samjho:** Removing done produces a type error; this catches an incomplete mapping. / Missing key compile time par pakdi jaati hai.
 
 <a name="q037"></a>
 
@@ -98,7 +164,9 @@ It verifies a literal against a target shape while retaining narrower inferred t
 
 **Intermediate**
 
-Partial makes all top-level properties optional; Required removes their optional markers. Neither performs runtime validation nor applies recursively to nested objects by default.
+**English:** Partial makes all top-level properties optional; Required removes their optional markers. Neither performs runtime validation nor applies recursively to nested objects by default.
+
+**Hinglish:** Partial top-level properties optional karta hai, Required optional markers hatata hai. Nested object par automatic recursive rule nahi lagta aur runtime validation bhi nahi hoti.
 
 <a name="q038"></a>
 
@@ -106,7 +174,9 @@ Partial makes all top-level properties optional; Required removes their optional
 
 **Intermediate**
 
-Pick creates a subset of properties at the type level, documenting the minimum data a view needs. This reduces coupling and accidental access, although it does not remove actual extra runtime properties by itself.
+**English:** Pick creates a subset of properties at the type level, documenting the minimum data a view needs. This reduces coupling and accidental access, although it does not remove actual extra runtime properties by itself.
+
+**Hinglish:** Pick domain type se required fields ka contract banata hai. View ko poore model se couple karne ki zaroorat nahi; actual JS object ke extra fields khud nahi hatte.
 
 <a name="q039"></a>
 
@@ -114,7 +184,9 @@ Pick creates a subset of properties at the type level, documenting the minimum d
 
 **Intermediate**
 
-An index signature describes values for general keys of a given type. Record creates a mapped shape over a specified key set, useful for exhaustive status-to-label mappings.
+**English:** An index signature describes values for general keys of a given type. Record creates a mapped shape over a specified key set, useful for exhaustive status-to-label mappings.
+
+**Hinglish:** Index signature general key type ke values describe karti hai. Record fixed key union ko mapped type bana sakta hai, jaise har status ka display label.
 
 <a name="q040"></a>
 
@@ -122,7 +194,9 @@ An index signature describes values for general keys of a given type. Record cre
 
 **Intermediate**
 
-It produces a union of allowed property keys for a type. A helper using a key constrained by keyof can access typed fields without arbitrary string assumptions.
+**English:** It produces a union of allowed property keys for a type. A helper using a key constrained by keyof can access typed fields without arbitrary string assumptions.
+
+**Hinglish:** keyof type ke possible property keys ka union deta hai. Generic helper ko K extends keyof T se constrain karke valid key access kar sakte ho.
 
 <a name="q041"></a>
 
@@ -130,7 +204,9 @@ It produces a union of allowed property keys for a type. A helper using a key co
 
 **Advanced**
 
-A type-level branch selects one result depending on whether a type extends another. It is useful for helper signatures but can make code harder to read; introduce it only when it clarifies the relationship.
+**English:** A type-level branch selects one result depending on whether a type extends another. It is useful for helper signatures but can make code harder to read; introduce it only when it clarifies the relationship.
+
+**Hinglish:** Conditional type extends ke result par type-level branch choose karta hai. Powerful hai, par simple contract ko unnecessary complex mat banao.
 
 <a name="q042"></a>
 
@@ -138,7 +214,9 @@ A type-level branch selects one result depending on whether a type extends anoth
 
 **Advanced**
 
-Mapped types can model a domain object's fields as corresponding FormControl types. Account for optional fields and nullability explicitly instead of relying on casts that conceal disabled or missing controls.
+**English:** Mapped types can model a domain object's fields as corresponding FormControl types. Account for optional fields and nullability explicitly instead of relying on casts that conceal disabled or missing controls.
+
+**Hinglish:** Mapped types se domain fields ko typed FormControl structure mein map kar sakte ho. Optional, nullable aur disabled field semantics ko casts se chhupana nahi chahiye.
 
 <a name="q043"></a>
 
@@ -146,7 +224,9 @@ Mapped types can model a domain object's fields as corresponding FormControl typ
 
 **Intermediate**
 
-Multiple signatures describe supported call patterns, while the implementation handles them. Callers see the declared overload signatures, not an arbitrarily permissive implementation signature.
+**English:** Multiple signatures describe supported call patterns, while the implementation handles them. Callers see the declared overload signatures, not an arbitrarily permissive implementation signature.
+
+**Hinglish:** Overload signatures caller ko allowed call patterns batati hain. Implementation signature sabko handle karti hai, lekin caller ke liye arbitrary extra pattern automatically valid nahi hota.
 
 <a name="q044"></a>
 
@@ -154,7 +234,9 @@ Multiple signatures describe supported call patterns, while the implementation h
 
 **Intermediate**
 
-A string literal union requires no emitted object and works naturally with serialized data. An enum creates runtime values in common cases; prefer whichever expresses the model and interoperability clearly.
+**English:** A string literal union requires no emitted object and works naturally with serialized data. An enum creates runtime values in common cases; prefer whichever expresses the model and interoperability clearly.
+
+**Hinglish:** String union runtime object emit nahi karti aur JSON se naturally match hoti hai. Enum runtime values de sakta hai; interoperability aur readability ke hisaab se choose karo.
 
 <a name="q045"></a>
 
@@ -162,7 +244,9 @@ A string literal union requires no emitted object and works naturally with seria
 
 **Advanced**
 
-A consumer expecting a callback for all domain records cannot safely accept one limited to a subtype. Strict function checking helps expose such incompatibilities; avoid casting callback types to silence it.
+**English:** A consumer expecting a callback for all domain records cannot safely accept one limited to a subtype. Strict function checking helps expose such incompatibilities; avoid casting callback types to silence it.
+
+**Hinglish:** Jo callback sab records accept karni chahiye use sirf ek subtype handle karne wali callback se replace nahi kar sakte. Strict checking aisi mismatch pakadti hai.
 
 <a name="q046"></a>
 
@@ -170,7 +254,9 @@ A consumer expecting a callback for all domain records cannot safely accept one 
 
 **Scenario**
 
-TS types are erased and the generic HTTP type is an assertion about server data. Validate it at the boundary, report invalid responses and avoid rendering assumptions on unchecked payloads.
+**English:** TS types are erased and the generic HTTP type is an assertion about server data. Validate it at the boundary, report invalid responses and avoid rendering assumptions on unchecked payloads.
+
+**Hinglish:** Server ne number bheja ho aur TS type string likha ho to browser JSON ko reject nahi karega. Type erasure ke kaaran runtime shape validation explicitly karni hogi.
 
 <a name="q047"></a>
 
@@ -178,7 +264,9 @@ TS types are erased and the generic HTTP type is an assertion about server data.
 
 **Scenario**
 
-Model the possible absence explicitly and guard the view with an appropriate conditional branch. Inside the branch the compiler can narrow the value; forcing a non-null assertion may hide a real rendering race.
+**English:** Model the possible absence explicitly and guard the view with an appropriate conditional branch. Inside the branch the compiler can narrow the value; forcing a non-null assertion may hide a real rendering race.
+
+**Hinglish:** Optional item ka template error missing state ki sachchi possibility dikha sakta hai. @if se existence check karo; bina check non-null assertion mat lagao.
 
 <a name="q048"></a>
 
@@ -186,7 +274,9 @@ Model the possible absence explicitly and guard the view with an appropriate con
 
 **Advanced**
 
-Angular generates template checking code so binding targets, input types and inferred template context can be checked. This catches invalid properties and incompatible values that TypeScript alone cannot see in HTML.
+**English:** Angular generates template checking code so binding targets, input types and inferred template context can be checked. This catches invalid properties and incompatible values that TypeScript alone cannot see in HTML.
+
+**Hinglish:** strictTemplates Angular HTML bindings ko bhi type-check karta hai: property names, input values aur template context. Sirf TypeScript compiler JS code se ye sab errors nahi pakadta.
 
 <a name="q049"></a>
 
@@ -194,7 +284,9 @@ Angular generates template checking code so binding targets, input types and inf
 
 **Intermediate**
 
-Expose view-facing members in a way compatible with template checking; keep implementation state private and public contracts minimal. Use protected template-only members if project conventions support them.
+**English:** Expose view-facing members in a way compatible with template checking; keep implementation state private and public contracts minimal. Use protected template-only members if project conventions support them.
+
+**Hinglish:** Template ko jo members chahiye unhe compatible visibility do. Internal implementation private rakho, aur template-only member ko protected rakhna suitable ho sakta hai.
 
 <a name="q050"></a>
 
@@ -202,4 +294,6 @@ Expose view-facing members in a way compatible with template checking; keep impl
 
 **Scenario**
 
-No. JSON does not create Date instances. Parse and validate the timestamp using an explicit timezone policy, handle invalid values and expose a Date or normalized representation only after conversion.
+**English:** No. JSON does not create Date instances. Parse and validate the timestamp using an explicit timezone policy, handle invalid values and expose a Date or normalized representation only after conversion.
+
+**Hinglish:** JSON date string ko Date object mein convert nahi karta. Timezone clear rakho, string parse aur validate karo, phir valid Date ya standardized format use karo.

@@ -10,7 +10,9 @@ Official reading: [testing](https://angular.dev/guide/testing) · [components-ba
 
 **Beginner**
 
-It tests a focused behavior of a function, class or collaboration under controlled inputs. It should not depend on an external real API or on unrelated production services.
+**English:** It tests a focused behavior of a function, class or collaboration under controlled inputs. It should not depend on an external real API or on unrelated production services.
+
+**Hinglish:** Unit test focused function/class behavior controlled inputs ke saath verify karta hai. Unrelated production services aur real external API par depend nahi hona chahiye.
 
 <a name="q427"></a>
 
@@ -18,7 +20,9 @@ It tests a focused behavior of a function, class or collaboration under controll
 
 **Beginner**
 
-Integration tests prove selected pieces work together, for instance a real template with real child directives and mocked HTTP. They are broader than logic-only tests but narrower than a full deployed browser journey.
+**English:** Integration tests prove selected pieces work together, for instance a real template with real child directives and mocked HTTP. They are broader than logic-only tests but narrower than a full deployed browser journey.
+
+**Hinglish:** Integration test selected pieces together verify karta hai, jaise real component template aur mocked HTTP. Logic unit test se broad, whole deployed journey se narrower hai.
 
 <a name="q428"></a>
 
@@ -26,7 +30,9 @@ Integration tests prove selected pieces work together, for instance a real templ
 
 **Intermediate**
 
-It drives the user-facing application through realistic flows using browser automation and suitable backend/test data. It validates integrations, but use smaller tests for precise failure localization and fast feedback.
+**English:** It drives the user-facing application through realistic flows using browser automation and suitable backend/test data. It validates integrations, but use smaller tests for precise failure localization and fast feedback.
+
+**Hinglish:** E2E browser automation real user flows appropriate test data/backend par simulate karti hai. Integration bugs pakadhti hai, par smaller tests failures locate karne mein faster hain.
 
 <a name="q429"></a>
 
@@ -34,7 +40,9 @@ It drives the user-facing application through realistic flows using browser auto
 
 **Intermediate**
 
-It configures an Angular testing environment with template imports, providers and overrides. It can instantiate tested services or components using Angular DI mechanisms instead of hand-constructing a complex dependency tree.
+**English:** It configures an Angular testing environment with template imports, providers and overrides. It can instantiate tested services or components using Angular DI mechanisms instead of hand-constructing a complex dependency tree.
+
+**Hinglish:** TestBed Angular testing injector/template environment configure karta hai. Imports, providers aur overrides use karke actual DI behavior ke saath service/component instantiate karo.
 
 <a name="q430"></a>
 
@@ -42,7 +50,9 @@ It configures an Angular testing environment with template imports, providers an
 
 **Intermediate**
 
-It exposes a component instance plus test-oriented rendering/DOM and stabilization methods. It helps test behavior through visible interactions and lifecycle, not just class fields.
+**English:** It exposes a component instance plus test-oriented rendering/DOM and stabilization methods. It helps test behavior through visible interactions and lifecycle, not just class fields.
+
+**Hinglish:** ComponentFixture instance, DOM rendering aur stabilization methods expose karta hai. Visible interactions aur lifecycle test karne ke liye useful, sirf class properties nahi.
 
 <a name="q431"></a>
 
@@ -50,7 +60,9 @@ It exposes a component instance plus test-oriented rendering/DOM and stabilizati
 
 **Intermediate**
 
-Prefer user-observable text, accessible names, disabled state and emitted actions for relevant interactions. Avoid overcoupling assertions to internal methods or incidental template structure.
+**English:** Prefer user-observable text, accessible names, disabled state and emitted actions for relevant interactions. Avoid overcoupling assertions to internal methods or incidental template structure.
+
+**Hinglish:** Component test mein visible text, accessible labels, disabled state aur emitted action pehle assert karo. Private methods aur incidental CSS structure ko unnecessary couple mat karo.
 
 <a name="q432"></a>
 
@@ -58,7 +70,9 @@ Prefer user-observable text, accessible names, disabled state and emitted action
 
 **Intermediate**
 
-Include the component in imports and provide required services or test doubles; configure overrides before creating its fixture. Use a focused test setup representative of actual ownership.
+**English:** Include the component in imports and provide required services or test doubles; configure overrides before creating its fixture. Use a focused test setup representative of actual ownership.
+
+**Hinglish:** Standalone component ko TestBed imports mein do aur dependencies ke compatible fakes/providers configure karo. Fixture create hone se pehle overrides apply karo.
 
 <a name="q433"></a>
 
@@ -66,7 +80,9 @@ Include the component in imports and provide required services or test doubles; 
 
 **Intermediate**
 
-It offers a supported way to interact with a UI component through a stable behavioral abstraction rather than brittle DOM selectors. It is useful for shared libraries and Angular Material/CDK tests.
+**English:** It offers a supported way to interact with a UI component through a stable behavioral abstraction rather than brittle DOM selectors. It is useful for shared libraries and Angular Material/CDK tests.
+
+**Hinglish:** Component harness stable behavioral interaction API deta hai instead of fragile DOM selector. Shared Angular Material/CDK components aur custom reusable controls mein useful.
 
 <a name="q434"></a>
 
@@ -74,7 +90,9 @@ It offers a supported way to interact with a UI component through a stable behav
 
 **Intermediate**
 
-It often selects based on the actual user-facing semantic contract. CSS classes may change for styling without affecting behavior, making tests fragile and less accessible.
+**English:** It often selects based on the actual user-facing semantic contract. CSS classes may change for styling without affecting behavior, making tests fragile and less accessible.
+
+**Hinglish:** Accessibility role locator actual user-facing semantics target karta hai. Styling class rename par unnecessarily fail nahi hota aur semantic regressions detect kar sakta hai.
 
 <a name="q435"></a>
 
@@ -82,7 +100,9 @@ It often selects based on the actual user-facing semantic contract. CSS classes 
 
 **Intermediate**
 
-A spy verifies calls or controls specific collaborator responses; a fake simulates meaningful behavior of a contract. Choose the smallest double that reveals user-visible correctness without overfitting invocation counts.
+**English:** A spy verifies calls or controls specific collaborator responses; a fake simulates meaningful behavior of a contract. Choose the smallest double that reveals user-visible correctness without overfitting invocation counts.
+
+**Hinglish:** Spy particular function call/response track karta hai; fake meaningful collaborator behavior simulate karta hai. Smallest appropriate test double choose karo, irrelevant call counts par overfit mat karo.
 
 <a name="q436"></a>
 
@@ -90,7 +110,9 @@ A spy verifies calls or controls specific collaborator responses; a fake simulat
 
 **Intermediate**
 
-Inject or supply a controllable collaborator that returns failure, assert the resulting typed error state, and verify the service can recover if that is part of its contract.
+**English:** Inject or supply a controllable collaborator that returns failure, assert the resulting typed error state, and verify the service can recover if that is part of its contract.
+
+**Hinglish:** Service collaborator se controlled failure emit karao aur returned typed error state assert karo. Agar service recover karni chahiye to subsequent success bhi test karo.
 
 <a name="q437"></a>
 
@@ -98,7 +120,9 @@ Inject or supply a controllable collaborator that returns failure, assert the re
 
 **Intermediate**
 
-expectOne/match locate outstanding request expectations, flush controls outcomes, and verify ensures no unhandled requests remain. Assert actual method/body/auth policy instead of allowing any matching URL.
+**English:** expectOne/match locate outstanding request expectations, flush controls outcomes, and verify ensures no unhandled requests remain. Assert actual method/body/auth policy instead of allowing any matching URL.
+
+**Hinglish:** HttpTestingController expectOne/match requests locate karte hain, flush response control karta hai aur verify pending requests check karta hai. Actual URL/method/body/auth headers assert karo.
 
 <a name="q438"></a>
 
@@ -106,7 +130,9 @@ expectOne/match locate outstanding request expectations, flush controls outcomes
 
 **Intermediate**
 
-Create its typed form controls or invoke a pure form factory, set values and check group/field errors and status. Add component tests for displayed messages and submission interactions.
+**English:** Create its typed form controls or invoke a pure form factory, set values and check group/field errors and status. Add component tests for displayed messages and submission interactions.
+
+**Hinglish:** Reactive form class/control factory create karke values set aur group/field errors/status assert kar sakte ho. Actual displayed messages/submission ke liye separate component test chahiye.
 
 <a name="q439"></a>
 
@@ -114,7 +140,9 @@ Create its typed form controls or invoke a pure form factory, set values and che
 
 **Intermediate**
 
-Use a virtual scheduler such as TestScheduler to control time, assert emissions and subscriptions, and cover cancellation/ordering. Avoid real sleeps that depend on machine/network speed.
+**English:** Use a virtual scheduler such as TestScheduler to control time, assert emissions and subscriptions, and cover cancellation/ordering. Avoid real sleeps that depend on machine/network speed.
+
+**Hinglish:** RxJS timing ko TestScheduler virtual time se deterministically test karo. Cancellation aur ordering assert karo; real sleep flaky test ka cause ban sakta hai.
 
 <a name="q440"></a>
 
@@ -122,7 +150,23 @@ Use a virtual scheduler such as TestScheduler to control time, assert emissions 
 
 **Intermediate**
 
-Change source signals and read the computed result, testing dynamic dependencies and invalidation behavior. Keep effect/component scheduler tests separate when behavior depends on Angular stabilization.
+**English:** Change source signals and read the computed result, testing dynamic dependencies and invalidation behavior. Keep effect/component scheduler tests separate when behavior depends on Angular stabilization.
+
+**Hinglish:** Source signal update karke computed result read aur expected value compare karo. Conditional/dynamic dependencies bhi cover karo, component effect scheduling ke liye separate stabilization tests.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { signal, computed } from '@angular/core';
+import assert from 'node:assert/strict';
+const n = signal(3);
+const square = computed(() => n()*n);
+assert.equal(square(),9);
+n.set(4);
+assert.equal(square(),16);
+```
+
+**Expected behavior / Samjho:** Both assertions pass without mounting a component. / Pure computed logic ka deterministic unit test hai.
 
 <a name="q441"></a>
 
@@ -130,7 +174,9 @@ Change source signals and read the computed result, testing dynamic dependencies
 
 **Intermediate**
 
-Current Angular docs designate Vitest as the primary runner after its stable Angular 21 integration. Existing Jest/Karma setups may be encountered in migrations; use the project's supported configuration and verify version-specific capabilities.
+**English:** Current Angular docs designate Vitest as the primary runner after its stable Angular 21 integration. Existing Jest/Karma setups may be encountered in migrations; use the project's supported configuration and verify version-specific capabilities.
+
+**Hinglish:** Angular 22 mein primary CLI runner Vitest hai (v21 integration stable). Legacy Jest/Karma projects migrate karte waqt exact supported setup aur capabilities verify karo.
 
 <a name="q442"></a>
 
@@ -138,7 +184,9 @@ Current Angular docs designate Vitest as the primary runner after its stable Ang
 
 **Intermediate**
 
-It waits for stability according to fixture/application scheduling. Await it when verifying scheduled rendering behavior instead of blindly assuming synchronous completion after an asynchronous event.
+**English:** It waits for stability according to fixture/application scheduling. Await it when verifying scheduled rendering behavior instead of blindly assuming synchronous completion after an asynchronous event.
+
+**Hinglish:** fixture.whenStable application/fixture scheduling stable hone ka wait karta hai. Asynchronous interaction ke immediately baad DOM updated assume karne ki jagah await karo.
 
 <a name="q443"></a>
 
@@ -146,7 +194,9 @@ It waits for stability according to fixture/application scheduling. Await it whe
 
 **Intermediate**
 
-Legacy fakeAsync utilities are tied to zone-based integration; verify the chosen runner/setup supports them. For modern tests prefer runner-controlled timers, async awaits and deterministic observable testing as appropriate.
+**English:** Legacy fakeAsync utilities are tied to zone-based integration; verify the chosen runner/setup supports them. For modern tests prefer runner-controlled timers, async awaits and deterministic observable testing as appropriate.
+
+**Hinglish:** Legacy fakeAsync Zone-based testing integration par depend karta hai. Supported modern runner mein controlled timers, async awaits aur virtual Observable tests prefer karo.
 
 <a name="q444"></a>
 
@@ -154,7 +204,9 @@ Legacy fakeAsync utilities are tied to zone-based integration; verify the chosen
 
 **Advanced**
 
-Execution coverage does not demonstrate good assertions, realistic edge cases or correct requirements. Combine coverage signals with branch cases, mutation/regression checks and representative user scenarios.
+**English:** Execution coverage does not demonstrate good assertions, realistic edge cases or correct requirements. Combine coverage signals with branch cases, mutation/regression checks and representative user scenarios.
+
+**Hinglish:** Coverage percentage batata hai kitna code execute hua, assertions meaningful hain ya nahi nahi batata. Real edge cases, regression aur user flows bhi test karo.
 
 <a name="q445"></a>
 
@@ -162,7 +214,19 @@ Execution coverage does not demonstrate good assertions, realistic edge cases or
 
 **Scenario**
 
-Identify the true completion condition such as rendered state, resolved mocked request or navigation. Wait explicitly for that condition with a bounded timeout and remove wall-clock dependencies where possible.
+**English:** Identify the true completion condition such as rendered state, resolved mocked request or navigation. Wait explicitly for that condition with a bounded timeout and remove wall-clock dependencies where possible.
+
+**Hinglish:** Flaky test mein sleep add karna asli completion condition hide karta hai. Rendered state ya expected navigation/request result ke liye bounded explicit wait use karo.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+// Playwright-style test:
+await page.getByRole('button',{name:'Save'}).click();
+await page.getByRole('status').getByText('Saved').waitFor();
+```
+
+**Expected behavior / Samjho:** The test waits for observable UI completion, not a fixed sleep. / Slow CI runner par bhi meaningful condition wait hoti hai.
 
 <a name="q446"></a>
 
@@ -170,7 +234,9 @@ Identify the true completion condition such as rendered state, resolved mocked r
 
 **Scenario**
 
-Assert the expected endpoint, request method, query/body details and response contract. Fail unexpected requests and exercise error cases so the test catches integration mistakes.
+**English:** Assert the expected endpoint, request method, query/body details and response contract. Fail unexpected requests and exercise error cases so the test catches integration mistakes.
+
+**Hinglish:** Mock har endpoint ko success deta ho to broken request unnoticed reh sakti hai. Expected method, URL, query/body define karo aur unexpected request ko fail karo.
 
 <a name="q447"></a>
 
@@ -178,7 +244,9 @@ Assert the expected endpoint, request method, query/body details and response co
 
 **Scenario**
 
-Extract the algorithm as a pure function if it warrants independent logic testing, and verify sorted visible rows through the component API. Tests should allow internal refactoring without needless failure.
+**English:** Extract the algorithm as a pure function if it warrants independent logic testing, and verify sorted visible rows through the component API. Tests should allow internal refactoring without needless failure.
+
+**Hinglish:** Private sorting method directly test karne ki jagah reusable pure algorithm extract karo ya component ke visible sorted rows assert karo. Refactor test unnecessarily na tode.
 
 <a name="q448"></a>
 
@@ -186,7 +254,9 @@ Extract the algorithm as a pure function if it warrants independent logic testin
 
 **Advanced**
 
-Pin compatible dependencies, run the lockfile install, compile templates strictly, execute deterministic tests and validate docs links/IDs. Clearly identify code samples that are illustrative only versus compiled and tested.
+**English:** Pin compatible dependencies, run the lockfile install, compile templates strictly, execute deterministic tests and validate docs links/IDs. Clearly identify code samples that are illustrative only versus compiled and tested.
+
+**Hinglish:** CI mein pinned compatible deps, lockfile install, strict templates compile, deterministic tests aur docs link/IDs check karo. Compile-only illustrations ko runtime tested claim mat karo.
 
 <a name="q449"></a>
 
@@ -194,7 +264,9 @@ Pin compatible dependencies, run the lockfile install, compile templates strictl
 
 **Scenario**
 
-Reproduce with a production-like build and configuration, preserve stack traces/source-map policy and inspect differences in lazy assets, minification and environment values. Add a regression that covers the actual failure condition.
+**English:** Reproduce with a production-like build and configuration, preserve stack traces/source-map policy and inspect differences in lazy assets, minification and environment values. Add a regression that covers the actual failure condition.
+
+**Hinglish:** Production-only bug reproduce karne ke liye same optimized build/config use karo. Stack trace/source-map aur lazy assets differences inspect karke actual failing condition ka regression test add karo.
 
 <a name="q450"></a>
 
@@ -202,4 +274,6 @@ Reproduce with a production-like build and configuration, preserve stack traces/
 
 **Advanced**
 
-If behavior depends on actual focus, layout, network/SSR or hydration integration, use browser-level coverage. Pure calculations, state transitions and validator rules generally benefit from faster unit tests.
+**English:** If behavior depends on actual focus, layout, network/SSR or hydration integration, use browser-level coverage. Pure calculations, state transitions and validator rules generally benefit from faster unit tests.
+
+**Hinglish:** Actual focus/layout/SSR/hydration/network integration dependent bug ke liye browser tests useful hain. Pure validator, state transitions aur calculation fast unit tests se cover karo.

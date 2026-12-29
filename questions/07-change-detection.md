@@ -10,7 +10,9 @@ Official reading: [skipping-subtrees](https://angular.dev/best-practices/skippin
 
 **Beginner**
 
-It synchronizes view expressions and DOM with component/application state. Angular evaluates bindings as needed and updates outputs when values differ; the rendering process is not a wholesale recreation of every DOM element.
+**English:** It synchronizes view expressions and DOM with component/application state. Angular evaluates bindings as needed and updates outputs when values differ; the rendering process is not a wholesale recreation of every DOM element.
+
+**Hinglish:** Change detection state ke according view bindings aur DOM synchronize karti hai. Har check par complete DOM recreate nahi hota; Angular required updates karta hai.
 
 <a name="q152"></a>
 
@@ -18,7 +20,9 @@ It synchronizes view expressions and DOM with component/application state. Angul
 
 **Beginner**
 
-Eager checking (formerly Default) follows eligible traversals broadly, whereas OnPush can skip a subtree until a relevant notification makes it eligible. OnPush is the default starting in Angular 22; Default is a deprecated alias for Eager. Both use the template rendering mechanisms.
+**English:** Eager checking (formerly Default) follows eligible traversals broadly, whereas OnPush can skip a subtree until a relevant notification makes it eligible. OnPush is the default starting in Angular 22; Default is a deprecated alias for Eager. Both use the template rendering mechanisms.
+
+**Hinglish:** Angular 22 mein OnPush default hai, relevant notification par subtree check hota hai. Eager traversal mein eligible view broadly check hota hai; purana Default alias deprecated hai.
 
 <a name="q153"></a>
 
@@ -26,7 +30,9 @@ Eager checking (formerly Default) follows eligible traversals broadly, whereas O
 
 **Intermediate**
 
-Changed bound input references/values, events handled in appropriate views, signals read by templates, async-pipe emissions and explicit marking are common triggers. It is not limited to input changes.
+**English:** Changed bound input references/values, events handled in appropriate views, signals read by templates, async-pipe emissions and explicit marking are common triggers. It is not limited to input changes.
+
+**Hinglish:** Bound input change, subtree event, tracked signal update, AsyncPipe emission ya markForCheck OnPush check trigger kar sakte hain. Sirf input reference change ko rule mat samjho.
 
 <a name="q154"></a>
 
@@ -34,7 +40,9 @@ Changed bound input references/values, events handled in appropriate views, sign
 
 **Intermediate**
 
-Angular must consider the event's view and ancestor path during checking, including OnPush ancestors when relevant. Unrelated OnPush subtrees can still be skipped.
+**English:** Angular must consider the event's view and ancestor path during checking, including OnPush ancestors when relevant. Unrelated OnPush subtrees can still be skipped.
+
+**Hinglish:** OnPush child event par Angular relevant ancestor path ko bhi check mein consider karta hai. Unrelated OnPush subtree ko bina zaroorat check karna required nahi.
 
 <a name="q155"></a>
 
@@ -42,7 +50,9 @@ Angular must consider the event's view and ancestor path during checking, includ
 
 **Intermediate**
 
-It marks a view as needing a future scheduled check. It does not immediately execute a local synchronous check; use it when integrating a source that Angular would otherwise not recognize.
+**English:** It marks a view as needing a future scheduled check. It does not immediately execute a local synchronous check; use it when integrating a source that Angular would otherwise not recognize.
+
+**Hinglish:** markForCheck view ko future detection ke liye mark karta hai; turant synchronous check nahi chalata. External integration ki missing notification bridge karne mein use karo.
 
 <a name="q156"></a>
 
@@ -50,7 +60,9 @@ It marks a view as needing a future scheduled check. It does not immediately exe
 
 **Intermediate**
 
-It checks a specific view and its descendants synchronously. Avoid calling it throughout ordinary components; prefer normal notifications and reserve manual checks for tightly controlled integrations.
+**English:** It checks a specific view and its descendants synchronously. Avoid calling it throughout ordinary components; prefer normal notifications and reserve manual checks for tightly controlled integrations.
+
+**Hinglish:** detectChanges specific view aur uske descendants ko synchronous check karta hai. Routine components mein explicit notifications prefer karo; manual check niche integration ke liye rakho.
 
 <a name="q157"></a>
 
@@ -58,7 +70,9 @@ It checks a specific view and its descendants synchronously. Avoid calling it th
 
 **Intermediate**
 
-Detachment excludes a view from ordinary checks so specialized high-volume rendering can be driven manually. Reattach or explicitly check it when desired, and test lifecycle and accessibility freshness.
+**English:** Detachment excludes a view from ordinary checks so specialized high-volume rendering can be driven manually. Reattach or explicitly check it when desired, and test lifecycle and accessibility freshness.
+
+**Hinglish:** Detached view normal checks se exclude ho jata hai. High-volume rendering mein manual checking useful hai, par reattach/cleanup aur fresh accessible state test karni hogi.
 
 <a name="q158"></a>
 
@@ -66,7 +80,9 @@ Detachment excludes a view from ordinary checks so specialized high-volume rende
 
 **Intermediate**
 
-Zoneless Angular schedules rendering from recognized notifications, including tracked template signals, input updates, bound listeners and markForCheck, instead of relying on ZoneJS to patch asynchronous APIs. It became stable in v20.2 and is the default since v21; v20 apps must enable it explicitly.
+**English:** Zoneless Angular schedules rendering from recognized notifications, including tracked template signals, input updates, bound listeners and markForCheck, instead of relying on ZoneJS to patch asynchronous APIs. It became stable in v20.2 and is the default since v21; v20 apps must enable it explicitly.
+
+**Hinglish:** Zoneless Angular ZoneJS ke patched async APIs ki jagah explicit notifications use karta hai. v20.2 mein stable hua, v21 se default hai; v20 mein manually enable karo.
 
 <a name="q159"></a>
 
@@ -74,7 +90,9 @@ Zoneless Angular schedules rendering from recognized notifications, including tr
 
 **Intermediate**
 
-Identify side effects that merely assume an async callback causes a check, then use signals, AsyncPipe or explicit notification. Run interaction and SSR tests before removing zone-related dependencies.
+**English:** Identify side effects that merely assume an async callback causes a check, then use signals, AsyncPipe or explicit notification. Run interaction and SSR tests before removing zone-related dependencies.
+
+**Hinglish:** Legacy code mein identify karo kahan sirf asynchronous callback se rerender assume kiya gaya. Signals, AsyncPipe ya marking add karo aur ZoneJS removal ke baad SSR/interactions test karo.
 
 <a name="q160"></a>
 
@@ -82,7 +100,9 @@ Identify side effects that merely assume an async callback causes a check, then 
 
 **Intermediate**
 
-It prevents a high-frequency third-party activity from triggering Angular work for every raw event. Reenter or explicitly notify Angular for meaningful state changes; this optimization has a different role in zoneless apps.
+**English:** It prevents a high-frequency third-party activity from triggering Angular work for every raw event. Reenter or explicitly notify Angular for meaningful state changes; this optimization has a different role in zoneless apps.
+
+**Hinglish:** Zone-based app mein runOutsideAngular frequent widget events ke extra checks reduce kar sakta hai. Meaningful change par Angular ko notify karo; zoneless mein optimization alag hai.
 
 <a name="q161"></a>
 
@@ -90,7 +110,9 @@ It prevents a high-frequency third-party activity from triggering Angular work f
 
 **Intermediate**
 
-In zoneless apps an arbitrary async callback may not notify Angular. Updating a template-read signal or marking the view can schedule work. Programmatic reactive-form changes (such as setValue or FormArray.push) also do not themselves schedule rendering; bridge relevant form events into signals or mark the view when needed.
+**English:** In zoneless apps an arbitrary async callback may not notify Angular. Updating a template-read signal or marking the view can schedule work. Programmatic reactive-form changes (such as setValue or FormArray.push) also do not themselves schedule rendering; bridge relevant form events into signals or mark the view when needed.
+
+**Hinglish:** Zoneless callback ordinary field change kare to view schedule zaroori nahi. Reactive forms ka setValue bhi automatic render schedule nahi karta; signal/markForCheck se bridge karo.
 
 <a name="q162"></a>
 
@@ -98,7 +120,9 @@ In zoneless apps an arbitrary async callback may not notify Angular. Updating a 
 
 **Advanced**
 
-Its scheduling model may combine multiple notifications into fewer application synchronization passes. Do not rely on one pass per assignment; use rendering/stabilization APIs when ordering matters.
+**English:** Its scheduling model may combine multiple notifications into fewer application synchronization passes. Do not rely on one pass per assignment; use rendering/stabilization APIs when ordering matters.
+
+**Hinglish:** Angular multiple notifications ko fewer synchronization passes mein combine kar sakta hai. Har assignment ke baad separate pass expect mat karo; stabilization/render APIs use karo.
 
 <a name="q163"></a>
 
@@ -106,7 +130,9 @@ Its scheduling model may combine multiple notifications into fewer application s
 
 **Intermediate**
 
-During development consistency checks, a value read earlier changes before the cycle finishes. This commonly signals lifecycle timing or unstable derived state; initialize earlier or redesign state flow rather than merely hide the error.
+**English:** During development consistency checks, a value read earlier changes before the cycle finishes. This commonly signals lifecycle timing or unstable derived state; initialize earlier or redesign state flow rather than merely hide the error.
+
+**Hinglish:** Dev consistency check mein already-read binding ki value same cycle mein change ho to ExpressionChanged error aa sakta hai. State initialization/timing fix karo, error hide nahi.
 
 <a name="q164"></a>
 
@@ -114,7 +140,9 @@ During development consistency checks, a value read earlier changes before the c
 
 **Scenario**
 
-Find where chart data changes and how Angular is notified. External callbacks should update a tracked signal or notify the view; verify behavior without relying on the unrelated event.
+**English:** Find where chart data changes and how Angular is notified. External callbacks should update a tracked signal or notify the view; verify behavior without relying on the unrelated event.
+
+**Hinglish:** Chart button click ke bina refresh nahi hota to widget callback se Angular notification check karo. Tracked signal update ya markForCheck laga kar independent interaction test karo.
 
 <a name="q165"></a>
 
@@ -122,7 +150,9 @@ Find where chart data changes and how Angular is notified. External callbacks sh
 
 **Intermediate**
 
-Reference-aware checks and reactive consumers can recognize replacements. Mutation can hide state transitions or change data owned by another feature, making rendering and tests unpredictable.
+**English:** Reference-aware checks and reactive consumers can recognize replacements. Mutation can hide state transitions or change data owned by another feature, making rendering and tests unpredictable.
+
+**Hinglish:** Nayi object reference reactive aur reference-aware consumers ko transition detect karne mein help karti hai. Mutation shared parent state ko bhi unexpectedly badal sakti hai.
 
 <a name="q166"></a>
 
@@ -130,7 +160,9 @@ Reference-aware checks and reactive consumers can recognize replacements. Mutati
 
 **Scenario**
 
-Profile script/render time, binding work and number of DOM rows. Track stable keys, derive filtered results only when inputs change, and consider virtualization or server paging before detaching detectors.
+**English:** Profile script/render time, binding work and number of DOM rows. Track stable keys, derive filtered results only when inputs change, and consider virtualization or server paging before detaching detectors.
+
+**Hinglish:** Slow table mein DOM row count, filtering/binding time aur layout profile karo. Stable tracking, cached filtered result, virtual scrolling ya server paging consider karo.
 
 <a name="q167"></a>
 
@@ -138,7 +170,9 @@ Profile script/render time, binding work and number of DOM rows. Track stable ke
 
 **Intermediate**
 
-It helps inspect component trees and profile change-detection activity. Use it with browser performance traces to distinguish Angular binding work, JavaScript loops, layout and network bottlenecks.
+**English:** It helps inspect component trees and profile change-detection activity. Use it with browser performance traces to distinguish Angular binding work, JavaScript loops, layout and network bottlenecks.
+
+**Hinglish:** Angular DevTools component tree aur change-detection profiling mein help karta hai. Browser performance trace se JS, layout, paint aur network bottleneck alag identify karo.
 
 <a name="q168"></a>
 
@@ -146,7 +180,9 @@ It helps inspect component trees and profile change-detection activity. Use it w
 
 **Advanced**
 
-Angular updates application-related DOM, after which the browser may perform style calculation, layout and paint. A fast Angular pass can still lead to expensive layout; measure both.
+**English:** Angular updates application-related DOM, after which the browser may perform style calculation, layout and paint. A fast Angular pass can still lead to expensive layout; measure both.
+
+**Hinglish:** Angular state se DOM update karta hai; browser uske baad style/layout/paint karta hai. Detection fast hone ke bawajood costly browser layout ho sakta hai.
 
 <a name="q169"></a>
 
@@ -154,7 +190,9 @@ Angular updates application-related DOM, after which the browser may perform sty
 
 **Intermediate**
 
-Alternating geometry reads with style writes may force repeated synchronous layout. Batch reads and writes or use Angular's documented render callback phases where appropriate.
+**English:** Alternating geometry reads with style writes may force repeated synchronous layout. Batch reads and writes or use Angular's documented render callback phases where appropriate.
+
+**Hinglish:** Geometry read aur style write repeatedly alternate karne se browser forced layout kar sakta hai. Reads/writes batch karo aur documented render phases use karo.
 
 <a name="q170"></a>
 
@@ -162,7 +200,9 @@ Alternating geometry reads with style writes may force repeated synchronous layo
 
 **Intermediate**
 
-A parent listener can sometimes process events from many child targets, reducing listener setup. Angular template handlers remain appropriate for ordinary lists; only optimize listener count after measurement and preserve keyboard semantics.
+**English:** A parent listener can sometimes process events from many child targets, reducing listener setup. Angular template handlers remain appropriate for ordinary lists; only optimize listener count after measurement and preserve keyboard semantics.
+
+**Hinglish:** Event delegation parent listener se multiple child targets handle kar sakti hai. Ordinary template handlers valid hain; optimization measured ho aur keyboard behavior preserve rahe.
 
 <a name="q171"></a>
 
@@ -170,7 +210,9 @@ A parent listener can sometimes process events from many child targets, reducing
 
 **Advanced**
 
-It synchronizes application views globally, expanding the performance impact of local state changes and obscuring normal lifecycle contracts. Prefer a targeted scheduling mechanism and use global ticks only for justified integrations.
+**English:** It synchronizes application views globally, expanding the performance impact of local state changes and obscuring normal lifecycle contracts. Prefer a targeted scheduling mechanism and use global ticks only for justified integrations.
+
+**Hinglish:** ApplicationRef.tick poori application synchronization ka scope bada deta hai. Local state ke liye global manual tick ki jagah targeted supported notification use karo.
 
 <a name="q172"></a>
 
@@ -178,7 +220,9 @@ It synchronizes application views globally, expanding the performance impact of 
 
 **Scenario**
 
-Run widget mounting, interactions and asynchronous callback cases in zoneless mode. Bridge state updates through signals/public notifications and ensure teardown. If unsupported, isolate or replace the widget rather than blindly patching global behavior.
+**English:** Run widget mounting, interactions and asynchronous callback cases in zoneless mode. Bridge state updates through signals/public notifications and ensure teardown. If unsupported, isolate or replace the widget rather than blindly patching global behavior.
+
+**Hinglish:** ZoneJS-dependent widget ko zoneless environment mein mount, events aur async callbacks test karo. Signal bridge aur teardown ensure karo; unsupported widget isolate ya replace karo.
 
 <a name="q173"></a>
 
@@ -186,7 +230,9 @@ Run widget mounting, interactions and asynchronous callback cases in zoneless mo
 
 **Advanced**
 
-That can conceal missing real-life notification paths. Tests simulating production interactions should await normal stabilization when relevant; explicit checks are useful for controlled unit scenarios, not proof of real scheduling.
+**English:** That can conceal missing real-life notification paths. Tests simulating production interactions should await normal stabilization when relevant; explicit checks are useful for controlled unit scenarios, not proof of real scheduling.
+
+**Hinglish:** Har assignment ke baad fixture.detectChanges karne se real notification bug hide ho sakta hai. Production-like interaction test mein normal stabilization ka wait karo.
 
 <a name="q174"></a>
 
@@ -194,7 +240,19 @@ That can conceal missing real-life notification paths. Tests simulating producti
 
 **Scenario**
 
-Bind its stream through AsyncPipe or convert to a lifecycle-managed signal, or explicitly mark when receiving manual subscriptions. Avoid passing a mutated object with the same input reference as the only notification.
+**English:** Bind its stream through AsyncPipe or convert to a lifecycle-managed signal, or explicitly mark when receiving manual subscriptions. Avoid passing a mutated object with the same input reference as the only notification.
+
+**Hinglish:** Service Observable emit kar raha hai lekin view stale hai to AsyncPipe, toSignal ya manual subscription mein marking use karo. Same object mutation par depend mat karo.
+
+**Practical example (illustrative excerpt)**
+
+```html
+@if (profile$ | async; as profile) {
+  <p>{{profile.name}}</p>
+}
+```
+
+**Expected behavior / Samjho:** OnPush can react to AsyncPipe emissions. / Manual detectChanges ke bina stream value display ho sakti hai.
 
 <a name="q175"></a>
 
@@ -202,4 +260,6 @@ Bind its stream through AsyncPipe or convert to a lifecycle-managed signal, or e
 
 **Advanced**
 
-Demonstrate repeated work or frame drops in a representative trace, identify measurable cause and compare before/after under equivalent load. Document state-consistency tradeoffs and regressions instead of treating OnPush as a guarantee of speed.
+**English:** Demonstrate repeated work or frame drops in a representative trace, identify measurable cause and compare before/after under equivalent load. Document state-consistency tradeoffs and regressions instead of treating OnPush as a guarantee of speed.
+
+**Hinglish:** View detection optimize tab karo jab representative trace repeated work ya frame drops prove kare. Before/after same load mein compare aur consistency regression test karo.

@@ -10,7 +10,9 @@ Official reading: [signals](https://angular.dev/guide/signals) · [effect](https
 
 **Beginner**
 
-It is a reactive container with a read function that can track consumers. When its value is changed through supported APIs affected consumers can be notified, allowing Angular to schedule targeted rendering work.
+**English:** It is a reactive container with a read function that can track consumers. When its value is changed through supported APIs affected consumers can be notified, allowing Angular to schedule targeted rendering work.
+
+**Hinglish:** Signal reactive value container hai: read karne wale consumers track ho sakte hain. set/update se value badalne par affected consumers ko notification milti hai.
 
 <a name="q127"></a>
 
@@ -18,7 +20,22 @@ It is a reactive container with a read function that can track consumers. When i
 
 **Beginner**
 
-Use signal(initialValue), read via count(), replace with count.set(newValue), or derive a replacement with count.update(old => old + 1). Calling the signal is a read, not an assignment.
+**English:** Use signal(initialValue), read via count(), replace with count.set(newValue), or derive a replacement with count.update(old => old + 1). Calling the signal is a read, not an assignment.
+
+**Hinglish:** signal(0) se counter banao, count() se padho, count.set(5) se replace karo ya count.update(n=>n+1) se purani value ke basis par update karo.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { signal, computed } from '@angular/core';
+const count = signal(2);
+const doubled = computed(() => count() * 2);
+console.log(doubled());
+count.update(n => n + 1);
+console.log(doubled());
+```
+
+**Expected behavior / Samjho:** Output: 4 then 6. / Source signal change par derived result automatic recalculate hota hai. See [actual signal tests](../examples/models.test.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q128"></a>
 
@@ -26,7 +43,9 @@ Use signal(initialValue), read via count(), replace with count.set(newValue), or
 
 **Beginner**
 
-It derives a value from tracked dependencies; Angular evaluates and caches it lazily and invalidates it when dependencies change. It is read-only, so do not set it directly.
+**English:** It derives a value from tracked dependencies; Angular evaluates and caches it lazily and invalidates it when dependencies change. It is read-only, so do not set it directly.
+
+**Hinglish:** computed signal tracked inputs se derived result banata hai. Lazily calculate aur cache hota hai, dependency badle tab invalidate hota hai; isko direct set nahi kar sakte.
 
 <a name="q129"></a>
 
@@ -34,7 +53,9 @@ It derives a value from tracked dependencies; Angular evaluates and caches it la
 
 **Intermediate**
 
-A computed or effect tracks only signals read during the most recent execution. If a condition prevents reading a signal, changes to that signal need not invalidate the derived result until the branch is active.
+**English:** A computed or effect tracks only signals read during the most recent execution. If a condition prevents reading a signal, changes to that signal need not invalidate the derived result until the branch is active.
+
+**Hinglish:** Computed/effect sirf latest execution mein actually read hue signals ko track karta hai. Inactive conditional branch ka signal change hone par unnecessary reevaluation nahi hoti.
 
 <a name="q130"></a>
 
@@ -42,7 +63,9 @@ A computed or effect tracks only signals read during the most recent execution. 
 
 **Intermediate**
 
-A computed declaratively represents the relationship and is cached until tracked dependencies change. Copying values via effect creates another source of truth and can introduce timing bugs or cycles.
+**English:** A computed declaratively represents the relationship and is cached until tracked dependencies change. Copying values via effect creates another source of truth and can introduce timing bugs or cycles.
+
+**Hinglish:** Derived value ke liye computed direct relationship express karta hai. Effect se copy banane par do sources of truth aur possible timing/cycle bugs aa sakte hain.
 
 <a name="q131"></a>
 
@@ -50,7 +73,9 @@ A computed declaratively represents the relationship and is cached until tracked
 
 **Intermediate**
 
-Signals use referential equality through Object.is by default. Producing a new object or list when contents change is the common safe update pattern.
+**English:** Signals use referential equality through Object.is by default. Producing a new object or list when contents change is the common safe update pattern.
+
+**Hinglish:** Signal default mein Object.is comparison use karta hai. Array/object ke contents badle hon to nayi reference se update karna aam taur par safe choice hai.
 
 <a name="q132"></a>
 
@@ -58,7 +83,9 @@ Signals use referential equality through Object.is by default. Producing a new o
 
 **Intermediate**
 
-A value-equivalence comparison can suppress updates when separately created values are meaningfully equal. It adds comparison cost, can hide changes if incorrect, and should be used only when measurable benefit justifies it.
+**English:** A value-equivalence comparison can suppress updates when separately created values are meaningfully equal. It adds comparison cost, can hide changes if incorrect, and should be used only when measurable benefit justifies it.
+
+**Hinglish:** Custom equality logically equal objects ke notifications suppress kar sakti hai. Comparison cost aur missed updates ka risk hai; measurable benefit ho tabhi use karo.
 
 <a name="q133"></a>
 
@@ -66,7 +93,9 @@ A value-equivalence comparison can suppress updates when separately created valu
 
 **Intermediate**
 
-It exposes reactive reads without exposing set/update methods to consumers, helping enforce ownership. This does not deep-freeze the contained object; use immutable value contracts when mutations matter.
+**English:** It exposes reactive reads without exposing set/update methods to consumers, helping enforce ownership. This does not deep-freeze the contained object; use immutable value contracts when mutations matter.
+
+**Hinglish:** asReadonly se consumer signal read kar sakta hai lekin set/update nahi. Andar ka object freeze nahi hota, isliye immutable value contract bhi zaroori hai.
 
 <a name="q134"></a>
 
@@ -74,7 +103,9 @@ It exposes reactive reads without exposing set/update methods to consumers, help
 
 **Intermediate**
 
-It tracks signal reads performed in its synchronous reactive execution and reruns when relevant values change. Effects are suitable for imperative integration such as analytics or browser APIs, not replacing ordinary derived values.
+**English:** It tracks signal reads performed in its synchronous reactive execution and reruns when relevant values change. Effects are suitable for imperative integration such as analytics or browser APIs, not replacing ordinary derived values.
+
+**Hinglish:** Effect synchronous execution mein padhe signals track karta hai aur relevant change par rerun hota hai. Imperative APIs integrate karo, derived state copy karne ke liye effect mat use karo.
 
 <a name="q135"></a>
 
@@ -82,7 +113,9 @@ It tracks signal reads performed in its synchronous reactive execution and rerun
 
 **Advanced**
 
-In Angular 22 both run within change detection: root effects execute before component checks begin; view effects run before the owning view is checked. Older Angular documentation described root effects as independent microtasks. An effect is not a guarantee that the DOM has already been updated; use render callbacks when necessary.
+**English:** In Angular 22 both run within change detection: root effects execute before component checks begin; view effects run before the owning view is checked. Older Angular documentation described root effects as independent microtasks. An effect is not a guarantee that the DOM has already been updated; use render callbacks when necessary.
+
+**Hinglish:** Angular 22 mein root effects component checks shuru hone se pehle change detection mein run hote hain; view effect owning component check se pehle. DOM update complete maan kar read mat karo.
 
 <a name="q136"></a>
 
@@ -90,7 +123,9 @@ In Angular 22 both run within change detection: root effects execute before comp
 
 **Intermediate**
 
-Register the cleanup callback to cancel work before a rerun or destruction. An effect handling a timer or listener should remove the prior resource rather than accumulating a new one each run.
+**English:** Register the cleanup callback to cancel work before a rerun or destruction. An effect handling a timer or listener should remove the prior resource rather than accumulating a new one each run.
+
+**Hinglish:** Effect cleanup purana timer/listener ya request cancel karne ke liye hota hai. Rerun ya destroy se pehle resource release karo, warna duplicate work accumulate hoga.
 
 <a name="q137"></a>
 
@@ -98,7 +133,9 @@ Register the cleanup callback to cancel work before a rerun or destruction. An e
 
 **Intermediate**
 
-It runs a read without making the active reactive computation depend on that read. Use it for incidental information such as diagnostic context, not to conceal true dependencies of a derived value.
+**English:** It runs a read without making the active reactive computation depend on that read. Use it for incidental information such as diagnostic context, not to conceal true dependencies of a derived value.
+
+**Hinglish:** untracked() signal value padhne deta hai bina active computation ki dependency banaye. Logging jaise incidental read ke liye useful hai, actual derived dependency chhupane ke liye nahi.
 
 <a name="q138"></a>
 
@@ -106,7 +143,9 @@ It runs a read without making the active reactive computation depend on that rea
 
 **Advanced**
 
-A computation or effects may read and write related signals in a way that repeatedly invalidates each other. Remove unnecessary duplicated derived state and design clear directional ownership to eliminate feedback cycles.
+**English:** A computation or effects may read and write related signals in a way that repeatedly invalidates each other. Remove unnecessary duplicated derived state and design clear directional ownership to eliminate feedback cycles.
+
+**Hinglish:** Ek effect dusra signal update kare aur doosra pehle ko update kare to loop ban sakta hai. Duplicate derived state hatao aur data flow ka ownership clear rakho.
 
 <a name="q139"></a>
 
@@ -114,7 +153,22 @@ A computation or effects may read and write related signals in a way that repeat
 
 **Intermediate**
 
-It combines a writable state value with a reactive source-dependent reset or derivation. For example a selected ID can remain user-editable while adjusting when the available items change.
+**English:** It combines a writable state value with a reactive source-dependent reset or derivation. For example a selected ID can remain user-editable while adjusting when the available items change.
+
+**Hinglish:** linkedSignal writable selection banata hai jiska default source change par recalculate ho sakta hai. User item choose kar sake, list badle aur unavailable ID adjust bhi ho sake.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { linkedSignal, signal } from '@angular/core';
+const options = signal(['Angular', 'RxJS']);
+const selected = linkedSignal(() => options()[0]);
+selected.set('RxJS');
+options.set(['TypeScript', 'Angular']);
+console.log(selected());
+```
+
+**Expected behavior / Samjho:** Output: TypeScript, because the source change resets the simple linked default. / User selection writable hai, source badle to default adjust hota hai. See [tested advanced selection](../examples/cart.ts). [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q140"></a>
 
@@ -122,7 +176,9 @@ It combines a writable state value with a reactive source-dependent reset or der
 
 **Intermediate**
 
-Choose linkedSignal when the derived default must remain editable locally, possibly resetting in response to dependencies. Choose computed for a value that is fully determined by current state with no independent override.
+**English:** Choose linkedSignal when the derived default must remain editable locally, possibly resetting in response to dependencies. Choose computed for a value that is fully determined by current state with no independent override.
+
+**Hinglish:** Agar value completely dependencies se decide hoti hai to computed. Editable default ya user override bhi chahiye, jo dependency change par reset ho sake, to linkedSignal.
 
 <a name="q141"></a>
 
@@ -130,7 +186,9 @@ Choose linkedSignal when the derived default must remain editable locally, possi
 
 **Intermediate**
 
-Angular tracks that dependency and can mark the view for update when it changes. This is distinct from mutating an ordinary class field without a notification.
+**English:** Angular tracks that dependency and can mark the view for update when it changes. This is distinct from mutating an ordinary class field without a notification.
+
+**Hinglish:** OnPush template mein signal read hone par Angular us dependency ko track karta hai. Signal badalne par view update ke liye notified hota hai, ordinary field mutation se alag.
 
 <a name="q142"></a>
 
@@ -138,7 +196,9 @@ Angular tracks that dependency and can mark the view for update when it changes.
 
 **Intermediate**
 
-Not automatically. Reading its nested properties does not install a separate proxy for every field; mutating the object in place without notifying the signal can leave observers stale.
+**English:** Not automatically. Reading its nested properties does not install a separate proxy for every field; mutating the object in place without notifying the signal can leave observers stale.
+
+**Hinglish:** Signal object ke har nested field ka automatic proxy nahi banata. Bina notification nested property mutate karne se consumers ka output stale reh sakta hai.
 
 <a name="q143"></a>
 
@@ -146,7 +206,9 @@ Not automatically. Reading its nested properties does not install a separate pro
 
 **Advanced**
 
-Use the current documented resource API to express reactive request inputs, loading/error/value and cancellation. It is stable starting in Angular 22. Respect cancellation semantics; do not claim it substitutes for every RxJS workflow.
+**English:** Use the current documented resource API to express reactive request inputs, loading/error/value and cancellation. It is stable starting in Angular 22. Respect cancellation semantics; do not claim it substitutes for every RxJS workflow.
+
+**Hinglish:** resource reactive request parameters ke saath value, loading, error aur cancellation model deta hai. Angular 22 mein stable hai; har RxJS workflow ka universal replacement nahi.
 
 <a name="q144"></a>
 
@@ -154,7 +216,9 @@ Use the current documented resource API to express reactive request inputs, load
 
 **Advanced**
 
-When request parameters change, prior work may become irrelevant. Honor the supplied abort signal where supported so stale requests do not consume resources or overwrite the current logical state.
+**English:** When request parameters change, prior work may become irrelevant. Honor the supplied abort signal where supported so stale requests do not consume resources or overwrite the current logical state.
+
+**Hinglish:** Query change hone par purana async result irrelevant ho sakta hai. Loader ko AbortSignal respect karna chahiye, taaki stale work resource waste na kare.
 
 <a name="q145"></a>
 
@@ -162,7 +226,9 @@ When request parameters change, prior work may become irrelevant. Honor the supp
 
 **Intermediate**
 
-It subscribes to an observable and exposes the latest value via a signal, optionally supplying an initial value or requiring synchronous emission. It typically needs an injection context for teardown; avoid repeatedly converting the same stream.
+**English:** It subscribes to an observable and exposes the latest value via a signal, optionally supplying an initial value or requiring synchronous emission. It typically needs an injection context for teardown; avoid repeatedly converting the same stream.
+
+**Hinglish:** toSignal Observable subscribe karke latest value ko signal mein expose karta hai. Initial value/synchronous emission aur injection-context cleanup samjho; ek stream ko baar-baar convert mat karo.
 
 <a name="q146"></a>
 
@@ -170,7 +236,9 @@ It subscribes to an observable and exposes the latest value via a signal, option
 
 **Intermediate**
 
-It exposes the signal through an observable using an effect. Subsequent emitted values follow stabilization timing, so it may not emit every transient write made synchronously in the same turn.
+**English:** It exposes the signal through an observable using an effect. Subsequent emitted values follow stabilization timing, so it may not emit every transient write made synchronously in the same turn.
+
+**Hinglish:** toObservable signal updates ko effect ke through Observable banata hai. Ek synchronous turn ke multiple writes stabilize ho sakte hain, har intermediate value emit hona required nahi.
 
 <a name="q147"></a>
 
@@ -178,7 +246,22 @@ It exposes the signal through an observable using an effect. Subsequent emitted 
 
 **Scenario**
 
-The cart signal still holds the original array reference and push did not use its update API. Replace it with a new array through update, for example items.update(xs => [...xs, item]).
+**English:** The cart signal still holds the original array reference and push did not use its update API. Replace it with a new array through update, for example items.update(xs => [...xs, item]).
+
+**Hinglish:** Array par push same reference mutate karta hai; signal update notify nahi hua. items.update(xs=>[...xs,item]) se nayi list do taaki derived quantity recompute ho.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { signal, computed } from '@angular/core';
+const items = signal(['book']);
+const size = computed(() => items().length);
+console.log(size()); // 1
+items.update(xs => [...xs, 'course']);
+console.log(size()); // 2
+```
+
+**Expected behavior / Samjho:** A new array reference invalidates the computed size. / push ki jagah nayi reference do.
 
 <a name="q148"></a>
 
@@ -186,7 +269,9 @@ The cart signal still holds the original array reference and push did not use it
 
 **Scenario**
 
-Cancel old work using cleanup or model the query with an observable and switchMap/resource. Keep loading/error tied to the current request generation; test out-of-order completions.
+**English:** Cancel old work using cleanup or model the query with an observable and switchMap/resource. Keep loading/error tied to the current request generation; test out-of-order completions.
+
+**Hinglish:** Effect ke har rerun par nayi HTTP subscription banane se stale response aa sakta hai. Cleanup se cancel karo ya switchMap/resource use karke current request ko identify karo.
 
 <a name="q149"></a>
 
@@ -194,7 +279,9 @@ Cancel old work using cleanup or model the query with an observable and switchMa
 
 **Advanced**
 
-Create source signals and the computed within a plain test, read the initial value, change one dependency and assert the result. Effect scheduling and component rendering need different test boundaries.
+**English:** Create source signals and the computed within a plain test, read the initial value, change one dependency and assert the result. Effect scheduling and component rendering need different test boundaries.
+
+**Hinglish:** Plain test mein source signal aur computed banao, initial result read karo, dependency update karke naya result assert karo. Render scheduling ka test alag rakho.
 
 <a name="q150"></a>
 
@@ -202,4 +289,6 @@ Create source signals and the computed within a plain test, read the initial val
 
 **Scenario**
 
-Start with feature-scoped state and expose small read/write contracts; share only true cross-feature state. One giant state signal risks broad invalidation, tight coupling and difficult ownership.
+**English:** Start with feature-scoped state and expose small read/write contracts; share only true cross-feature state. One giant state signal risks broad invalidation, tight coupling and difficult ownership.
+
+**Hinglish:** Sab screens ka ek giant signal rakhne se ownership aur invalidation broad ho sakti hai. Feature-local state aur small shared contracts se start karo.

@@ -10,7 +10,9 @@ Official reading: [di](https://angular.dev/guide/di) · [dependency-injection-pr
 
 **Beginner**
 
-An injector creates or locates services using declared tokens and provider rules. Classes consume dependencies rather than constructing every collaborator directly, enabling substitution and explicit lifetime management.
+**English:** An injector creates or locates services using declared tokens and provider rules. Classes consume dependencies rather than constructing every collaborator directly, enabling substitution and explicit lifetime management.
+
+**Hinglish:** DI mein class har dependency khud construct nahi karti; injector token aur provider rules se dependency resolve karta hai. Testing aur ownership dono easy hote hain.
 
 <a name="q177"></a>
 
@@ -18,7 +20,9 @@ An injector creates or locates services using declared tokens and provider rules
 
 **Beginner**
 
-It makes a provider available in the application root environment injector, normally yielding a shared instance per relevant app root. Tree shaking can remove unused injectable definitions.
+**English:** It makes a provider available in the application root environment injector, normally yielding a shared instance per relevant app root. Tree shaking can remove unused injectable definitions.
+
+**Hinglish:** providedIn:'root' root environment injector mein service available karta hai. Aam taur par ek app-root instance milta hai; unused definitions tree-shake ho sakti hain.
 
 <a name="q178"></a>
 
@@ -26,7 +30,9 @@ It makes a provider available in the application root environment injector, norm
 
 **Beginner**
 
-It resolves a token from the active injection context under optional modifier settings. It is a public alternative to constructor injection; calling it in an arbitrary later callback without an injection context fails.
+**English:** It resolves a token from the active injection context under optional modifier settings. It is a public alternative to constructor injection; calling it in an arbitrary later callback without an injection context fails.
+
+**Hinglish:** inject(token) current injection context se dependency resolve karta hai. Baad mein arbitrary callback mein bina context invoke karoge to injection error aa sakta hai.
 
 <a name="q179"></a>
 
@@ -34,7 +40,9 @@ It resolves a token from the active injection context under optional modifier se
 
 **Intermediate**
 
-Constructors and class field initializers of Angular-created types, provider factories, and callbacks explicitly run in an injection context are typical examples. A method invoked asynchronously later does not inherit the old context automatically.
+**English:** Constructors and class field initializers of Angular-created types, provider factories, and callbacks explicitly run in an injection context are typical examples. A method invoked asynchronously later does not inherit the old context automatically.
+
+**Hinglish:** Angular-created class constructor, field initializer aur provider factory injection context de sakte hain. Async continuation purana context automatically inherit nahi karti.
 
 <a name="q180"></a>
 
@@ -42,7 +50,9 @@ Constructors and class field initializers of Angular-created types, provider fac
 
 **Intermediate**
 
-It identifies a runtime dependency whose shape may be an erased TypeScript interface, primitive or function. Its generic type helps consumers, while identity is determined by the token object.
+**English:** It identifies a runtime dependency whose shape may be an erased TypeScript interface, primitive or function. Its generic type helps consumers, while identity is determined by the token object.
+
+**Hinglish:** InjectionToken runtime identifier hai, jise erased interface ya configuration type ke saath typed bana sakte hain. Token ka object identity resolution decide karta hai.
 
 <a name="q181"></a>
 
@@ -50,7 +60,21 @@ It identifies a runtime dependency whose shape may be an erased TypeScript inter
 
 **Intermediate**
 
-It supplies an existing value for a token, often immutable configuration or a test double. It does not call a constructor/factory; treat shared object mutation as a deliberate policy.
+**English:** It supplies an existing value for a token, often immutable configuration or a test double. It does not call a constructor/factory; treat shared object mutation as a deliberate policy.
+
+**Hinglish:** useValue existing value ko provider banata hai: configuration ya test double jaise. Factory/constructor call nahi hoti; mutable shared object ki policy clear rakho.
+
+**Practical example (exercise excerpt)**
+
+```typescript
+import { InjectionToken } from '@angular/core';
+const API_ORIGIN = new InjectionToken<string>('API_ORIGIN');
+const providers = [
+  {provide: API_ORIGIN, useValue: 'https://api.example.invalid'}
+];
+```
+
+**Expected behavior / Samjho:** The token resolves the already-created string. / useValue ko factory invoke karne ki zaroorat nahi. See [DI exercise and tests](../examples/providers.ts).
 
 <a name="q182"></a>
 
@@ -58,7 +82,9 @@ It supplies an existing value for a token, often immutable configuration or a te
 
 **Intermediate**
 
-It resolves a token using the specified class implementation. The target class can have dependencies resolved by DI; substitution helps swap implementations without modifying consumers.
+**English:** It resolves a token using the specified class implementation. The target class can have dependencies resolved by DI; substitution helps swap implementations without modifying consumers.
+
+**Hinglish:** useClass token ki dependency specified class se instantiate karta hai. Implementation badal sakte ho bina consumer modify kiye; class ki dependencies DI se resolve hoti hain.
 
 <a name="q183"></a>
 
@@ -66,7 +92,24 @@ It resolves a token using the specified class implementation. The target class c
 
 **Intermediate**
 
-It aliases one token to an already provided token, preserving that provider's identity. Unlike using the same class twice with useClass, aliasing avoids accidentally constructing separate instances.
+**English:** It aliases one token to an already provided token, preserving that provider's identity. Unlike using the same class twice with useClass, aliasing avoids accidentally constructing separate instances.
+
+**Hinglish:** useExisting ek token ko already registered token ka alias banata hai. useClass separately instance create kar sakta hai; alias same identity preserve karta hai.
+
+**Practical example (illustrative excerpt)**
+
+```typescript
+import { InjectionToken, Injector } from '@angular/core';
+const ORIGINAL = new InjectionToken<object>('original');
+const ALIAS = new InjectionToken<object>('alias');
+const injector = Injector.create({providers: [
+  {provide: ORIGINAL, useValue: {theme:'dark'}},
+  {provide: ALIAS, useExisting: ORIGINAL}
+]});
+console.log(injector.get(ORIGINAL) === injector.get(ALIAS));
+```
+
+**Expected behavior / Samjho:** Output: true; alias preserves identity. / Dono tokens se same instance resolve hota hai. [Deterministic behavior test](../examples/bilingual-snippets.test.ts).
 
 <a name="q184"></a>
 
@@ -74,7 +117,9 @@ It aliases one token to an already provided token, preserving that provider's id
 
 **Intermediate**
 
-It computes a value through a factory, optionally using DI inside the factory context. It can select configuration-specific implementations; factories should have explicit, predictable resource ownership.
+**English:** It computes a value through a factory, optionally using DI inside the factory context. It can select configuration-specific implementations; factories should have explicit, predictable resource ownership.
+
+**Hinglish:** useFactory context mein function call karke provider value banata hai. Environment-based implementation choose kar sakte ho, lifecycle aur resource ownership clear honi chahiye.
 
 <a name="q185"></a>
 
@@ -82,7 +127,9 @@ It computes a value through a factory, optionally using DI inside the factory co
 
 **Intermediate**
 
-It aggregates multiple contributions for a token into an array, enabling plugin-like extension lists. Every provider for that token must follow compatible multi-provider semantics.
+**English:** It aggregates multiple contributions for a token into an array, enabling plugin-like extension lists. Every provider for that token must follow compatible multi-provider semantics.
+
+**Hinglish:** multi:true ek token ke multiple contributions ko array mein aggregate karta hai. Us token ke providers compatible multi-provider configuration hone chahiye.
 
 <a name="q186"></a>
 
@@ -90,7 +137,9 @@ It aggregates multiple contributions for a token into an array, enabling plugin-
 
 **Intermediate**
 
-It supplies providers scoped to an app or other environment such as routes, outside the element tree. Modern standalone application configuration defines root environment providers.
+**English:** It supplies providers scoped to an app or other environment such as routes, outside the element tree. Modern standalone application configuration defines root environment providers.
+
+**Hinglish:** Environment injector element tree se bahar app ya route scope ke providers sambhalta hai. Standalone app config root environment providers define karta hai.
 
 <a name="q187"></a>
 
@@ -98,7 +147,9 @@ It supplies providers scoped to an app or other environment such as routes, outs
 
 **Intermediate**
 
-It resolves providers associated with components/directives in the view hierarchy. A component-level provider can create per-instance state that descendants resolve through that injector hierarchy.
+**English:** It resolves providers associated with components/directives in the view hierarchy. A component-level provider can create per-instance state that descendants resolve through that injector hierarchy.
+
+**Hinglish:** Element injector component/directive hierarchy ke providers resolve karta hai. Component-level provider per-instance state create kar sakta hai, descendants usko resolve karte hain.
 
 <a name="q188"></a>
 
@@ -106,7 +157,9 @@ It resolves providers associated with components/directives in the view hierarch
 
 **Intermediate**
 
-When a feature needs isolated configuration or state shared among its route subtree, route scope avoids a global service. Confirm lifecycle with routing behavior rather than assuming navigation always destroys every provider.
+**English:** When a feature needs isolated configuration or state shared among its route subtree, route scope avoids a global service. Confirm lifecycle with routing behavior rather than assuming navigation always destroys every provider.
+
+**Hinglish:** Feature-specific state/config ko route subtree tak limit karna ho to route provider useful hai. Navigation ke saath injector destruction automatic assume mat karo.
 
 <a name="q189"></a>
 
@@ -114,7 +167,9 @@ When a feature needs isolated configuration or state shared among its route subt
 
 **Intermediate**
 
-Both configure component-related DI, but viewProviders are intended for view children and are not available to projected content through the same visibility rule. Choose deliberately based on the component contract.
+**English:** Both configure component-related DI, but viewProviders are intended for view children and are not available to projected content through the same visibility rule. Choose deliberately based on the component contract.
+
+**Hinglish:** providers aur viewProviders component-level DI configure karte hain. viewProviders view children ke liye visibility rakhte hain, projected content ko wohi access rule nahi milta.
 
 <a name="q190"></a>
 
@@ -122,7 +177,9 @@ Both configure component-related DI, but viewProviders are intended for view chi
 
 **Intermediate**
 
-With the optional setting, missing tokens resolve to null instead of throwing a missing-provider error. The consumer must handle the absent dependency explicitly.
+**English:** With the optional setting, missing tokens resolve to null instead of throwing a missing-provider error. The consumer must handle the absent dependency explicitly.
+
+**Hinglish:** optional injection mein missing token par error ke badle null milta hai. Consumer ko absent dependency explicitly handle karni padegi.
 
 <a name="q191"></a>
 
@@ -130,7 +187,9 @@ With the optional setting, missing tokens resolve to null instead of throwing a 
 
 **Intermediate**
 
-It restricts lookup to the current injector. Use it when a dependency must be explicitly supplied at that boundary rather than accidentally inherited from a parent.
+**English:** It restricts lookup to the current injector. Use it when a dependency must be explicitly supplied at that boundary rather than accidentally inherited from a parent.
+
+**Hinglish:** self lookup ko current injector tak limit karta hai. Jab dependency explicitly isi boundary par register honi chahiye tab parent fallback rok sakte ho.
 
 <a name="q192"></a>
 
@@ -138,7 +197,9 @@ It restricts lookup to the current injector. Use it when a dependency must be ex
 
 **Intermediate**
 
-It starts resolution at the parent rather than the current injector. It is useful for hierarchical extension patterns and avoiding an immediate local override.
+**English:** It starts resolution at the parent rather than the current injector. It is useful for hierarchical extension patterns and avoiding an immediate local override.
+
+**Hinglish:** skipSelf lookup current injector ke badle parent se start karta hai. Local override ke bina parent implementation resolve karna ho to useful hai.
 
 <a name="q193"></a>
 
@@ -146,7 +207,9 @@ It starts resolution at the parent rather than the current injector. It is usefu
 
 **Advanced**
 
-It places a host-boundary restriction on the search within the relevant element injector context. Its details depend on view boundaries; avoid treating it as a general app-wide provider lookup modifier.
+**English:** It places a host-boundary restriction on the search within the relevant element injector context. Its details depend on view boundaries; avoid treating it as a general app-wide provider lookup modifier.
+
+**Hinglish:** host option relevant element injector search ko host boundary tak constrain karta hai. View/host hierarchy samjho, ise generic application injector limit mat mano.
 
 <a name="q194"></a>
 
@@ -154,7 +217,9 @@ It places a host-boundary restriction on the search within the relevant element 
 
 **Advanced**
 
-It establishes a specified injector context while a synchronous function executes. The context does not persist across arbitrary await continuations; resolve dependencies before the asynchronous boundary.
+**English:** It establishes a specified injector context while a synchronous function executes. The context does not persist across arbitrary await continuations; resolve dependencies before the asynchronous boundary.
+
+**Hinglish:** runInInjectionContext specified injector context mein synchronous function chala sakta hai. Await ke baad context persist nahi hota, dependencies pehle resolve karo.
 
 <a name="q195"></a>
 
@@ -162,7 +227,9 @@ It establishes a specified injector context while a synchronous function execute
 
 **Intermediate**
 
-It allows registering teardown callbacks attached to the scope where it is injected. Use it when an API must clean up listeners or subscriptions without requiring inheritance or a lifecycle method.
+**English:** It allows registering teardown callbacks attached to the scope where it is injected. Use it when an API must clean up listeners or subscriptions without requiring inheritance or a lifecycle method.
+
+**Hinglish:** DestroyRef current injected scope ke destruction par callbacks run karata hai. Inheritance ya hook ke bina setup ke paas listener/subscription cleanup attach karo.
 
 <a name="q196"></a>
 
@@ -170,7 +237,9 @@ It allows registering teardown callbacks attached to the scope where it is injec
 
 **Intermediate**
 
-Initializers run at defined initialization stages, whereas normal services may only be created when first requested. Choose the documented application initialization APIs when startup must await necessary configuration.
+**English:** Initializers run at defined initialization stages, whereas normal services may only be created when first requested. Choose the documented application initialization APIs when startup must await necessary configuration.
+
+**Hinglish:** Environment initializers defined startup stages mein run hote hain; normal service first injection tak lazy reh sakti hai. Required async startup configuration ke liye matching app initializer API use karo.
 
 <a name="q197"></a>
 
@@ -178,7 +247,9 @@ Initializers run at defined initialization stages, whereas normal services may o
 
 **Scenario**
 
-One or both may declare local providers that shadow the root provider. Inspect where the token is registered, route injector scope, and whether distinct class providers accidentally instantiate separate objects.
+**English:** One or both may declare local providers that shadow the root provider. Inspect where the token is registered, route injector scope, and whether distinct class providers accidentally instantiate separate objects.
+
+**Hinglish:** Do components alag service instances paa rahe hain to local providers aur route injectors check karo. Separate useClass registrations bhi independent instances bana sakti hain.
 
 <a name="q198"></a>
 
@@ -186,7 +257,9 @@ One or both may declare local providers that shadow the root provider. Inspect w
 
 **Scenario**
 
-The callback runs after the original injection context has ended. Resolve the service during initialization and capture it; otherwise explicitly establish a supported context when warranted.
+**English:** The callback runs after the original injection context has ended. Resolve the service during initialization and capture it; otherwise explicitly establish a supported context when warranted.
+
+**Hinglish:** setTimeout callback factory ke original injection context ke baad chalta hai. Dependency initialization mein inject karke capture karo; zarurat par documented context establish karo.
 
 <a name="q199"></a>
 
@@ -194,7 +267,9 @@ The callback runs after the original injection context has ended. Resolve the se
 
 **Advanced**
 
-Extract shared logic into a lower-level service or dependency token, move orchestration to a coordinator and avoid bidirectional constructor calls. Lazy lookup may postpone creation but does not solve the design cycle.
+**English:** Extract shared logic into a lower-level service or dependency token, move orchestration to a coordinator and avoid bidirectional constructor calls. Lazy lookup may postpone creation but does not solve the design cycle.
+
+**Hinglish:** Circular service dependency mein shared lower-level logic extract karo ya coordinator use karo. Lazy resolve se symptom delay ho sakta hai, bidirectional design problem solve nahi.
 
 <a name="q200"></a>
 
@@ -202,4 +277,6 @@ Extract shared logic into a lower-level service or dependency token, move orches
 
 **Scenario**
 
-Provide a test double under the same public token in TestBed or use an override API before creation. Keep the contract compatible and test behavior rather than reaching through unrelated private instances.
+**English:** Provide a test double under the same public token in TestBed or use an override API before creation. Keep the contract compatible and test behavior rather than reaching through unrelated private instances.
+
+**Hinglish:** TestBed mein original token ko contract-compatible fake/spy provider se replace karo. Component banane se pehle override karo aur public behavior assert karo.
