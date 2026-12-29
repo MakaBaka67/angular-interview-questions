@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { signal, computed } from '@angular/core';
 import { FormArray, FormControl, FormRecord, Validators } from '@angular/forms';
+import { DatePipe } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
 import {
   EMPTY,
@@ -18,6 +19,12 @@ import {
 } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
+test('Q116: DatePipe uses the requested timezone across midnight', () => {
+  const pipe = new DatePipe('en-US');
+  const timestamp = Date.UTC(2026, 0, 1, 0, 30);
+  assert.equal(pipe.transform(timestamp, 'yyyy-MM-dd', 'UTC'), '2026-01-01');
+  assert.equal(pipe.transform(timestamp, 'yyyy-MM-dd', '-0500'), '2025-12-31');
+});
 test('Q128: totals follow signal dependencies', () => {
   const price = signal(99),
     quantity = signal(2),
